@@ -1,0 +1,343 @@
+---
+import Layout from "../components/Layout.astro";
+import katex from "katex";
+const base = import.meta.env.BASE_URL;
+const steps = [
+  [
+    "Find a formula",
+    "We ask an AI model to draw a graph of what causes what and suggest a formula for the treatment’s effect. We use HiProF to check the formula and look for duplicates.",
+  ],
+  [
+    "Compare it with known formulas",
+    "We change the graph to look for a case where one formula works and another fails. This tells us how our candidate differs from a formula in our library.",
+  ],
+  [
+    "Work out when it applies",
+    "We propose a rule for when the formula works. We try to break it by finding graphs the rule gets wrong. Each counterexample helps us revise the rule.",
+  ],
+  [
+    "Prove the rule",
+    "We ask if the rule holds in more general settings. We use Lean to check our proofs. Until we have a proof, the rule remains a conjecture.",
+  ],
+];
+const cases = [
+  [
+    "Original",
+    "Both formulas work",
+    "Treatment affects the outcome through blood pressure. Both formulas account for age when predicting the outcome.",
+  ],
+  [
+    "Age → Pressure",
+    "Only formula 2 works",
+    "Age now affects blood pressure directly. Only the second formula accounts for age when predicting blood pressure from treatment.",
+  ],
+  [
+    "Treatment → Outcome",
+    "Neither formula works",
+    "Treatment now has a direct effect on the outcome. Both formulas miss it because they predict the outcome using only age and blood pressure.",
+  ],
+];
+const variables = [
+  ["Age", 196, 26, 84],
+  ["Treatment", 73, 118, 134],
+  ["Outcome", 319, 118, 130],
+  ["Blood pressure", 196, 210, 162],
+] as const;
+---
+
+<Layout
+  page="Pipeline"
+  description="How we find formulas for a treatment’s effect, compare them, and prove when they work."
+>
+  <div class="eyebrow">Discovery pipeline</div>
+  <h1>
+    How do we know when <br class="wide" />a formula <em>works?</em>
+  </h1>
+  <div class="spread">
+    <section aria-label="Four steps of discovery">
+      <ol>
+        {steps.map(([heading, body], i) => (
+          <li>
+            <span class="number" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h2>{heading}</h2>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="loop">
+        We add proven rules to our library to guide the next search.
+      </p>
+    </section>
+    <section aria-labelledby="example">
+      <div class="plate">
+        <div class="plot">
+          <div class="mono">Step 2 in action</div>
+          <h2 id="example">Change one arrow</h2>
+          <svg
+            viewBox="0 0 392 236"
+            role="img"
+            aria-label="Age affects treatment and outcome. Treatment affects blood pressure, which affects the outcome."
+          >
+            <defs>
+              {["ink", "rust"].map((color) => (
+                <marker
+                  id={color}
+                  markerWidth="7"
+                  markerHeight="7"
+                  refX="6"
+                  refY="3.5"
+                  orient="auto"
+                >
+                  <path d="M0 0L7 3.5L0 7Z" fill={"var(--" + color + ")"} />
+                </marker>
+              ))}
+            </defs>
+            <g
+              fill="none"
+              stroke-width="2"
+              stroke="var(--ink)"
+              marker-end="url(#ink)"
+            >
+              <path d="M166 48L106 93" />
+              <path d="M226 48L286 93" />
+              <path d="M102 140L162 185" />
+              <path d="M225 188L285 143" />
+            </g>
+            <g
+              fill="none"
+              stroke-width="2.6"
+              stroke="var(--rust)"
+              marker-end="url(#rust)"
+            >
+              <path data-arrow="1" visibility="hidden" d="M196 48V185" />
+              <path data-arrow="2" visibility="hidden" d="M140 118H251" />
+            </g>
+            {variables.map(([label, x, y, w]) => (
+              <g>
+                <rect
+                  x={x - w / 2}
+                  y={y - 22}
+                  width={w}
+                  height="44"
+                  rx="22"
+                  fill="var(--paper)"
+                  stroke="var(--green)"
+                  stroke-width="1.6"
+                />
+                <text
+                  x={x}
+                  y={y + 6}
+                  text-anchor="middle"
+                  font-size="18"
+                  fill="var(--ink)"
+                >
+                  {label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        </div>
+        <div
+          class="choices"
+          role="group"
+          aria-label="Choose one change to the original graph"
+        >
+          {cases.map(([name], i) => (
+            <button aria-pressed={i === 0 ? "true" : "false"}>{name}</button>
+          ))}
+        </div>
+        <div class="outcome" aria-live="polite">
+          {cases.map(([, title, text], i) => (
+            <div data-case={i} hidden={i !== 0}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+          <details>
+            <summary>Compare the two formulas</summary>
+            <p class="small">
+              In this example, Z is age, T is treatment, M is blood pressure and
+              Y is the outcome.
+            </p>
+            {["t", "t,z"].map((given, i) => (
+              <div
+                class="math"
+                set:html={katex.renderToString(
+                  "F_" +
+                    (i + 1) +
+                    "=\\sum_{z,m}P(z)\\,P(m\\mid " +
+                    given +
+                    ")\\,P(y\\mid m,z)",
+                )}
+              />
+            ))}
+          </details>
+        </div>
+      </div>
+      <p class="small">
+        Adapted from Figure 4. The arrows show the assumptions we make in this
+        example.
+      </p>
+    </section>
+  </div>
+  <div class="next bar">
+    <a href={base + "explore/"}>Try the graph editor →</a>
+    <a href={base + "search/"}>See what we found →</a>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll(".choices button");
+    const arrows = document.querySelectorAll<SVGPathElement>("[data-arrow]");
+    const outcomes = document.querySelectorAll<HTMLElement>("[data-case]");
+    const graph = document.querySelector(".plot svg")!;
+    const original = graph.getAttribute("aria-label");
+    buttons.forEach((button, i) =>
+      button.addEventListener("click", () => {
+        buttons.forEach((b, j) =>
+          b.setAttribute("aria-pressed", String(i === j)),
+        );
+        arrows.forEach((a) =>
+          a.setAttribute(
+            "visibility",
+            Number(a.dataset.arrow) === i ? "visible" : "hidden",
+          ),
+        );
+        outcomes.forEach((outcome, j) => (outcome.hidden = i !== j));
+        graph.setAttribute(
+          "aria-label",
+          original +
+            [
+              "",
+              " Age also affects blood pressure directly.",
+              " Treatment also affects the outcome directly.",
+            ][i],
+        );
+      }),
+    );
+  </script>
+</Layout>
+<style>
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    position: relative;
+    padding: 3px 0 26px 57px;
+    max-width: none;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 36px;
+    bottom: 0;
+    border-left: 1px solid #a4c6ba;
+  }
+  .number {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--paper);
+    font-weight: 600;
+  }
+  h2 {
+    font-size: clamp(25px, 2.2vw, 31px);
+    margin: 0 0 8px;
+  }
+  .loop {
+    padding-left: 57px;
+    color: var(--green);
+    font-size: 16px;
+    font-weight: 550;
+    position: relative;
+  }
+  .loop::before {
+    content: "↺";
+    position: absolute;
+    left: 7px;
+    top: -4px;
+    font-size: 26px;
+  }
+  .plot {
+    padding: 20px;
+  }
+  .plot h2 {
+    margin: 10px 0 14px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+  }
+  .choices {
+    display: flex;
+    gap: 4px;
+    padding: 12px 10px;
+    border-block: 1px solid var(--line);
+  }
+  button {
+    flex: auto;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.25;
+    border-radius: 7px;
+    min-height: 44px;
+    padding: 4px;
+  }
+  button:hover {
+    background: var(--soft);
+  }
+  button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .outcome {
+    padding: 18px 20px;
+    font-size: 16px;
+  }
+  h3 {
+    color: var(--green);
+    margin: 0 0 6px;
+    font-size: 18px;
+  }
+  details {
+    margin-top: 9px;
+  }
+  details p {
+    margin-top: 2px;
+  }
+  .math {
+    font-size: clamp(12px, 3.2vw, 16px);
+    margin-top: 14px;
+  }
+  @media (max-width: 560px) {
+    li,
+    .loop {
+      padding-left: 46px;
+    }
+    .plot,
+    .outcome {
+      padding: 14px;
+    }
+    button {
+      font-size: 13px;
+    }
+    .choices {
+      padding: 7px 5px;
+    }
+    .math {
+      font-size: 3.2vw;
+    }
+  }
+</style>

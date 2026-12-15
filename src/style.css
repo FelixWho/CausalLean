@@ -107,8 +107,19 @@ select {
   outline: 3px solid #298eac;
   outline-offset: 4px;
 }
+nav .short {
+  display: none;
+}
+@media (max-width: 810px) {
+  nav .short {
+    display: inline;
+  }
+  nav .long {
+    display: none;
+  }
+}
 nav {
-  gap: 32px;
+  gap: 26px;
 }
 nav a,
 .repo,

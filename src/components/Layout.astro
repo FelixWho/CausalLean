@@ -5,8 +5,9 @@ const { page, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const links = [
   ["Explore", "explore/"],
-  ["Verification map", "verification/"],
-  ["Search results", "search/"],
+  ["Pipeline", "pipeline/"],
+  ["Verification map", "verification/", "Verification"],
+  ["Search results", "search/", "Results"],
 ];
 ---
 
@@ -27,12 +28,19 @@ const links = [
           Causal<span>Lean</span>
         </a>
         <nav aria-label="Main">
-          {links.map(([name, path]) => (
+          {links.map(([name, path, short]) => (
             <a
               href={base + path}
               aria-current={name === page ? "page" : undefined}
             >
-              {name}
+              {short ? (
+                <>
+                  <span class="long">{name}</span>
+                  <span class="short">{short}</span>
+                </>
+              ) : (
+                name
+              )}
             </a>
           ))}
         </nav>
