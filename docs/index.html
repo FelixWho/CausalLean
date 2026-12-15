@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CausalLean</title>
+  <meta name="description" content="Formalizing causal inference in Lean.">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #faf9f5;
+      color: #192f32;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    main { padding: 3rem 0; }
+    h1 {
+      font: normal clamp(3rem, 12vw, 7rem)/1 Georgia, serif;
+      letter-spacing: -.065em;
+      margin: .25em 0 .16em;
+    }
+    span { color: #097568; }
+    p { margin: 0 0 2rem; font-size: clamp(1rem, 3vw, 1.3rem); }
+    a {
+      display: inline-block;
+      background: #192f32;
+      color: white;
+      padding: .8rem 1.25rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover, a:focus-visible { background: #097568; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg width="132" height="88" viewBox="0 0 132 88" aria-hidden="true">
+      <defs>
+        <marker id="arrow" markerWidth="6" markerHeight="6" refX="5"
+                refY="3" orient="auto">
+          <path d="M0 0 L6 3 L0 6Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g stroke="currentColor" stroke-width="2" marker-end="url(#arrow)">
+        <path d="M60 22 L23 62"/>
+        <path d="M72 22 L109 62"/>
+        <path d="M23 72 H104"/>
+      </g>
+      <circle cx="66" cy="15" r="10" fill="#097568"/>
+      <circle cx="14" cy="72" r="9" fill="currentColor"/>
+      <circle cx="118" cy="72" r="9" fill="currentColor"/>
+    </svg>
+    <h1>Causal<span>Lean</span></h1>
+    <p>Formalizing causal inference in Lean.</p>
+    <a href="https://github.com/FelixWho/CausalLean">View on GitHub ↗</a>
+  </main>
+</body>
+</html>
