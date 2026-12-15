@@ -1,8 +1,8 @@
 ---
+import { pageUrl } from "../lib/navigation.mjs";
 import Layout from "../components/Layout.astro";
 import Formula from "../components/Formula.astro";
 import { shapes } from "../lib/criteria.mjs";
-const base = import.meta.env.BASE_URL;
 const cells = [
   [
     "Both checks",
@@ -106,7 +106,7 @@ const cells = [
     </p>
     <div class="list">
       {shapes.map((shape, i) => (
-        <a class="row" href={base + "explore/?shape=" + (i + 1)}>
+        <a class="row" href={pageUrl("explore/", { shape: String(i + 1) })}>
           <span>Shape 0{i + 1}</span>
           <Formula shape={shape} />
           <span>{shape.clauses.length} clauses</span>

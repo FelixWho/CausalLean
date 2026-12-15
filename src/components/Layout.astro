@@ -1,24 +1,9 @@
 ---
 import "../style.css";
+import { links, pageUrl } from "../lib/navigation.mjs";
 import "katex/dist/katex.min.css";
 const { page, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const links = [
-  { name: "Pipeline", path: "pipeline/", action: "See how it works" },
-  { name: "Explore", path: "explore/", action: "Try a formula on a graph" },
-  {
-    name: "Search results",
-    path: "search/",
-    short: "Results",
-    action: "See what the search found",
-  },
-  {
-    name: "Verification map",
-    path: "verification/",
-    short: "Verification",
-    action: "See how we check the proofs",
-  },
-];
 const current = links.findIndex((link) => link.name === page);
 if (current < 0) throw new Error("Missing navigation entry for " + page);
 const previous = links[current - 1] ?? { name: "Home", path: "" };
@@ -40,14 +25,14 @@ const next = links[current + 1] ?? {
   <body>
     <header>
       <div class="wrap mast">
-        <a class="brand" href={base}>
+        <a class="brand" href={pageUrl("")}>
           <img src={base + "mark.svg"} width="34" height="32" alt="" />
           Causal<span>Lean</span>
         </a>
         <nav aria-label="Main">
           {links.map(({ name, path, short }) => (
             <a
-              href={base + path}
+              href={pageUrl(path)}
               aria-current={name === page ? "page" : undefined}
             >
               {short ? (
@@ -69,10 +54,10 @@ const next = links[current + 1] ?? {
     <main class="wrap">
       <slot />
       <div class="next bar" role="navigation" aria-label="Page sequence">
-        <a rel="prev" href={base + previous.path}>
+        <a rel="prev" href={pageUrl(previous.path)}>
           ← {previous.name}
         </a>
-        <a rel="next" href={base + next.path}>
+        <a rel="next" href={pageUrl(next.path)}>
           {next.action} →
         </a>
       </div>
@@ -83,7 +68,7 @@ const next = links[current + 1] ?? {
         Based on <cite>Verifier-Guided Search of Identifying Formulas</cite> ·
         Preliminary results
       </span>
-      <a href={base + "search/#research"}>Research &amp; references ↗</a>
+      <a href={pageUrl("search/") + "#research"}>Research &amp; references ↗</a>
     </footer>
   </body>
 </html>

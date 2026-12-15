@@ -167,9 +167,13 @@ function update() {
     result.className = "result " + (good ? "teal" : "clay");
   });
   const url = new URL(location.href);
-  url.searchParams.set("shape", String(selected + 1));
-  url.searchParams.set("dag", edges.join(","));
-  if (selected === 3 && edges === example) url.search = "";
+  if (selected === 3 && edges === example) {
+    url.searchParams.delete("shape");
+    url.searchParams.delete("dag");
+  } else {
+    url.searchParams.set("shape", String(selected + 1));
+    url.searchParams.set("dag", edges.join(","));
+  }
   history.replaceState(null, "", url);
 }
 
