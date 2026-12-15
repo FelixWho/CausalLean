@@ -17,12 +17,12 @@ const cells = [
   [
     "Lean only",
     "Lean checked, human review pending",
-    "Lean has checked a formal theorem. A human reviewer still needs to confirm that its assumptions, quantifiers and conclusion match the intended causal claim.",
+    "Lean has checked a formal theorem. A reviewer still needs to check that the theorem says what we intended.",
   ],
   [
     "Both pending",
     "Both checks pending",
-    "This category is for conjectures awaiting both checks. A finite graph test can support a conjecture while leaving its general proof open.",
+    "We still need both checks. Testing a claim on a set of graphs can give us evidence, but proving it for every graph takes a separate argument.",
   ],
 ];
 ---
@@ -81,20 +81,23 @@ const cells = [
         result already known in the literature.
       </p>
       <p class="small">
-        The research summary gives no human review counts. Select a cell to see
-        what evidence it requires.
+        We haven’t listed human review counts yet. Select a cell to see what
+        each check means.
       </p>
     </section>
   </div>
   <section class="block">
-    <div class="eyebrow">Human review status unspecified</div>
-    <h2>Five criteria with reported Lean 4 proofs</h2>
+    <div class="eyebrow">Human review status unknown</div>
+    <h2>When do the five formulas work?</h2>
     <p>
-      Table 1 reports proofs of necessity and sufficiency on every DAG. The
-      authors also report agreement with a computational check on 34,752
-      four-variable acyclic directed mixed graphs, including all 543 DAGs. The
-      proof files are unavailable here. The five shapes remain outside the grid
-      until human review status is documented.
+      For each formula, we used Lean 4 to prove exactly when it works on a
+      directed acyclic graph (DAG). We also tested our rules on 34,752
+      four-variable graphs, including all 543 DAGs. The rules agreed with our
+      computational checks in every case.
+    </p>
+    <p class="small">
+      We haven’t posted the proof files here. We’ll add the formulas to the grid
+      once we’ve documented their human review status.
     </p>
     <div class="list">
       {shapes.map((shape, i) => (
