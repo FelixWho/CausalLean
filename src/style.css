@@ -361,8 +361,21 @@ footer {
 .block {
   scroll-margin-top: 16px;
 }
+.intro-copy {
+  margin: -10px 0 30px;
+  max-width: 70ch;
+}
 .next {
-  padding: 25px 0 0;
+  padding-top: 16px;
+}
+.next a {
+  padding-block: 10px;
+}
+.next a[rel="prev"] {
+  color: var(--quiet);
+}
+.next a[rel="next"] {
+  margin-left: auto;
 }
 footer.wrap {
   padding-block: 22px 30px;

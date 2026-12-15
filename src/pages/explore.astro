@@ -2,7 +2,6 @@
 import Layout from "../components/Layout.astro";
 import Formula from "../components/Formula.astro";
 import { shapes, pairs, measurements } from "../lib/criteria.mjs";
-const base = import.meta.env.BASE_URL;
 ---
 
 <Layout
@@ -20,6 +19,10 @@ const base = import.meta.env.BASE_URL;
     Can we estimate the effect if <em>B</em> and <em>Y</em>
     <br class="wide" /> are never measured together?
   </h1>
+  <p class="intro-copy">
+    In this graph, T is the treatment, Y is the outcome, and A and B are two
+    other measurements. Change an arrow to see whether the formula still works.
+  </p>
   <div class="spread">
     <section aria-label="Graph editor">
       <div class="plate">
@@ -244,9 +247,5 @@ const base = import.meta.env.BASE_URL;
       graph-specific simplification.
     </p>
   </section>
-  <div class="next bar">
-    <span>What evidence supports these criteria?</span>
-    <a href={base + "verification/"}>Open verification map →</a>
-  </div>
   <script src="../explore.js"></script>
 </Layout>

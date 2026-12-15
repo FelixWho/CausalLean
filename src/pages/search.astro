@@ -1,6 +1,5 @@
 ---
 import Layout from "../components/Layout.astro";
-const base = import.meta.env.BASE_URL;
 const stages = [
   [
     "1,347",
@@ -40,9 +39,14 @@ const stages = [
     How many ways can we identify
     <br class="wide" /> <em>the same effect?</em>
   </h1>
+  <p class="intro-copy">
+    The explorer lets you compare five formulas on a small graph. In our search,
+    we started with 1,347 candidates on a graph with ten variables. Select a
+    count to follow the search.
+  </p>
   <div class="counts">
     {stages.map(([count, label], i) => (
-      <button data-step={i} aria-pressed={i === 2 ? "true" : "false"}>
+      <button data-step={i} aria-pressed={i === 0 ? "true" : "false"}>
         <strong>{count}</strong>
         {label}
       </button>
@@ -50,7 +54,7 @@ const stages = [
   </div>
   <div aria-live="polite">
     {stages.map(([, , title, text], i) => (
-      <section data-stage={i} hidden={i !== 2}>
+      <section data-stage={i} hidden={i !== 0}>
         <h2>{title}</h2>
         <p>{text}</p>
       </section>
@@ -60,13 +64,13 @@ const stages = [
     <div class="eyebrow">
       Novelty search &nbsp; / &nbsp; 51 classes examined
     </div>
-    <h2>21 separated from the library, 30 undecided</h2>
+    <h2>Where did the formulas differ?</h2>
     <p>
-      We compared each candidate with the formulas in our library. For 21
-      classes, we found a graph for every comparison where our candidate worked
-      and the library formula failed. The graph could differ from one comparison
-      to the next. After four rounds, we still couldn’t settle the other 30
-      cases.
+      We selected 51 of the 126 groups of equivalent formulas. For 21 groups, we
+      could find a counterexample for every formula in our library. In each
+      comparison, our candidate worked on a graph where the library formula
+      failed. The graph could change between comparisons. The other 30 groups
+      remained undecided after four rounds.
     </p>
     <p>
       Our library covers the g-formula, back-door and front-door adjustment,
@@ -74,10 +78,6 @@ const stages = [
       still appear in earlier research.
     </p>
   </section>
-  <div class="next bar">
-    <a href={base + "explore/"}>← Try the four-variable example</a>
-    <a href={base + "verification/"}>Verification map →</a>
-  </div>
   <section class="block">
     <div class="eyebrow">Our methods</div>
     <h2>How do we check a formula?</h2>
@@ -87,7 +87,7 @@ const stages = [
       check the proof that the rule covers exactly the right cases.
     </p>
   </section>
-  <section class="block" id="research">
+  <section slot="references" class="block" id="research">
     <div class="eyebrow">Research &amp; references</div>
     <h2>Verifier-Guided Search of Identifying Formulas</h2>
     <p>

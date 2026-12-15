@@ -35,6 +35,11 @@ const cells = [
   <h1>
     Who has checked the <em>proof?</em>
   </h1>
+  <p class="intro-copy">
+    Finding a formula that works on one graph is the first step. To show when it
+    works in general, we need a proof. We track human review and formal
+    verification in Lean separately.
+  </p>
   <div class="spread">
     <section class="matrix" aria-label="Human review by Lean status">
       <span></span>
@@ -88,7 +93,7 @@ const cells = [
   </div>
   <section class="block">
     <div class="eyebrow">Human review status unknown</div>
-    <h2>When do the five formulas work?</h2>
+    <h2>What have we proved about the five formulas?</h2>
     <p>
       For each formula, we used Lean 4 to prove exactly when it works on a
       directed acyclic graph (DAG). We also tested our rules on 34,752
@@ -110,10 +115,6 @@ const cells = [
       ))}
     </div>
   </section>
-  <div class="next bar">
-    <span>Where did the five shapes come from?</span>
-    <a href={base + "search/"}>See search results →</a>
-  </div>
   <script>
     const buttons = document.querySelectorAll("[data-cell]");
     const panels = document.querySelectorAll<HTMLElement>("[data-category]");

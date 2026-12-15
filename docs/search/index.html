@@ -1,28 +1,34 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search results · CausalLean</title><meta name="description" content="Follow a search for identifying formulas on one sampled ten-variable DAG, from candidate enumeration to comparison with existing procedures."><link rel="icon" href="/CausalLean/mark.svg"><link rel="stylesheet" href="/CausalLean/_astro/explore.BuiNoGv5.css">
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search results · CausalLean</title><meta name="description" content="Follow a search for identifying formulas on one sampled ten-variable DAG, from candidate enumeration to comparison with existing procedures."><link rel="icon" href="/CausalLean/mark.svg"><link rel="stylesheet" href="/CausalLean/_astro/explore.C5WN3_IU.css">
 <link rel="stylesheet" href="/CausalLean/_astro/explore.C1kDHbgL.css"></head> <body> <header> <div class="wrap mast"> <a class="brand" href="/CausalLean/"> <img src="/CausalLean/mark.svg" width="34" height="32" alt="">
-Causal<span>Lean</span> </a> <nav aria-label="Main"> <a href="/CausalLean/explore/"> Explore </a><a href="/CausalLean/pipeline/"> Pipeline </a><a href="/CausalLean/verification/">  <span class="long">Verification map</span> <span class="short">Verification</span>  </a><a href="/CausalLean/search/" aria-current="page">  <span class="long">Search results</span> <span class="short">Results</span>  </a> </nav> <a class="repo" href="https://github.com/FelixWho/CausalLean">
+Causal<span>Lean</span> </a> <nav aria-label="Main"> <a href="/CausalLean/pipeline/"> Pipeline </a><a href="/CausalLean/explore/"> Explore </a><a href="/CausalLean/search/" aria-current="page">  <span class="long">Search results</span> <span class="short">Results</span>  </a><a href="/CausalLean/verification/">  <span class="long">Verification map</span> <span class="short">Verification</span>  </a> </nav> <a class="repo" href="https://github.com/FelixWho/CausalLean">
 GitHub ↗
 </a> </div> </header> <main class="wrap">  <div class="eyebrow">
 Preliminary results &nbsp; / &nbsp; One graph with 10 variables
 </div> <h1>
 How many ways can we identify
-<br class="wide"> <em>the same effect?</em> </h1> <div class="counts"> <button data-step="0" aria-pressed="false"> <strong>1,347</strong> Candidates </button><button data-step="1" aria-pressed="false"> <strong>322</strong> Valid formulas </button><button data-step="2" aria-pressed="true"> <strong>147</strong> Outside the library </button><button data-step="3" aria-pressed="false"> <strong>126</strong> Distinct classes </button> </div> <div aria-live="polite"> <section data-stage="0" hidden> <h2>Two sources of formulas</h2> <p>We started with 199 formulas from our library of existing methods. We generated another 1,148 by combining simpler probabilities.</p> </section><section data-stage="1" hidden> <h2>Does it work on this graph?</h2> <p>We found 322 formulas that give the correct treatment effect on this graph. Next, we wanted to know which other graphs each formula works on.</p> </section><section data-stage="2"> <h2>Could a familiar formula look different?</h2> <p>We found that 175 of the 322 valid formulas always give the same answer as a formula in our library. That left 147 to compare.</p> </section><section data-stage="3" hidden> <h2>Different expressions can give the same answer</h2> <p>We grouped formulas that always give the same answer. The 147 formulas fell into 126 groups, called classes, with 14 different shapes. We examined up to five classes per shape.</p> </section> </div> <section class="block"> <div class="eyebrow">
+<br class="wide"> <em>the same effect?</em> </h1> <p class="intro-copy">
+The explorer lets you compare five formulas on a small graph. In our search,
+    we started with 1,347 candidates on a graph with ten variables. Select a
+    count to follow the search.
+</p> <div class="counts"> <button data-step="0" aria-pressed="true"> <strong>1,347</strong> Candidates </button><button data-step="1" aria-pressed="false"> <strong>322</strong> Valid formulas </button><button data-step="2" aria-pressed="false"> <strong>147</strong> Outside the library </button><button data-step="3" aria-pressed="false"> <strong>126</strong> Distinct classes </button> </div> <div aria-live="polite"> <section data-stage="0"> <h2>Two sources of formulas</h2> <p>We started with 199 formulas from our library of existing methods. We generated another 1,148 by combining simpler probabilities.</p> </section><section data-stage="1" hidden> <h2>Does it work on this graph?</h2> <p>We found 322 formulas that give the correct treatment effect on this graph. Next, we wanted to know which other graphs each formula works on.</p> </section><section data-stage="2" hidden> <h2>Could a familiar formula look different?</h2> <p>We found that 175 of the 322 valid formulas always give the same answer as a formula in our library. That left 147 to compare.</p> </section><section data-stage="3" hidden> <h2>Different expressions can give the same answer</h2> <p>We grouped formulas that always give the same answer. The 147 formulas fell into 126 groups, called classes, with 14 different shapes. We examined up to five classes per shape.</p> </section> </div> <section class="block"> <div class="eyebrow">
 Novelty search &nbsp; / &nbsp; 51 classes examined
-</div> <h2>21 separated from the library, 30 undecided</h2> <p>
-We compared each candidate with the formulas in our library. For 21
-      classes, we found a graph for every comparison where our candidate worked
-      and the library formula failed. The graph could differ from one comparison
-      to the next. After four rounds, we still couldn’t settle the other 30
-      cases.
+</div> <h2>Where did the formulas differ?</h2> <p>
+We selected 51 of the 126 groups of equivalent formulas. For 21 groups, we
+      could find a counterexample for every formula in our library. In each
+      comparison, our candidate worked on a graph where the library formula
+      failed. The graph could change between comparisons. The other 30 groups
+      remained undecided after four rounds.
 </p> <p>
 Our library covers the g-formula, back-door and front-door adjustment,
       complete adjustment and ID. A formula can fall outside our library and
       still appear in earlier research.
-</p> </section> <div class="next bar"> <a href="/CausalLean/explore/">← Try the four-variable example</a> <a href="/CausalLean/verification/">Verification map →</a> </div> <section class="block"> <div class="eyebrow">Our methods</div> <h2>How do we check a formula?</h2> <p>
+</p> </section> <section class="block"> <div class="eyebrow">Our methods</div> <h2>How do we check a formula?</h2> <p>
 We use HiProF to check candidate formulas and compare them with one
       another. Once we have a rule for when a formula works, we use Lean to
       check the proof that the rule covers exactly the right cases.
-</p> </section> <section class="block" id="research"> <div class="eyebrow">Research &amp; references</div> <h2>Verifier-Guided Search of Identifying Formulas</h2> <p>
+</p> </section>  <script type="module">const r=document.querySelectorAll("[data-step]"),c=document.querySelectorAll("[data-stage]");r.forEach((s,a)=>s.addEventListener("click",()=>{r.forEach((e,t)=>e.setAttribute("aria-pressed",String(a===t))),c.forEach((e,t)=>e.hidden=a!==t)}));</script>  <div class="next bar" role="navigation" aria-label="Page sequence"> <a rel="prev" href="/CausalLean/explore/">
+← Explore </a> <a rel="next" href="/CausalLean/verification/"> See how we check the proofs →
+</a> </div> <section class="block" id="research"> <div class="eyebrow">Research &amp; references</div> <h2>Verifier-Guided Search of Identifying Formulas</h2> <p>
 Yahang Qi, Felix Hu, Freni Francesco, Andrew Kim, Sebastian Weichwald and
       Zhijing Jin
 </p> <p class="small">
@@ -39,7 +45,7 @@ Shpitser &amp; Pearl (2006). Identification of joint interventional
 Perković et al. (2018). Complete graphical characterization and
         construction of adjustment sets in Markov equivalence classes of
         ancestral graphs.
-</li> </ul> </section> <script type="module">const r=document.querySelectorAll("[data-step]"),c=document.querySelectorAll("[data-stage]");r.forEach((s,a)=>s.addEventListener("click",()=>{r.forEach((e,t)=>e.setAttribute("aria-pressed",String(a===t))),c.forEach((e,t)=>e.hidden=a!==t)}));</script>  </main> <footer class="wrap"> <span>
+</li> </ul> </section> </main> <footer class="wrap"> <span>
 Based on <cite>Verifier-Guided Search of Identifying Formulas</cite> ·
         Preliminary results
 </span> <a href="/CausalLean/search/#research">Research &amp; references ↗</a> </footer> </body></html>

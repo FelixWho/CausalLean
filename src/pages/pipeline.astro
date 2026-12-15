@@ -1,7 +1,6 @@
 ---
 import Layout from "../components/Layout.astro";
 import katex from "katex";
-const base = import.meta.env.BASE_URL;
 const steps = [
   [
     "Find a formula",
@@ -51,7 +50,8 @@ const variables = [
 >
   <div class="eyebrow">Discovery pipeline</div>
   <h1>
-    How do we know when <br class="wide" />a formula <em>works?</em>
+    How do we find formulas <br class="wide" />
+    and prove <em>when they work?</em>
   </h1>
   <div class="spread">
     <section aria-label="Four steps of discovery">
@@ -181,10 +181,6 @@ const variables = [
         example.
       </p>
     </section>
-  </div>
-  <div class="next bar">
-    <a href={base + "explore/"}>Try the graph editor →</a>
-    <a href={base + "search/"}>See what we found →</a>
   </div>
   <script>
     const buttons = document.querySelectorAll(".choices button");

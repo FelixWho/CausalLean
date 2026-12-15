@@ -4,11 +4,28 @@ import "katex/dist/katex.min.css";
 const { page, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const links = [
-  ["Explore", "explore/"],
-  ["Pipeline", "pipeline/"],
-  ["Verification map", "verification/", "Verification"],
-  ["Search results", "search/", "Results"],
+  { name: "Pipeline", path: "pipeline/", action: "See how it works" },
+  { name: "Explore", path: "explore/", action: "Try a formula on a graph" },
+  {
+    name: "Search results",
+    path: "search/",
+    short: "Results",
+    action: "See what the search found",
+  },
+  {
+    name: "Verification map",
+    path: "verification/",
+    short: "Verification",
+    action: "See how we check the proofs",
+  },
 ];
+const current = links.findIndex((link) => link.name === page);
+if (current < 0) throw new Error("Missing navigation entry for " + page);
+const previous = links[current - 1] ?? { name: "Home", path: "" };
+const next = links[current + 1] ?? {
+  action: "Return to the pipeline",
+  path: links[0].path,
+};
 ---
 
 <!doctype html>
@@ -28,7 +45,7 @@ const links = [
           Causal<span>Lean</span>
         </a>
         <nav aria-label="Main">
-          {links.map(([name, path, short]) => (
+          {links.map(({ name, path, short }) => (
             <a
               href={base + path}
               aria-current={name === page ? "page" : undefined}
@@ -51,6 +68,15 @@ const links = [
     </header>
     <main class="wrap">
       <slot />
+      <div class="next bar" role="navigation" aria-label="Page sequence">
+        <a rel="prev" href={base + previous.path}>
+          ← {previous.name}
+        </a>
+        <a rel="next" href={base + next.path}>
+          {next.action} →
+        </a>
+      </div>
+      <slot name="references" />
     </main>
     <footer class="wrap">
       <span>

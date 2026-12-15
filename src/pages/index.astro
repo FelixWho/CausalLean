@@ -25,11 +25,10 @@ const description =
         </h1>
         <p>{description}</p>
         <div class="actions">
-          <a class="btn" href={base + "explore/"}>
-            Explore formulas <span>→</span>
+          <a class="btn" href={base + "pipeline/"}>
+            See how it works <span>→</span>
           </a>
-          <a href={base + "pipeline/"}>How it works</a>
-          <a href={base + "verification/"}>Verification map</a>
+          <a href={base + "explore/"}>Explore formulas</a>
         </div>
       </div>
     </main>
@@ -98,15 +97,10 @@ const description =
   }
   @media (max-width: 560px) {
     .actions {
-      display: grid;
-      grid-template-columns: auto auto;
-      gap: 5px 18px;
-      font-size: 15px;
-    }
-    .actions .btn {
-      grid-column: 1 / -1;
-      justify-self: center;
+      flex-direction: column;
+      gap: 5px;
       margin-top: 24px;
+      font-size: 15px;
     }
     img {
       width: 60px;
