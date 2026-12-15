@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL;
 const steps = [
   [
     "Find a formula",
-    "We ask an AI model to draw a graph of what causes what and suggest a formula for the treatment’s effect. We use HiProF to check the formula and look for duplicates.",
+    "We use AI-guided search to explore causal graphs and candidate formulas for a treatment’s effect. HiProF checks which formulas work and which are equivalent. These results guide what we explore next.",
   ],
   [
     "Compare it with known formulas",
