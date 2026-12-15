@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search results · CausalLean</title><meta name="description" content="Follow a search for identifying formulas on one sampled ten-variable DAG, from candidate enumeration to comparison with existing procedures."><link rel="icon" href="/CausalLean/mark.svg"><link rel="stylesheet" href="/CausalLean/_astro/explore.vo-teF-a.css">
+<link rel="stylesheet" href="/CausalLean/_astro/explore.C1kDHbgL.css"></head> <body> <header> <div class="wrap mast"> <a class="brand" href="/CausalLean/"> <img src="/CausalLean/mark.svg" width="34" height="32" alt="">
+Causal<span>Lean</span> </a> <nav aria-label="Main"> <a href="/CausalLean/explore/"> Explore </a><a href="/CausalLean/verification/"> Verification map </a><a href="/CausalLean/search/" aria-current="page"> Search results </a> </nav> <a class="repo" href="https://github.com/FelixWho/CausalLean">
+GitHub ↗
+</a> </div> </header> <main class="wrap">  <div class="eyebrow">
+Preliminary results &nbsp; / &nbsp; One 10-variable DAG
+</div> <h1>
+How many ways can we identify
+<br class="wide"> <em>the same effect?</em> </h1> <div class="counts"> <button data-step="0" aria-pressed="false"> <strong>1,347</strong> Candidates </button><button data-step="1" aria-pressed="false"> <strong>322</strong> Valid formulas </button><button data-step="2" aria-pressed="true"> <strong>147</strong> Outside the library </button><button data-step="3" aria-pressed="false"> <strong>126</strong> Distinct classes </button> </div> <div aria-live="polite"> <section data-stage="0" hidden> <h2>Two sources of formulas</h2> <p>The library returned 199 formulas. Enumeration added 1,148 factorizations with at most two summed variables and at most three conditioning variables per factor.</p> </section><section data-stage="1" hidden> <h2>Does it work on this graph?</h2> <p>The linear system check kept 322 formulas for the intervention target on the sampled DAG. A general criterion must say which other graphs the formula works on.</p> </section><section data-stage="2"> <h2>Could a familiar formula look different?</h2> <p>Of the 322 valid formulas, 175 were functionally equivalent to a formula from the library. Removing them left 147 for comparison.</p> </section><section data-stage="3" hidden> <h2>Different expressions can give the same answer</h2> <p>Grouping the remaining 147 formulas by functional equivalence gave 126 classes in 14 shapes. The search examined up to five classes per shape.</p> </section> </div> <section class="block"> <div class="eyebrow">
+Novelty search &nbsp; / &nbsp; 51 classes examined
+</div> <h2>21 separated from the library, 30 undecided</h2> <p>
+For each of the 21 classes, the search found a graph for each library
+      comparison where the candidate works and the comparison formula fails.
+      Different comparisons can require different graphs. The other 30 classes
+      remained undecided after four rounds.
+</p> <p>
+The library covers the g-formula, back-door and front-door adjustment,
+      complete adjustment and ID. Separation from that library leaves the
+      question of prior publication open.
+</p> </section> <div class="next bar"> <a href="/CausalLean/explore/">← Try the four-variable example</a> <a href="/CausalLean/verification/">Verification map →</a> </div> <section class="block" id="research"> <div class="eyebrow">Research &amp; references</div> <h2>Verifier-Guided Search of Identifying Formulas</h2> <p>
+Yahang Qi, Felix Hu, Freni Francesco, Andrew Kim, Sebastian Weichwald and
+      Zhijing Jin
+</p> <p class="small">
+The preliminary summary supplies the counts in Section 3 and the five
+      criteria in Table 1. The interactive four-variable example and binary
+      counterexamples illustrate the criteria separately from the sampled
+      ten-variable graph in Figure 2.
+</p> <ul> <li>
+Robins (1986). A new approach to causal inference in mortality studies
+        with a sustained exposure period.
+</li> <li>Pearl (1995). Causal diagrams for empirical research.</li> <li>
+Shpitser &amp; Pearl (2006). Identification of joint interventional
+        distributions in recursive semi-Markovian causal models.
+</li> <li>
+Perković et al. (2018). Complete graphical characterization and
+        construction of adjustment sets in Markov equivalence classes of
+        ancestral graphs.
+</li> </ul> </section> <script type="module">const r=document.querySelectorAll("[data-step]"),c=document.querySelectorAll("[data-stage]");r.forEach((s,a)=>s.addEventListener("click",()=>{r.forEach((e,t)=>e.setAttribute("aria-pressed",String(a===t))),c.forEach((e,t)=>e.hidden=a!==t)}));</script>  </main> <footer class="wrap"> <span>
+Based on <cite>Verifier-Guided Search of Identifying Formulas</cite> ·
+        Preliminary results
+</span> <a href="/CausalLean/search/#research">Research &amp; references ↗</a> </footer> </body></html>

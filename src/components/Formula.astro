@@ -1,0 +1,15 @@
+---
+import katex from "katex";
+const { shape } = Astro.props;
+const terms = shape.factors.map((f: string) => {
+  const [v, ...given] = f.toLowerCase();
+  return "P(" + v + (given.length ? "\\mid " + given.join(",") : "") + ")";
+});
+const render = (tex: string) => katex.renderToString(tex);
+---
+
+<span class="formula">
+  <span set:html={render("\\sum_{a,b}")} />
+  <span class="teal" set:html={render(terms.slice(0, 2).join("\\,"))} />
+  <span class="clay" set:html={render(terms[2])} />
+</span>

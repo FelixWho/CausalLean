@@ -1,0 +1,126 @@
+---
+import Layout from "../components/Layout.astro";
+import Formula from "../components/Formula.astro";
+import { shapes } from "../lib/criteria.mjs";
+const base = import.meta.env.BASE_URL;
+const cells = [
+  [
+    "Both checks",
+    "Both checks complete",
+    "A reviewer has verified the argument and Lean has checked the formal proof. Compare the assumptions and the conclusions of both versions.",
+  ],
+  [
+    "Human only",
+    "Human verification complete",
+    "A reviewer has checked the derivation. Formalization or verification in Lean is still pending.",
+  ],
+  [
+    "Lean only",
+    "Lean checked, human review pending",
+    "Lean has checked a formal theorem. A human reviewer still needs to confirm that its assumptions, quantifiers and conclusion match the intended causal claim.",
+  ],
+  [
+    "Both pending",
+    "Both checks pending",
+    "This category is for conjectures awaiting both checks. A finite graph test can support a conjecture while leaving its general proof open.",
+  ],
+];
+---
+
+<Layout
+  page="Verification map"
+  description="Explore the difference between a human review, a Lean proof and a computational check of a causal identification criterion."
+>
+  <div class="eyebrow">Evidence for each graphical criterion</div>
+  <h1>
+    Who has checked the <em>proof?</em>
+  </h1>
+  <div class="spread">
+    <section class="matrix" aria-label="Human review by Lean status">
+      <span></span>
+      <span>
+        Lean proof
+        <br />
+        checked
+      </span>
+      <span>
+        Lean proof
+        <br />
+        pending
+      </span>
+      {cells.map(([label], i) => (
+        <>
+          {i % 2 === 0 && (
+            <span>
+              Human
+              <br />
+              {i === 0 ? "verified" : "review pending"}
+            </span>
+          )}
+          <button aria-pressed={i === 2 ? "true" : "false"} data-cell={i}>
+            <small>
+              {i < 2 ? "✓" : "·"} &nbsp; {i % 2 === 0 ? "✓" : "·"}
+            </small>
+            {label}
+          </button>
+        </>
+      ))}
+    </section>
+    <section class="answer">
+      <div class="eyebrow">Selected category</div>
+      <div aria-live="polite">
+        {cells.map(([_, title, body], i) => (
+          <div data-category={i} hidden={i !== 2}>
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="small">
+        Prior publication is a separate question. A Lean proof can establish a
+        result already known in the literature.
+      </p>
+      <p class="small">
+        The research summary gives no human review counts. Select a cell to see
+        what evidence it requires.
+      </p>
+    </section>
+  </div>
+  <section class="block">
+    <div class="eyebrow">Human review status unspecified</div>
+    <h2>Five criteria with reported Lean 4 proofs</h2>
+    <p>
+      Table 1 reports proofs of necessity and sufficiency on every DAG. The
+      authors also report agreement with a computational check on 34,752
+      four-variable acyclic directed mixed graphs, including all 543 DAGs. The
+      proof files are unavailable here. The five shapes remain outside the grid
+      until human review status is documented.
+    </p>
+    <div class="list">
+      {shapes.map((shape, i) => (
+        <a class="row" href={base + "explore/?shape=" + (i + 1)}>
+          <span>Shape 0{i + 1}</span>
+          <Formula shape={shape} />
+          <span>{shape.clauses.length} clauses</span>
+          <span>Explore →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="next bar">
+    <span>Where did the five shapes come from?</span>
+    <a href={base + "search/"}>See search results →</a>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll("[data-cell]");
+    const panels = document.querySelectorAll<HTMLElement>("[data-category]");
+    buttons.forEach((button, i) =>
+      button.addEventListener("click", () => {
+        buttons.forEach((el, j) =>
+          el.setAttribute("aria-pressed", String(i === j)),
+        );
+        panels.forEach((el, j) => (el.hidden = i !== j));
+      }),
+    );
+  </script>
+</Layout>

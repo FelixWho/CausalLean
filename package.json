@@ -1,0 +1,19 @@
+{
+  "name": "causallean",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "astro": "^5.18.2",
+    "katex": "^0.16.47",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}
