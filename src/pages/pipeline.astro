@@ -1,10 +1,11 @@
 ---
+import HiProF from "../components/HiProF.astro";
 import Layout from "../components/Layout.astro";
 import katex from "katex";
 const steps = [
   [
     "Find a formula",
-    "We use AI-guided search to explore causal graphs and candidate formulas for a treatment’s effect. HiProF checks which formulas work and which are equivalent. These results guide what we explore next.",
+    "We use AI-guided search to explore causal graphs and candidate formulas for a treatment’s effect.",
   ],
   [
     "Compare it with known formulas",
@@ -62,7 +63,16 @@ const variables = [
               {i + 1}
             </span>
             <h2>{heading}</h2>
-            <p>{body}</p>
+            <p>
+              {body}
+              {i === 0 && (
+                <>
+                  {" "}
+                  <HiProF /> checks which formulas work and which are
+                  equivalent. These results guide what we explore next.
+                </>
+              )}
+            </p>
           </li>
         ))}
       </ol>
@@ -177,8 +187,7 @@ const variables = [
         </div>
       </div>
       <p class="small">
-        Adapted from Figure 4. The arrows show the assumptions we make in this
-        example.
+        Each arrow represents a direct effect we assume in this example.
       </p>
     </section>
   </div>

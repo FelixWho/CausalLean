@@ -1,4 +1,5 @@
 ---
+import HiProF from "../components/HiProF.astro";
 import Layout from "../components/Layout.astro";
 const stages = [
   [
@@ -82,23 +83,13 @@ const stages = [
     <div class="eyebrow">Our methods</div>
     <h2>How do we check a formula?</h2>
     <p>
-      We use HiProF to check candidate formulas and compare them with one
+      We use <HiProF /> to check candidate formulas and compare them with one
       another. Once we have a rule for when a formula works, we use Lean to
       check the proof that the rule covers exactly the right cases.
     </p>
   </section>
   <section slot="references" class="block" id="research">
-    <div class="eyebrow">Research &amp; references</div>
-    <h2>Verifier-Guided Search of Identifying Formulas</h2>
-    <p>
-      Yahang Qi, Felix Hu, Freni Francesco, Andrew Kim, Sebastian Weichwald and
-      Zhijing Jin
-    </p>
-    <p class="small">
-      In our preliminary summary, we give the counts in Section 3 and the five
-      rules in Table 1. We use a smaller, four-variable graph in the explorer to
-      illustrate how the rules work.
-    </p>
+    <h2>Published references</h2>
     <ul>
       <li>
         Robins (1986). A new approach to causal inference in mortality studies

@@ -33,7 +33,7 @@ export function separated(edges, x, y, given) {
   return !seen.has(y);
 }
 
-// Table 1. Each row is a disjunction of clauses. Use the same expression
+// Each row is a disjunction of clauses. Use the same expression
 // tree for rendering and evaluation, including the nested OR in shape 1.
 const sep = ([x, y], given = "", cut = "") => ({
   label:
