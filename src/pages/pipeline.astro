@@ -72,17 +72,18 @@ import katex from "katex";
       </div>
       <ol class="extensions" start="5" aria-labelledby="extensions">
         <li>
-          <h2>Characterize when an ID formula is valid</h2>
+          <h2>Characterize the DAGs on which an ID formula is valid</h2>
           <p>
-            We turn each ID formula into a pattern <i>F</i> by replacing the
-            variables from the original DAG with placeholders for the treatment,
-            the outcome and any other variables the ID formula uses.
+            We know the ID formula is valid on the original DAG. Which other
+            DAGs admit the same ID formula? We keep its structure <i>F</i> fixed
+            while varying the graph and the choice of variables.
           </p>
           <p>
             The agent proposes a graphical criterion
-            <span set:html={katex.renderToString("C_F")} /> for when
-            <i>F</i> is valid. The criterion can use ancestry and d-separation
-            in a graph <i>G</i> and two variants of that graph,
+            <span set:html={katex.renderToString("C_F")} /> to determine whether{" "}
+            <i>F</i> is valid for a given DAG and choice of variables. The
+            criterion can use ancestry and d-separation in a graph <i>G</i> and
+            two variants of that graph,
             <span
               set:html={katex.renderToString(String.raw`G_{\overline{T}}`)}
             />
