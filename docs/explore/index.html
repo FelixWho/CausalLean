@@ -32,6 +32,11 @@ We use <strong class="teal" data-astro-cid-jsy7jxlt>Study 1</strong> to find the
         blood pressure at each age and treatment level.  <strong class="clay" data-astro-cid-jsy7jxlt>Study 2</strong>
 gives the outcome probabilities at those blood pressure and treatment
         levels. We average them over blood pressure and age using Study 1.
-</p> </section> </div> <script type="module">const t=document.getElementById("toggle"),n=document.getElementById("graph"),i=n.getAttribute("aria-label"),d=t.textContent;t.hidden=!1;let e=!1;t.addEventListener("click",()=>{e=!e,document.getElementById("direct").setAttribute("visibility",e?"visible":"hidden"),n.setAttribute("aria-label",i+(e?" Age also points to outcome.":"")),document.getElementById("valid").hidden=e,document.getElementById("invalid").hidden=!e,t.textContent=e?"− Remove the age → outcome arrow":d});</script>  <div class="next bar" role="navigation" aria-label="Page sequence"> <a rel="prev" href="/CausalLean/pipeline/?nav=75dc2853">
+</p> </section> </div> <p class="block" data-astro-cid-jsy7jxlt>
+Back-door adjustment for age requires measuring age and outcome together.
+    Neither study does. Under the original SCM assumptions, the alternative ID
+    formula lets us estimate the same treatment effect by combining the two
+    studies.
+</p> <script type="module">const t=document.getElementById("toggle"),n=document.getElementById("graph"),i=n.getAttribute("aria-label"),d=t.textContent;t.hidden=!1;let e=!1;t.addEventListener("click",()=>{e=!e,document.getElementById("direct").setAttribute("visibility",e?"visible":"hidden"),n.setAttribute("aria-label",i+(e?" Age also points to outcome.":"")),document.getElementById("valid").hidden=e,document.getElementById("invalid").hidden=!e,t.textContent=e?"− Remove the age → outcome arrow":d});</script>  <div class="next bar" role="navigation" aria-label="Page sequence"> <a rel="prev" href="/CausalLean/pipeline/?nav=75dc2853">
 ← Pipeline </a> <a rel="next" href="/CausalLean/search/?nav=75dc2853"> See example results →
 </a> </div> </main> <footer class="wrap"> <span>CausalLean</span> </footer> </body></html>
