@@ -141,8 +141,11 @@ const graphLabel =
     <p class="why">
       <strong>Why this works.</strong> Under the graph’s structural causal model
       (SCM) assumptions, once we know treatment and blood pressure, age gives no
-      further information about the outcome. Only the second ID formula lets us
-      estimate the same effect directly from the measurements we have.
+      further information about the outcome.
+    </p>
+    <p class="takeaway">
+      Alternative ID formulas can help us estimate a treatment effect when
+      neither study alone is enough.
     </p>
   </section>
 </Layout>
@@ -199,6 +202,12 @@ const graphLabel =
     margin: 12px 0 16px;
     font-size: clamp(16px, 4.7vw, 22px);
     text-align: center;
+  }
+  .takeaway {
+    max-width: none;
+    margin-top: 24px;
+    font-weight: 600;
+    color: var(--green);
   }
   .why {
     border-left: 2px solid var(--green);
