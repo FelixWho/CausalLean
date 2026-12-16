@@ -6,33 +6,29 @@ const stages = [
   [
     "1,347",
     "Candidates",
-    "Where did the candidates come from?",
-    "The search listed 199 candidates from existing procedures and 1,148 products of conditional probabilities, summed over at most two variables. Each factor conditioned on at most three variables.",
+    "199 candidates came from our library of established identification methods. The other 1,148 came from our search.",
   ],
   [
     "322",
     "Valid ID formulas",
-    "Which candidates identify the target?",
-    "The validity check returned 322 ID formulas for the outcome distribution under intervention. All 322 agree under the SCM assumptions of this graph. They can disagree outside that model class.",
+    "322 ID formulas recover the outcome distribution under intervention for every structural causal model compatible with this DAG.",
   ],
   [
     "147",
-    "Outside the library",
-    "Could a familiar ID formula look different?",
-    "For 175 of the 322, a library ID formula gives the same output for every strictly positive observational distribution, even without imposing the graph’s constraints. Removing these functional duplicates left 147.",
+    "Beyond the baseline",
+    "Of the 322 valid ID formulas, 175 were equivalent to ID formulas from established methods. That left 147.",
   ],
   [
     "126",
     "Distinct classes",
-    "Different expressions can give the same answer",
-    "Grouping the remaining 147 by equality on every strictly positive observational distribution yields 126 equivalence classes. They have 14 distinct patterns of conditioning and summation, up to variable renaming. We examined at most five classes per pattern, 51 in total.",
+    "The remaining 147 ID formulas fall into 126 classes. Two ID formulas belong to the same class if they agree for every strictly positive observational distribution.",
   ],
 ];
 ---
 
 <Layout
   page="Example results"
-  description="A comparison of candidate identification formulas on one ten-variable DAG, grouped by functional equivalence and compared across graphs."
+  description="We found 126 distinct classes of ID formulas beyond the baseline on a ten-node DAG."
 >
   <div class="eyebrow">
     Example results &nbsp; / &nbsp; Preliminary findings
@@ -42,10 +38,9 @@ const stages = [
     <br class="wide" /> <em>the same distribution?</em>
   </h1>
   <p class="intro-copy">
-    We searched for identification formulas on one directed acyclic graph (DAG)
-    with ten observed variables. Every candidate targets the same distribution
-    of <i>Y</i> under an intervention on <i>T</i>. Select a count to see how we
-    narrowed the search.
+    We searched this ten-node DAG for identification formulas that recover
+    the distribution of <i>Y</i> under an intervention on <i>T</i>. Select a count
+    to see what it represents.
   </p>
   <div class="spread">
     <ExampleDag />
@@ -59,11 +54,10 @@ const stages = [
         ))}
       </div>
       <div aria-live="polite">
-        {stages.map(([, , title, text], i) => (
-          <section data-stage={i} hidden={i !== 0}>
-            <h2>{title}</h2>
-            <p>{text}</p>
-          </section>
+        {stages.map(([, , text], i) => (
+          <p data-stage={i} hidden={i !== 0}>
+            {text}
+          </p>
         ))}
       </div>
     </div>
@@ -91,10 +85,8 @@ const stages = [
     padding: 14px 10px;
     font-size: 16px;
   }
-  [data-stage] h2 {
-    font-size: clamp(26px, 2.3vw, 32px);
-  }
   [data-stage] {
+    margin: 0;
     min-height: 0;
   }
 </style>

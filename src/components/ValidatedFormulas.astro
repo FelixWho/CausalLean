@@ -89,16 +89,14 @@ const criteria = [
 <section class="block" aria-labelledby="validated">
   <h2 id="validated">Five validated ID formulas</h2>
   <p>
-    We show each ID formula as a shape over{" "}
-    <span set:html={render("\\{t,y,a,b\\}")} /> with one instance on the
-    ten-node DAG shown in green. Each criterion is a disjunction of the listed
-    clauses. An ID formula is valid if and only if at least one of its clauses
+    Each row shows an ID formula and its application to the ten-node DAG in
+    green. The ID formula is valid if and only if at least one numbered clause
     holds.
   </p>
   <table aria-labelledby="validated">
     <thead>
       <tr>
-        <th scope="col">ID formula and instance on the example</th>
+        <th scope="col">ID formula and example</th>
         <th scope="col">
           Necessary and sufficient criterion <span set:html={render("C_F")} />
         </th>
