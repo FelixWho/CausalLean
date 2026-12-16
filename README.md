@@ -17,8 +17,8 @@ custom domain, keep the CNAME there and adjust the site and base in
 
 ## Research scope
 
-The explorer checks four-variable fully observed DAGs using d-separation
-and ancestry. It does not run Lean or reproduce the research pipeline.
+Explore illustrates one two-study ID formula on a four-variable DAG,
+with and without a direct arrow from age to outcome. It does not run Lean or reproduce the research pipeline.
 We track formal proof, human review and prior publication separately.
 
 The numerical examples in `src/lib/model.mjs` enumerate all binary assignments
