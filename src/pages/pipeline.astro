@@ -13,23 +13,20 @@ const cases = [
   [
     "Original",
     "Both ID formulas are valid",
-    "The graph implies that blood pressure is independent of age given treatment.",
+    "Given treatment, blood pressure is independent of age in this graph. The candidate and the baseline therefore give the same result.",
     String.raw`P(b\mid t,a)=P(b\mid t)`,
-    "Setting treatment leaves the age distribution unchanged. We average the outcome probability over blood pressure within each age group, then over age. This gives ID formula 2. The equality above lets us drop age from the blood pressure term, giving ID formula 1.",
   ],
   [
     "Age → Blood pressure",
-    "Only ID formula 2 is valid",
-    "At a fixed treatment level, blood pressure can now depend on age. The graph allows",
+    "Only the baseline remains valid",
+    "At the same treatment level, blood pressure can now vary with age. Only the baseline accounts for this possibility. The graph now allows",
     String.raw`P(b\mid t,a)\ne P(b\mid t).`,
-    "Consider binary variables. Age is equally likely to be 0 or 1. Treatment and blood pressure each copy age with probability 0.8, and the outcome copies blood pressure with probability 0.8. All copy errors are independent. At t = y = 1, ID formula 1 gives 0.608. ID formula 2 and the intervention both give 0.5.",
   ],
   [
     "Treatment → Outcome",
-    "Neither ID formula is valid",
-    "Both ID formulas omit treatment from the outcome term. A direct effect of treatment on the outcome allows",
+    "Both ID formulas can fail",
+    "Treatment can now affect the outcome directly. Both ID formulas omit treatment from the outcome term, even though the graph now allows",
     String.raw`P(y\mid a,b,t)\ne P(y\mid a,b).`,
-    "Let age, treatment and blood pressure be independent fair binary variables. Let the outcome copy treatment with probability 0.8 using independent noise. At t = y = 1, both ID formulas give 0.5, while the intervention gives 0.8.",
   ],
 ];
 const variables = [
@@ -42,69 +39,73 @@ const variables = [
 
 <Layout
   page="Pipeline"
-  description="How we find identification formulas for a treatment’s effect and prove when they work."
+  description="How we use agent-guided search, fast validity and novelty checks, and Lean proofs to find alternative identification formulas for a given DAG."
 >
   <div class="eyebrow">Discovery pipeline</div>
   <h1>
-    Why search for another <br class="wide" />
-    <em>identification formula?</em>
+    How do we find new <br class="wide" />
+    <em>identification formulas?</em>
   </h1>
   <p class="intro-copy">
-    An identification formula (ID formula) uses observational probabilities to
-    calculate the outcome distribution under an intervention. To be valid, it
-    must recover that distribution for every structural causal model (SCM)
-    compatible with the graph. Two ID formulas can both be valid under the same
-    SCM assumptions, yet only one may remain valid when we allow an additional
-    direct effect.
+    Established methods can tell us how to calculate a treatment effect from
+    observational data. But they may miss other ways to calculate the same
+    effect using different measurements. We search for those alternatives and
+    prove that they work on the given causal graph.
   </p>
   <Identification />
   <div class="spread">
-    <section aria-label="Three steps of discovery">
+    <section aria-label="Discovery steps">
       <ol>
         <li>
-          <h2>Find candidate ID formulas</h2>
+          <h2>Establish the baseline</h2>
           <p>
-            We want the probability of each outcome <i>y</i> if we set treatment{" "}
-            <i>T</i> to <i>t</i>, written
+            We fix a directed acyclic graph (DAG), a treatment <i>T</i> and an
+            outcome <i>Y</i>. Our baseline library includes established methods
+            such as the g-formula, back-door adjustment and the ID algorithm. We
+            collect the identification formulas (ID formulas) these methods
+            produce for this DAG.
+          </p>
+        </li>
+        <li>
+          <h2>Run an agent-guided search</h2>
+          <p>
+            An AI agent proposes other ID formulas for the distribution of{" "}
+            <i>Y</i> if we set <i>T</i> to <i>t</i>,
             <span
               set:html={katex.renderToString(
-                "P(Y=y\\mid\\operatorname{do}(T=t)).",
+                String.raw`P(Y\mid\operatorname{do}(T=t)).`,
               )}
             />
-            We use AI-guided search to propose ID formulas and <HiProF />
-            to screen them for counterexamples in linear Gaussian SCMs.
+            We use <HiProF /> to check each candidate quickly on the given DAG.
+            This gives the agent feedback as it searches, so it can discard
+            failed candidates and try new ones.
           </p>
         </li>
         <li>
-          <h2>Compare ID formulas across graphs</h2>
+          <h2>Filter for validity and novelty</h2>
           <p>
-            For each ID formula in our library, we look for a graph on which the
-            candidate is valid and the library ID formula is invalid. In the
-            example, only ID formula 2 remains valid when we allow age to affect
-            blood pressure directly.
+            For candidates that pass the validity check, we use <HiProF />
+            to estimate the distance to each baseline ID formula. We add arrows
+            to the DAG one at a time and compare when each ID formula stops
+            working. We use those distances to select candidates that differ
+            from what our baseline methods already produce.
           </p>
         </li>
         <li>
-          <h2>Prove the conditions for validity</h2>
+          <h2>Prove validity in Lean</h2>
           <p>
-            We use counterexamples to refine the graphical conditions we
-            propose. We then use Lean to check that the conditions suffice for
-            validity. To prove they are also necessary, we must show that every
-            graph failing the conditions admits a counterexample.
+            For each selected ID formula, we prove in Lean that it recovers the
+            target distribution for every structural causal model (SCM)
+            compatible with the original DAG.
           </p>
         </li>
       </ol>
-      <p class="loop">
-        We add each ID formula and its proven conditions to the library.
-      </p>
     </section>
     <section aria-labelledby="example">
       <div class="plate">
         <div class="comparison">
-          <div class="mono">Comparing two ID formulas</div>
-          <h2 id="example">
-            When can we omit age from the blood pressure term?
-          </h2>
+          <div class="mono">Example &nbsp; / &nbsp; Measuring distance</div>
+          <h2 id="example">How can two valid ID formulas differ?</h2>
           <div class="key">
             {[
               ["a", "Age"],
@@ -123,11 +124,11 @@ const variables = [
             ))}
           </div>
           <p>
-            In the <strong>blood pressure term</strong>,
-            <span set:html={katex.renderToString("F_1")} /> conditions on
-            treatment alone, while
-            <span set:html={katex.renderToString("F_2")} /> also conditions on
-            age.
+            The candidate <span set:html={katex.renderToString("F_1")} />
+            uses treatment alone in the <strong>blood pressure term</strong>.
+            The baseline <span set:html={katex.renderToString("F_2")} />
+            comes from the g-formula and also uses age. Try adding an arrow to
+            see which ID formulas remain valid.
           </p>
         </div>
         <div class="plot">
@@ -205,20 +206,19 @@ const variables = [
           ))}
         </div>
         <div class="outcome" aria-live="polite">
-          {cases.map(([, title, text, condition, explanation], i) => (
+          {cases.map(([, title, text, condition], i) => (
             <div data-case={i} hidden={i !== 0}>
               <h3>{title}</h3>
               <p>{text}</p>
               <div class="condition" set:html={display(condition)} />
-              <p>{explanation}</p>
             </div>
           ))}
         </div>
       </div>
       <p class="small">
-        Each added arrow permits a direct effect previously excluded by the SCM
-        assumptions. Validity requires agreement for every SCM compatible with
-        the selected graph.
+        For each sequence of added arrows, we look at the graphs where at least
+        one ID formula is valid. The distance is the fraction where only one is
+        valid, averaged over many sequences.
       </p>
     </section>
   </div>
@@ -294,19 +294,8 @@ const variables = [
     font-size: clamp(25px, 2.2vw, 31px);
     margin: 0 0 8px;
   }
-  .loop {
-    padding-left: 57px;
-    color: var(--green);
-    font-size: 16px;
-    font-weight: 550;
-    position: relative;
-  }
-  .loop::before {
-    content: "↺";
-    position: absolute;
-    left: 7px;
-    top: -4px;
-    font-size: 26px;
+  li:last-child::before {
+    display: none;
   }
   .plate {
     container-type: inline-size;
@@ -407,8 +396,7 @@ const variables = [
     font-size: 18px;
   }
   @media (max-width: 560px) {
-    li,
-    .loop {
+    li {
       padding-left: 46px;
     }
     .plot,
