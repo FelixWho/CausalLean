@@ -2,39 +2,21 @@
 import HiProF from "../components/HiProF.astro";
 import Layout from "../components/Layout.astro";
 import katex from "katex";
-const steps = [
-  [
-    "Find a formula",
-    "We use AI-guided search to explore causal graphs and candidate formulas for a treatment’s effect.",
-  ],
-  [
-    "Compare it with known formulas",
-    "We change the graph to look for a case where one formula works and another fails. This tells us how our candidate differs from a formula in our library.",
-  ],
-  [
-    "Work out when it applies",
-    "We propose a rule for when the formula works. We try to break it by finding graphs the rule gets wrong. Each counterexample helps us revise the rule.",
-  ],
-  [
-    "Prove the rule",
-    "We ask if the rule holds in more general settings. We use Lean to check our proofs. Until we have a proof, the rule remains a conjecture.",
-  ],
-];
 const cases = [
   [
     "Original",
     "Both formulas work",
-    "Treatment affects the outcome through blood pressure. Both formulas account for age when predicting the outcome.",
+    "Once we know the treatment, age adds no information about blood pressure in this graph. The two formulas give the same answer.",
   ],
   [
-    "Age → Pressure",
-    "Only formula 2 works",
-    "Age now affects blood pressure directly. Only the second formula accounts for age when predicting blood pressure from treatment.",
+    "Age → Blood pressure",
+    "Only formula B works",
+    "Even among people who get the same treatment, blood pressure can now depend on age. Formula B accounts for that difference. Formula A can miss it.",
   ],
   [
     "Treatment → Outcome",
     "Neither formula works",
-    "Treatment now has a direct effect on the outcome. Both formulas miss it because they predict the outcome using only age and blood pressure.",
+    "Treatment can now affect the outcome directly. Both formulas assume that all of its effect goes through blood pressure.",
   ],
 ];
 const variables = [
@@ -51,40 +33,54 @@ const variables = [
 >
   <div class="eyebrow">Discovery pipeline</div>
   <h1>
-    How do we find formulas <br class="wide" />
-    and prove <em>when they work?</em>
+    Why search for <em>another formula?</em>
   </h1>
+  <p class="intro-copy">
+    A formula tells us how to calculate a treatment’s effect from observed data.
+    Two formulas can give the right answer under the same assumptions. Change
+    just one assumption and only one formula may still work.
+  </p>
   <div class="spread">
-    <section aria-label="Four steps of discovery">
+    <section aria-label="Three steps of discovery">
       <ol>
-        {steps.map(([heading, body], i) => (
-          <li>
-            <span class="number" aria-hidden="true">
-              {i + 1}
-            </span>
-            <h2>{heading}</h2>
-            <p>
-              {body}
-              {i === 0 && (
-                <>
-                  {" "}
-                  <HiProF /> checks which formulas work and which are
-                  equivalent. These results guide what we explore next.
-                </>
-              )}
-            </p>
-          </li>
-        ))}
+        <li>
+          <h2>Find a formula that works</h2>
+          <p>
+            We use a graph to describe how the treatment and other factors
+            affect the outcome. We use AI-guided search to find formulas and{" "}
+            <HiProF /> to check which ones work on that graph.
+          </p>
+        </li>
+        <li>
+          <h2>Show what it adds</h2>
+          <p>
+            We compare our formula with each one in our library. Can we find a
+            graph where ours works and the other fails? In the example, adding
+            an arrow from age to blood pressure shows why we might need formula
+            B.
+          </p>
+        </li>
+        <li>
+          <h2>Prove when we can use it</h2>
+          <p>
+            One comparison can’t tell us when to use the formula in a new study.
+            We propose a set of assumptions and refine them as we find
+            counterexamples. We use Lean to check the proof that the formula
+            works whenever those assumptions hold.
+          </p>
+        </li>
       </ol>
-      <p class="loop">
-        We add proven rules to our library to guide the next search.
-      </p>
+      <p class="loop">We add the formula to our library for the next search.</p>
     </section>
     <section aria-labelledby="example">
       <div class="plate">
         <div class="plot">
-          <div class="mono">Step 2 in action</div>
-          <h2 id="example">Change one arrow</h2>
+          <div class="mono">Comparing two formulas</div>
+          <h2 id="example">Does age matter?</h2>
+          <p>
+            Both formulas use age to predict the outcome. Only{" "}
+            <strong>formula B</strong> also uses age to predict blood pressure.
+          </p>
           <svg
             viewBox="0 0 392 236"
             role="img"
@@ -166,7 +162,7 @@ const variables = [
             </div>
           ))}
           <details>
-            <summary>Compare the two formulas</summary>
+            <summary>See the equations</summary>
             <p class="small">
               In this example, Z is age, T is treatment, M is blood pressure and
               Y is the outcome.
@@ -176,7 +172,7 @@ const variables = [
                 class="math"
                 set:html={katex.renderToString(
                   "F_" +
-                    (i + 1) +
+                    (i === 0 ? "A" : "B") +
                     "=\\sum_{z,m}P(z)\\,P(m\\mid " +
                     given +
                     ")\\,P(y\\mid m,z)",
@@ -187,7 +183,8 @@ const variables = [
         </div>
       </div>
       <p class="small">
-        Each arrow represents a direct effect we assume in this example.
+        Select an arrow to change one assumption. Return to the original graph
+        to compare.
       </p>
     </section>
   </div>
@@ -224,6 +221,7 @@ const variables = [
 </Layout>
 <style>
   ol {
+    counter-reset: step;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -243,7 +241,9 @@ const variables = [
     bottom: 0;
     border-left: 1px solid #a4c6ba;
   }
-  .number {
+  li::after {
+    counter-increment: step;
+    content: counter(step);
     display: grid;
     place-items: center;
     position: absolute;
@@ -280,6 +280,10 @@ const variables = [
   .plot h2 {
     margin: 10px 0 14px;
   }
+  .plot p {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
   svg {
     display: block;
     width: 100%;
@@ -292,13 +296,17 @@ const variables = [
     border-block: 1px solid var(--line);
   }
   button {
-    flex: auto;
+    flex: 1 1 0;
+    text-wrap: balance;
     font-size: 14px;
     font-weight: 550;
     line-height: 1.25;
     border-radius: 7px;
     min-height: 44px;
     padding: 4px;
+  }
+  button:first-child {
+    flex-grow: 0.65;
   }
   button:hover {
     background: var(--soft);

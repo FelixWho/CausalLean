@@ -71,8 +71,7 @@ function showChecks(shape, results) {
   results.forEach((row, i) => {
     const line = document.createElement("div");
     const name = document.createElement("strong");
-    name.textContent =
-      "Clause " + (i + 1) + (passes(row) ? " · Pass" : " · Fail");
+    name.textContent = "Row " + (i + 1) + (passes(row) ? " · Pass" : " · Fail");
     line.append(name);
     row.forEach((ok, j) => {
       const condition = document.createElement("span");
@@ -111,14 +110,13 @@ function update() {
   const initial = selected === 3 && example.every((e) => edges.includes(e));
   const model = ok ? null : counterexample(shape, edges);
   $("shape").value = selected;
-  $("kicker").textContent =
-    "Identification by example  /  Shape 0" + (selected + 1);
+  $("kicker").textContent = "Explore  /  Formula 0" + (selected + 1);
   $("question").innerHTML = initial
     ? initialTitle
-    : "Does this formula identify the effect of <em>T</em> on <em>Y</em>?";
+    : "Can we use this formula to calculate the effect of <em>T</em> on <em>Y</em>?";
   $("status").className = "status " + (ok ? "pass" : "fail");
   $("status").textContent = ok
-    ? "✓ Valid here · Clause " + (clause + 1)
+    ? "✓ Valid here · Row " + (clause + 1)
     : "× Fails here";
   $("answer").textContent = ok
     ? initial
@@ -127,14 +125,14 @@ function update() {
     : "This formula can fail.";
   $("reason").textContent = initial
     ? ok
-      ? "B blocks the back-door path from T to Y. Once we know A and T, B tells us nothing more about Y. That lets us split the calculation across two studies."
-      : "The extra arrow lets B affect Y even after fixing A and T. The outcome term can miss that dependence. Here is one binary example."
+      ? "We use the first study to work out how A varies with T and B. Once we know A and T, B tells us nothing more about Y. So the second study can measure Y without measuring B."
+      : "The extra arrow lets B affect Y directly. Even when we know A and T, omitting B can change the answer. Here’s an example with two possible values for each variable."
     : ok
       ? shape.text
-      : "No clause holds on this graph. " +
+      : "Every row below has at least one failed check. " +
         (model
           ? "In this binary example the formula and the intervention give different answers."
-          : "Try another shape below.");
+          : "Try another formula below.");
   all("[data-shape]").forEach(
     (el) => (el.hidden = Number(el.dataset.shape) !== selected),
   );
@@ -143,10 +141,10 @@ function update() {
   if (model) showModel(model);
   if (ok) {
     $("study1").textContent = initial
-      ? "Study 1 · Treatment and covariates"
+      ? "Study 1 · Estimate A"
       : "First two factors";
     $("study2").textContent = initial
-      ? "Study 2 · Treatment and outcome"
+      ? "Study 2 · Estimate Y"
       : "Outcome factor";
     $("vars1").textContent = measurements({
       factors: shape.factors.slice(0, 2),

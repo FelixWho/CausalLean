@@ -22,22 +22,22 @@ const stages = [
   ],
   [
     "126",
-    "Distinct classes",
+    "Distinct groups",
     "Different expressions can give the same answer",
-    "We grouped formulas that always give the same answer. The 147 formulas fell into 126 groups, called classes, with 14 different shapes. We examined up to five classes per shape.",
+    "We grouped formulas that always give the same answer, even if they look different. The 126 groups follow 14 patterns. We tested up to five groups per pattern, 51 in total.",
   ],
 ];
 ---
 
 <Layout
   page="Search results"
-  description="Follow a search for identifying formulas on one sampled ten-variable DAG, from candidate enumeration to comparison with existing procedures."
+  description="See how we tested 1,347 formulas on one graph and compared the ones that worked with formulas we already knew."
 >
   <div class="eyebrow">
     Preliminary results &nbsp; / &nbsp; One graph with 10 variables
   </div>
   <h1>
-    How many ways can we identify
+    How many ways can we calculate
     <br class="wide" /> <em>the same effect?</em>
   </h1>
   <p class="intro-copy">
@@ -63,15 +63,15 @@ const stages = [
   </div>
   <section class="block">
     <div class="eyebrow">
-      Novelty search &nbsp; / &nbsp; 51 classes examined
+      Comparing formulas &nbsp; / &nbsp; 51 groups examined
     </div>
     <h2>Where did the formulas differ?</h2>
     <p>
-      We selected 51 of the 126 groups of equivalent formulas. For 21 groups, we
-      could find a counterexample for every formula in our library. In each
-      comparison, our candidate worked on a graph where the library formula
-      failed. The graph could change between comparisons. The other 30 groups
-      remained undecided after four rounds.
+      For 21 of the 51 groups, we found an advantage over each formula in our
+      library. For every comparison, we found a graph where our formula worked
+      and the known formula failed. Different comparisons could require
+      different graphs. For the remaining 30 groups, the search was still
+      inconclusive after four rounds.
     </p>
     <p>
       Our library covers the g-formula, back-door and front-door adjustment,
@@ -83,9 +83,9 @@ const stages = [
     <div class="eyebrow">Our methods</div>
     <h2>How do we check a formula?</h2>
     <p>
-      We use <HiProF /> to check candidate formulas and compare them with one
-      another. Once we have a rule for when a formula works, we use Lean to
-      check the proof that the rule covers exactly the right cases.
+      We use <HiProF /> to check a formula on individual graphs. To show that it
+      works on every graph with a given set of assumptions, we need a
+      mathematical proof. We use Lean to check that proof.
     </p>
   </section>
   <section slot="references" class="block" id="research">

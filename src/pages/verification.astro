@@ -29,9 +29,9 @@ const cells = [
 
 <Layout
   page="Verification map"
-  description="Explore the difference between a human review, a Lean proof and a computational check of a causal identification criterion."
+  description="See how human reviewers and Lean check proofs about when a formula works."
 >
-  <div class="eyebrow">Evidence for each graphical criterion</div>
+  <div class="eyebrow">Verification map</div>
   <h1>
     Who has checked the <em>proof?</em>
   </h1>
@@ -96,9 +96,9 @@ const cells = [
     <h2>What have we proved about the five formulas?</h2>
     <p>
       For each formula, we used Lean 4 to prove exactly when it works on a
-      directed acyclic graph (DAG). We also tested our rules on 34,752
-      four-variable graphs, including all 543 DAGs. The rules agreed with our
-      computational checks in every case.
+      directed acyclic graph (DAG). We also compared our predictions about when
+      each formula works with independent calculations on 34,752 four-variable
+      graphs, including all 543 DAGs. The two checks agreed in every case.
     </p>
     <p class="small">
       We haven’t posted the proof files here. We’ll add the formulas to the grid
@@ -107,9 +107,9 @@ const cells = [
     <div class="list">
       {shapes.map((shape, i) => (
         <a class="row" href={pageUrl("explore/", { shape: String(i + 1) })}>
-          <span>Shape 0{i + 1}</span>
+          <span>Formula 0{i + 1}</span>
           <Formula shape={shape} />
-          <span>{shape.clauses.length} clauses</span>
+          <span>{shape.clauses.length} rows of checks</span>
           <span>Explore →</span>
         </a>
       ))}
