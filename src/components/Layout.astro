@@ -61,11 +61,9 @@ const next = links[current + 1] ?? {
           {next.action} →
         </a>
       </div>
-      <slot name="references" />
     </main>
     <footer class="wrap">
       <span>CausalLean</span>
-      <a href={pageUrl("search/") + "#research"}>Published references →</a>
     </footer>
   </body>
 </html>
