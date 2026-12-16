@@ -4,10 +4,10 @@ export const links = [
   { name: "Pipeline", path: "pipeline/", action: "See how it works" },
   { name: "Explore", path: "explore/", action: "Try an ID formula" },
   {
-    name: "Search results",
+    name: "Example results",
     path: "search/",
     short: "Results",
-    action: "See what the search found",
+    action: "See example results",
   },
   {
     name: "Verification map",

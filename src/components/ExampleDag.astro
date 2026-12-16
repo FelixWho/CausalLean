@@ -1,0 +1,122 @@
+---
+const nodes = [
+  ["V1", 42, 54],
+  ["V2", 182, 54],
+  ["V0", 322, 54],
+  ["V6", 462, 54],
+  ["T", 42, 162],
+  ["V4", 182, 162],
+  ["Y", 322, 162],
+  ["V7", 42, 270],
+  ["V5", 182, 270],
+  ["V3", 322, 270],
+] as const;
+const edges = [
+  ["V1", "V2", "M73 54H147"],
+  ["V2", "V0", "M213 54H287"],
+  ["V0", "V6", "M353 54H427"],
+  ["V2", "V6", "M210 40Q322 -15 430 38"],
+  ["T", "V2", "M67 143L154 75"],
+  ["T", "V3", "M71 173L289 257"],
+  ["V7", "V2", "M59 244L163 84"],
+  ["V7", "V4", "M67 251L154 183"],
+  ["V7", "V5", "M73 270H147"],
+  ["V7", "V3", "M70 284Q182 339 290 286"],
+  ["V5", "V0", "M199 244L303 84"],
+  ["V5", "V3", "M213 270H287"],
+  ["T", "V4", "M73 162H147"],
+  ["V4", "Y", "M213 162H287"],
+];
+---
+
+<figure>
+  <div class="plate plot">
+    <svg viewBox="0 0 504 324" role="img" aria-labelledby="dag-title dag-edges">
+      <title id="dag-title">Ten observed variables, with treatment T and outcome Y</title>
+      <desc id="dag-edges">
+        {edges.map(([from, to]) => from + " to " + to).join(", ")}
+      </desc>
+      <defs>
+        {["quiet", "green"].map((color) => (
+          <marker
+            id={color}
+            markerWidth="6"
+            markerHeight="6"
+            refX="6"
+            refY="3"
+            orient="auto"
+          >
+            <path d="M0 0L6 3L0 6Z" fill={"var(--" + color + ")"} />
+          </marker>
+        ))}
+      </defs>
+      {edges.map(([from, to, d]) => {
+        const active = from === "V4" || (to === "V4" && from === "T");
+        const color = active ? "green" : "quiet";
+        return (
+          <path
+            d={d}
+            fill="none"
+            stroke={"var(--" + color + ")"}
+            stroke-width={active ? 3.2 : 2}
+            marker-end={"url(#" + color + ")"}
+          />
+        );
+      })}
+      {nodes.map(([label, x, y]) => {
+        const endpoint = label === "T" || label === "Y";
+        return (
+          <g transform={`translate(${x} ${y})`}>
+            <circle
+              r="31"
+              stroke={
+                endpoint || label === "V4" ? "var(--green)" : "var(--quiet)"
+              }
+              stroke-width="2"
+              fill={endpoint ? "var(--green)" : "var(--paper)"}
+            />
+            <text
+              y="9"
+              text-anchor="middle"
+              fill={endpoint ? "white" : "var(--ink)"}
+            >
+              {label[0]}
+              {label[1] && (
+                <tspan dy="6" font-size="19" font-style="normal">
+                  {label[1]}
+                </tspan>
+              )}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+  <figcaption class="small">
+    The only directed path from treatment <i>T</i> to outcome <i>Y</i> passes
+    through <i>V</i>
+    <sub>4</sub>.
+  </figcaption>
+</figure>
+<style>
+  figure {
+    margin: 0;
+  }
+  .plot {
+    padding: 14px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  text {
+    font:
+      italic 30px Georgia,
+      serif;
+  }
+  @media (max-width: 560px) {
+    .plot {
+      padding: 6px;
+    }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import ExampleDag from "../components/ExampleDag.astro";
 import HiProF from "../components/HiProF.astro";
 import Layout from "../components/Layout.astro";
 const stages = [
@@ -30,11 +31,11 @@ const stages = [
 ---
 
 <Layout
-  page="Search results"
+  page="Example results"
   description="A comparison of candidate identification formulas on one ten-variable DAG, grouped by functional equivalence and compared across graphs."
 >
   <div class="eyebrow">
-    Preliminary results &nbsp; / &nbsp; One graph with 10 variables
+    Example results &nbsp; / &nbsp; Preliminary findings
   </div>
   <h1>
     How many ID formulas recover
@@ -46,21 +47,26 @@ const stages = [
     of <i>Y</i> under an intervention on <i>T</i>. Select a count to see how we
     narrowed the search.
   </p>
-  <div class="counts">
-    {stages.map(([count, label], i) => (
-      <button data-step={i} aria-pressed={i === 0 ? "true" : "false"}>
-        <strong>{count}</strong>
-        {label}
-      </button>
-    ))}
-  </div>
-  <div aria-live="polite">
-    {stages.map(([, , title, text], i) => (
-      <section data-stage={i} hidden={i !== 0}>
-        <h2>{title}</h2>
-        <p>{text}</p>
-      </section>
-    ))}
+  <div class="spread">
+    <ExampleDag />
+    <div>
+      <div class="counts">
+        {stages.map(([count, label], i) => (
+          <button data-step={i} aria-pressed={i === 0 ? "true" : "false"}>
+            <strong>{count}</strong>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {stages.map(([, , title, text], i) => (
+          <section data-stage={i} hidden={i !== 0}>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </section>
+        ))}
+      </div>
+    </div>
   </div>
   <section class="block">
     <div class="eyebrow">
@@ -130,3 +136,19 @@ const stages = [
     );
   </script>
 </Layout>
+<style>
+  .counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 22px;
+  }
+  .counts button {
+    padding: 14px 10px;
+    font-size: 16px;
+  }
+  [data-stage] h2 {
+    font-size: clamp(26px, 2.3vw, 32px);
+  }
+  [data-stage] {
+    min-height: 0;
+  }
+</style>
