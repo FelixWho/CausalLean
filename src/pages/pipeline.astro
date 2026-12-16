@@ -1,4 +1,5 @@
 ---
+import SearchSpace from "../components/SearchSpace.astro";
 import Identification from "../components/Identification.astro";
 import HiProF from "../components/HiProF.astro";
 import Layout from "../components/Layout.astro";
@@ -16,12 +17,13 @@ import katex from "katex";
     <em>identification formulas?</em>
   </h1>
   <p class="intro-copy">
-    Established methods can tell us how to calculate a treatment effect from
-    observational data. But they may miss other ways to calculate the same
-    effect using different measurements. We search for those alternatives and
-    prove that they work on the given causal graph.
+    Many identification formulas (ID formulas) can recover the same
+    interventional distribution. We first narrow the search to ID formulas that
+    established methods miss. We then explore how these alternatives perform
+    across different causal graphs.
   </p>
   <Identification />
+  <SearchSpace />
   <div class="spread">
     <section aria-label="Discovery steps">
       <ol>
@@ -31,8 +33,7 @@ import katex from "katex";
             We fix a directed acyclic graph (DAG), a treatment <i>T</i> and an
             outcome <i>Y</i>. Our baseline library includes established methods
             such as the g-formula, back-door adjustment and the ID algorithm. We
-            collect the identification formulas (ID formulas) these methods
-            produce for this DAG.
+            collect the ID formulas these methods produce for this DAG.
           </p>
         </li>
         <li>

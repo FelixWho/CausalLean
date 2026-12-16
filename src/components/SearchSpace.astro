@@ -1,0 +1,338 @@
+---
+import ClassComparison from "./ClassComparison.astro";
+import { stages, examined, separated } from "../lib/searchExample.mjs";
+import { pageUrl } from "../lib/navigation.mjs";
+
+const total = Number(stages[3][0]);
+const groups = [
+  [
+    separated,
+    "Separated",
+    "For each of these 21 classes, the agent distinguished the candidate from every baseline ID formula. Each comparison can use a different DAG.",
+  ],
+  [
+    examined - separated,
+    "Unresolved",
+    "For these 30 classes, the search left at least one baseline comparison open. A longer search could still find a distinguishing graph.",
+  ],
+  [
+    total - examined,
+    "Unexamined",
+    "We examined up to five classes from each of 14 ID formula patterns. These 75 classes remain available for future searches.",
+  ],
+] as const;
+// Scatter the three groups without implying a search order or a distance.
+const dots = Array.from({ length: total }, (_, i) => {
+  const index = (i * 53) % total;
+  return index < separated ? 0 : index < examined ? 1 : 2;
+});
+---
+
+<figure class="plate" id="space">
+  <figcaption>
+    <span class="eyebrow">Ten-node DAG &nbsp; / &nbsp; Preliminary</span>
+    <a href={pageUrl("search/")}>Example results →</a>
+  </figcaption>
+  <div class="panels">
+    <section>
+      <h2>Narrow the search</h2>
+      <p>
+        We keep valid ID formulas, remove matches to established methods and
+        group equivalent ID formulas into classes.
+      </p>
+      <div
+        class="bars"
+        role="group"
+        aria-label="Select a filter to see what remains"
+      >
+        {stages.map(([count, label, description], i) => (
+          <button
+            data-description={description}
+            data-filter={i}
+            aria-pressed={i === 3 ? "true" : "false"}
+          >
+            <span>{label}</span>
+            <span class="track">
+              <span
+                style={{
+                  width: (100 * Number(count)) / Number(stages[0][0]) + "%",
+                }}
+              ></span>
+            </span>
+            <strong>{count.toLocaleString("en-US")}</strong>
+          </button>
+        ))}
+      </div>
+      <p class="note" aria-live="polite" id="filter-copy">
+        {stages[3][2]}
+      </p>
+    </section>
+    <section>
+      <h2>Explore the {total} classes</h2>
+      <p>
+        We examined {examined} classes. For each, the agent searched for graphs
+        where its ID formula works and a baseline ID formula fails.
+      </p>
+      <div class="matrix-area">
+        <svg
+          viewBox="0 0 360 140"
+          role="img"
+          aria-label="One dot per class. 21 distinguished from every baseline, 30 unresolved, 75 unexamined."
+        >
+          {dots.map((group, i) => (
+            <circle
+              cx={10 + 20 * (i % 18)}
+              cy={10 + 20 * Math.floor(i / 18)}
+              r="6.1"
+              data-group={group}
+            />
+          ))}
+        </svg>
+      </div>
+      <div class="legend" role="group" aria-label="Highlight a search outcome">
+        {groups.map(([count, label, description], i) => (
+          <button
+            data-description={description}
+            data-outcome={i}
+            aria-pressed="false"
+          >
+            <i data-group={i}></i>
+            <strong>{count}</strong> {label}
+          </button>
+        ))}
+      </div>
+      <p class="note" aria-live="polite" id="outcome-copy">
+        Each dot is one class. Select a group to see which comparisons the agent
+        resolved and which remain open.
+      </p>
+    </section>
+  </div>
+  <ClassComparison />
+</figure>
+<script>
+  const root = document.querySelector<HTMLElement>("#space")!;
+  const filterButtons =
+    root.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const outcomeButtons =
+    root.querySelectorAll<HTMLButtonElement>("[data-outcome]");
+  const note = root.querySelector("#outcome-copy")!;
+  const initial = note.textContent;
+  filterButtons.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        filterButtons.forEach((b, j) =>
+          b.setAttribute("aria-pressed", String(i === j)),
+        );
+        root.querySelector("#filter-copy")!.textContent =
+          button.dataset.description!;
+      }),
+  );
+  outcomeButtons.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        const clear = button.getAttribute("aria-pressed") === "true";
+        outcomeButtons.forEach((b, j) =>
+          b.setAttribute("aria-pressed", String(!clear && i === j)),
+        );
+        root
+          .querySelectorAll<SVGCircleElement>("circle[data-group]")
+          .forEach((dot) =>
+            dot.classList.toggle(
+              "dim",
+              !clear && Number(dot.dataset.group) !== i,
+            ),
+          );
+        note.textContent = clear ? initial : button.dataset.description!;
+      }),
+  );
+</script>
+<style>
+  figure {
+    margin: 0 0 44px;
+    font-size: 16px;
+  }
+  figcaption {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background: var(--soft);
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--green);
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  section {
+    padding: 24px;
+    display: grid;
+    gap: 12px;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+  section + section {
+    border-left: 1px solid var(--line);
+  }
+  h2 {
+    font-size: clamp(27px, 2.45vw, 34px);
+    margin: 0;
+  }
+  .bars {
+    grid-row: span 2;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 2px;
+  }
+  button {
+    font-size: 14px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  button:hover,
+  button[aria-pressed="true"] {
+    background: #e7f1ea;
+    color: var(--green);
+  }
+  .bars button {
+    display: grid;
+    grid-template-columns: 10em 1fr 3em;
+    text-align: left;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+  }
+  .bars strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .track {
+    height: 13px;
+    border-radius: 2px;
+    background: #ebece6;
+  }
+  .track span {
+    display: block;
+    height: 100%;
+    background: #84b6a9;
+    border-radius: inherit;
+  }
+  [aria-pressed="true"] .track span {
+    background: var(--green);
+  }
+  .matrix-area {
+    display: grid;
+    place-items: center;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+  }
+  [data-group="0"] {
+    --tone: var(--green);
+  }
+  [data-group="1"] {
+    --tone: #c46532;
+  }
+  [data-group="2"] {
+    --tone: #d1d9d5;
+  }
+  circle {
+    fill: var(--tone);
+    transition: opacity 0.25s;
+  }
+  .dim {
+    opacity: 0.12;
+  }
+  .legend {
+    margin: 0;
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .legend button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+    padding: 5px;
+  }
+  i {
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    background: var(--tone);
+  }
+  .note {
+    font-size: 15px;
+    color: var(--quiet);
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    min-height: 100px;
+  }
+  @media (max-width: 1000px) {
+    section {
+      padding: 18px;
+    }
+    .legend button {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 900px) {
+    .panels {
+      display: block;
+    }
+    section {
+      grid-template-rows: auto;
+      grid-row: auto;
+    }
+    section + section {
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+    .note {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 530px) {
+    section,
+    figcaption {
+      padding: 15px;
+    }
+    .bars button {
+      grid-template-columns: 1fr auto;
+      gap: 5px;
+      padding: 6px;
+    }
+    .track {
+      grid-row: 2;
+      grid-column: span 2;
+      height: 7px;
+    }
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .legend button {
+      flex-direction: column;
+      line-height: 1.25;
+      padding: 4px 0;
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    circle,
+    button {
+      transition: none;
+    }
+  }
+</style>
