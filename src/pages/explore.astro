@@ -1,192 +1,152 @@
 ---
 import Layout from "../components/Layout.astro";
-import Formula from "../components/Formula.astro";
 import katex from "katex";
-
-const shape = { factors: ["A", "BTA", "YBT"] };
+const math = (tex: string) => katex.renderToString(tex);
+const adjustment = String.raw`\sum_a \underbrace{P(a)}_{\text{Study 1}}\,\underbrace{P(y\mid t,a)}_{\text{Neither study}}`;
+const alternative = String.raw`\sum_{a,b} \underbrace{P(a)\,P(b\mid t,a)}_{\text{Study 1}}\,\underbrace{P(y\mid b,t)}_{\text{Study 2}}`;
 const graphLabel =
   "Age points to treatment and blood pressure. Treatment points to blood pressure and outcome. Blood pressure points to outcome.";
 ---
 
 <Layout
-  page="Explore"
-  description="See how an identification formula can combine two studies when neither measures age and outcome together."
+  page="Two studies"
+  description="Two valid identification formulas for the same treatment effect require different measurements. Only one can be estimated directly from these two studies."
 >
-  <div class="eyebrow">Explore &nbsp; / &nbsp; Two studies, one treatment</div>
+  <div class="eyebrow">Two studies &nbsp; / &nbsp; One effect</div>
   <h1>
-    Can we identify a treatment effect <br class="wide" />
-    <em>across two studies?</em>
+    Why look for a second <br class="wide" />
+    <em>identification formula?</em>
   </h1>
   <p class="intro-copy">
-    Different identification formulas can recover the same treatment effect from
-    different measurements. Which ones work depends on our structural causal
-    model (SCM) assumptions. Here, neither study measures age and outcome
-    together.
+    Neither study measures age and outcome together. Two identification formulas
+    (ID formulas) are valid on the same causal graph, but only one lets us
+    estimate the treatment effect directly from the data we have.
   </p>
   <div class="spread">
-    <section aria-label="Two studies and their causal graph">
-      <div class="plate">
-        <div class="studies">
-          <p class="teal">
-            <strong>Study 1</strong> Age, treatment, blood pressure
-          </p>
-          <p class="clay">
-            <strong>Study 2</strong> Treatment, blood pressure, outcome
-          </p>
-        </div>
-        <div class="plot">
-          <svg
-            id="graph"
-            viewBox="0 0 480 242"
-            role="img"
-            aria-label={graphLabel}
+    <div class="plate plot">
+      <svg id="graph" viewBox="0 0 480 242" role="img" aria-label={graphLabel}>
+        <defs>
+          <marker
+            id="ink"
+            markerWidth="7"
+            markerHeight="7"
+            refX="6"
+            refY="3.5"
+            orient="auto"
           >
-            <defs>
-              {["ink", "rust"].map((color) => (
-                <marker
-                  id={color}
-                  markerWidth="7"
-                  markerHeight="7"
-                  refX="6"
-                  refY="3.5"
-                  orient="auto"
-                >
-                  <path d="M0 0L7 3.5L0 7Z" fill={"var(--" + color + ")"} />
-                </marker>
-              ))}
-            </defs>
-            <g
-              fill="none"
-              stroke="var(--ink)"
-              stroke-width="2"
-              marker-end="url(#ink)"
-            >
-              <path d="M133 56L87 119" />
-              <path d="M170 56L220 119" />
-              <path d="M141 145H155" />
-              <path d="M333 145H351" />
-              <path d="M72 170C124 253 364 253 416 170" />
-              <path
-                id="direct"
-                visibility="hidden"
-                d="M199 32Q361 21 412 119"
-                stroke="var(--rust)"
-                marker-end="url(#rust)"
-              />
-            </g>
-            {[
-              [151, 32, 94, "Age (A)"],
-              [71, 145, 138, "Treatment (T)"],
-              [244, 145, 174, "Blood pressure (B)"],
-              [416, 145, 124, "Outcome (Y)"],
-            ].map(([x, y, w, label]) => (
-              <g transform={`translate(${x} ${y})`}>
-                <rect
-                  x={-Number(w) / 2}
-                  y="-23"
-                  width={w}
-                  height="46"
-                  rx="23"
-                  fill="var(--paper)"
-                  stroke="var(--green)"
-                  stroke-width="1.6"
-                />
-                <text
-                  text-anchor="middle"
-                  y="6"
-                  font-size="18"
-                  fill="var(--ink)"
-                >
-                  {label}
-                </text>
-              </g>
-            ))}
-          </svg>
-        </div>
-        <button hidden id="toggle" class="btn">
-          + Allow age to affect the outcome directly
-        </button>
-      </div>
-      <p class="small">
-        We assume both studies represent the same population, all combinations
-        of variable values have positive probability, and there are no
-        unmeasured common causes.
-      </p>
-    </section>
-    <section aria-label="Identification formula">
-      <div aria-live="polite">
-        <div id="valid">
-          <h2>Yes, under these SCM assumptions.</h2>
-          <p>
-            The graph implies that once we know treatment and blood pressure,
-            age gives no further information about the outcome. So Study 2 can
-            omit age.
-          </p>
-        </div>
-        <div id="invalid" hidden>
-          <h2>This ID formula can now fail.</h2>
-          <p>
-            Even at the same treatment and blood pressure, the outcome may now
-            depend on age. Neither study measures age and outcome together, so
-            we cannot estimate{" "}
-            <span set:html={katex.renderToString("P(y\\mid a,b,t)")} />{" "}
-            directly.
-          </p>
-        </div>
-      </div>
-      <div class="eyebrow">ID formula for the outcome under treatment</div>
-      <div class="equation">
-        <Formula shape={shape} />
-      </div>
-      <p>
-        We use <strong class="teal">Study 1</strong> to find the distribution of
-        blood pressure at each age and treatment level.{" "}
-        <strong class="clay">Study 2</strong>
-        gives the outcome probabilities at those blood pressure and treatment
-        levels. We average them over blood pressure and age using Study 1.
-      </p>
+            <path d="M0 0L7 3.5L0 7Z" fill="var(--ink)" />
+          </marker>
+        </defs>
+        <g
+          fill="none"
+          stroke="var(--ink)"
+          stroke-width="2"
+          marker-end="url(#ink)"
+        >
+          <path d="M133 56L87 119" />
+          <path d="M170 56L220 119" />
+          <path d="M141 145H155" />
+          <path d="M333 145H351" />
+          <path d="M72 170C124 253 364 253 416 170" />
+        </g>
+        {[
+          [151, 32, 94, "Age (A)"],
+          [71, 145, 138, "Treatment (T)"],
+          [244, 145, 174, "Blood pressure (B)"],
+          [416, 145, 124, "Outcome (Y)"],
+        ].map(([x, y, w, label]) => (
+          <g transform={`translate(${x} ${y})`}>
+            <rect
+              x={-Number(w) / 2}
+              y="-23"
+              width={w}
+              height="46"
+              rx="23"
+              fill="var(--paper)"
+              stroke="var(--green)"
+              stroke-width="1.6"
+            />
+            <text text-anchor="middle" y="6" font-size="18" fill="var(--ink)">
+              {label}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+    <section>
+      <h2>What did each study measure?</h2>
+      <table aria-label="Measurements available in each study">
+        <thead>
+          <tr>
+            <th scope="col">Variable</th>
+            <th scope="col" class="teal">
+              Study 1
+            </th>
+            <th scope="col" class="clay">
+              Study 2
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            "Age (A)",
+            "Treatment (T)",
+            "Blood pressure (B)",
+            "Outcome (Y)",
+          ].map((name, i) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td class="teal">{i === 3 ? "—" : "Yes"}</td>
+              <td class="clay">{i === 0 ? "—" : "Yes"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   </div>
-  <p class="block">
-    Back-door adjustment for age requires measuring age and outcome together.
-    Neither study does. Under the original SCM assumptions, the alternative ID
-    formula lets us estimate the same treatment effect by combining the two
-    studies.
+  <p class="small assumptions">
+    We assume both studies represent the same population, all combinations of
+    variable values have positive probability, and there are no unmeasured
+    common causes.
   </p>
-  <script>
-    const button = document.getElementById("toggle")!;
-    const graph = document.getElementById("graph")!;
-    const original = graph.getAttribute("aria-label")!;
-    const label = button.textContent!;
-    button.hidden = false;
-    let direct = false;
-    button.addEventListener("click", () => {
-      direct = !direct;
-      document
-        .getElementById("direct")!
-        .setAttribute("visibility", direct ? "visible" : "hidden");
-      graph.setAttribute(
-        "aria-label",
-        original + (direct ? " Age also points to outcome." : ""),
-      );
-      document.getElementById("valid")!.hidden = direct;
-      document.getElementById("invalid")!.hidden = !direct;
-      button.textContent = direct ? "− Remove the age → outcome arrow" : label;
-    });
-  </script>
+  <section class="block">
+    <h2>Which ID formula can we use?</h2>
+    <p>
+      Both ID formulas give the distribution of outcome <i>Y</i> if we set
+      treatment <i>T</i> to <i>t</i>,{" "}
+      <span set:html={math(String.raw`P(y\mid\operatorname{do}(t)).`)} />
+    </p>
+    <div class="comparison">
+      <section>
+        <h3>Back-door adjustment for age</h3>
+        <div class="equation" set:html={math(adjustment)} />
+        <p>
+          We need the outcome distribution for each combination of treatment and
+          age. Study 1 lacks outcomes, and Study 2 lacks age. Neither provides
+          this term directly.
+        </p>
+      </section>
+      <section>
+        <h3>Combining the two studies</h3>
+        <div class="equation" set:html={math(alternative)} />
+        <p>
+          Study 2 gives the outcome distribution for each combination of
+          treatment and blood pressure. We average it over blood pressure and
+          age using Study 1.
+        </p>
+      </section>
+    </div>
+    <p class="why">
+      <strong>Why this works.</strong> Under the graph’s structural causal model
+      (SCM) assumptions, once we know treatment and blood pressure, age gives no
+      further information about the outcome. That’s why we can use Study 2
+      without measuring age.
+    </p>
+  </section>
 </Layout>
 <style>
-  .studies {
-    padding: 18px;
-    font-size: 16px;
-  }
-  .studies p {
-    display: grid;
-    grid-template-columns: 4em 1fr;
-    gap: 10px;
-  }
-  .studies p + p {
-    margin-top: 6px;
+  .spread {
+    align-items: center;
   }
   .plot {
     padding: 12px 6px;
@@ -195,20 +155,56 @@ const graphLabel =
     display: block;
     width: 100%;
   }
-  button {
-    display: block;
-    margin: 14px auto;
-    max-width: 92%;
-    font-size: 15px;
-  }
   h2 {
     margin-top: 0;
     font-size: clamp(27px, 2.5vw, 34px);
   }
-  [aria-live] {
-    margin-bottom: 24px;
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+  th,
+  td {
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  td {
+    font-weight: 600;
+  }
+  .assumptions {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 5%;
+    margin: 28px 0;
+  }
+  h3 {
+    margin: 0;
+    font-size: 18px;
   }
   .equation {
+    margin: 12px 0 16px;
     font-size: clamp(16px, 4.7vw, 22px);
+    text-align: center;
+  }
+  .why {
+    border-left: 2px solid var(--green);
+    padding-left: 16px;
+  }
+  @media (max-width: 900px) {
+    .comparison {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
