@@ -1,0 +1,257 @@
+---
+import katex from "katex";
+import { shapes } from "../lib/criteria.mjs";
+
+const render = (tex: string) => katex.renderToString(tex);
+const formula = (factors: string[], indices?: number[]) => {
+  const variables = indices ? indices.map((i) => "v_" + i).join(",") : "a,b";
+  const terms = factors
+    .map((f) => [...f].map((c) => (/\d/.test(c) ? "v_" + c : c)))
+    .map(
+      ([v, ...given]) =>
+        "P(" + v + (given.length ? "\\mid " + given.join(",") : "") + ")",
+    );
+  return render("\\sum_{" + variables + "} " + terms.join("\\,"));
+};
+const general = shapes.map(({ factors }) =>
+  formula(factors.map((f) => f.toLowerCase())),
+);
+// Factor and conditioning order follows the concrete instances on the ten-node DAG.
+const instances = [
+  formula(["04", "4t", "yt04"], [0, 4]),
+  formula(["12", "2t", "yt1"], [1, 2]),
+  formula(["4t5", "5", "y4"], [4, 5]),
+  formula(["0t1", "1", "yt0"], [0, 1]),
+  formula(["1", "4t", "yt14"], [1, 4]),
+];
+const sep = (pair: string, given = "", graph = "G") =>
+  "{(" +
+  pair[0] +
+  "\\perp " +
+  pair[1] +
+  (given ? "\\mid " + given : "") +
+  ")_{" +
+  graph +
+  "}}";
+const out = "G_{\\underline T}";
+const into = "G_{\\overline T}";
+const ancestor = (v: string, yes = false) =>
+  "{T" + (yes ? "\\in" : "\\notin") + "\\operatorname{An}(" + v + ")}";
+const base = ancestor("B");
+const back = (given = "") => sep("TY", given, out);
+const mediator =
+  "(" +
+  sep("AT", "B") +
+  "\\lor (" +
+  base +
+  "\\land " +
+  sep("AT", "B", into) +
+  "))";
+const criteria = [
+  [
+    [sep("YT", "", out), sep("AT", "B")],
+    [sep("YT", "", out), sep("YA", "B,T")],
+    [sep("YT", "A,B", out), mediator, sep("BT", "", out)],
+    [sep("YT", "A,B", out), mediator, sep("YB", "T", into)],
+  ],
+  [
+    [sep("YA", "T"), sep("YT", "", out)],
+    [sep("AT", "B"), sep("YT", "", out)],
+    [sep("YT", "A", out), sep("AT", "", into), sep("AB")],
+    [sep("YT", "A", out), sep("AT", "", into), sep("BT")],
+  ],
+  [
+    [ancestor("Y"), sep("AY")],
+    [ancestor("Y"), sep("AT", "B")],
+    [ancestor("Y", true), sep("YT", "A"), base, sep("AT", "B", out)],
+    [
+      ancestor("Y", true),
+      sep("YT", "A"),
+      ancestor("B", true),
+      sep("AB", "T"),
+      sep("AT", "", out),
+    ],
+  ],
+  [
+    [back(), sep("TB")],
+    [back(), sep("AB", "T")],
+    [back(), sep("AY", "T")],
+    [base, back("B"), sep("BY", "A,T")],
+  ],
+  [
+    [back(), sep("YB", "A,T")],
+    [base, back("B"), sep("AB", "T")],
+    [base, back("B"), sep("YA", "B,T")],
+  ],
+];
+---
+
+<section class="block" aria-labelledby="validated">
+  <h2 id="validated">Five validated ID formulas</h2>
+  <p>
+    We show each ID formula as a shape over{" "}
+    <span set:html={render("\\{t,y,a,b\\}")} /> with one instance on the
+    ten-node DAG shown in green. Each criterion is a disjunction of the listed
+    clauses. An ID formula is valid if and only if at least one of its clauses
+    holds.
+  </p>
+  <table aria-labelledby="validated">
+    <thead>
+      <tr>
+        <th scope="col">ID formula and instance on the example</th>
+        <th scope="col">
+          Necessary and sufficient criterion <span set:html={render("C_F")} />
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {criteria.map((clauses, i) => (
+        <tr>
+          <th scope="row">
+            <div class="eyebrow">ID formula 0{i + 1}</div>
+            <div class="shape" set:html={general[i]} />
+            <div class="instance" set:html={instances[i]} />
+          </th>
+          <td>
+            <ol>
+              {clauses.map((clause) => (
+                <li>
+                  <span set:html={render(clause.join("\\land "))} />
+                </li>
+              ))}
+            </ol>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small">
+    In the criteria, <span set:html={render("\\perp")} /> denotes d-separation
+    and <span set:html={render("\\operatorname{An}(B)")} /> denotes the
+    ancestors of <i>B</i>. We obtain <span set:html={render(out)} /> by removing
+    arrows out of <i>T</i> and <span set:html={render(into)} /> by removing
+    arrows into <i>T</i>.
+  </p>
+</section>
+<section class="block offer">
+  <h2>What the new procedures offer</h2>
+  <p>
+    The criteria show how the new formulas differ from the library. In the last
+    clause for <span set:html={general[3]} />, <i>B</i> is a back-door set for
+    the effect of <i>T</i> on <i>Y</i> (<span set:html={render(base)} /> and{" "}
+    <span set:html={render(back("B") + ")")} />, yet the formula uses <i>B</i>{" "}
+    only through <span set:html={render("P(a\\mid b,t)\\,P(b)")} />, which the
+    clause permits because <span set:html={render(sep("BY", "A,T"))} />.
+  </p>
+  <p>
+    The formula therefore needs <i>B</i> only jointly with{" "}
+    <span set:html={render("(A,T)")} /> and <i>Y</i> only jointly with{" "}
+    <span set:html={render("(A,T)")} />, so{" "}
+    <strong>
+      <i>B</i> and <i>Y</i> never have to be measured together,
+    </strong>{" "}
+    a choice of data that back-door adjustment{" "}
+    <span set:html={render("\\sum_b P(b)\\,P(y\\mid t,b)")} /> does not allow.
+  </p>
+  <p>
+    In the third clause for <span set:html={general[2]} />, <i>B</i> adjusts the
+    effect of <i>T</i> on the mediator <i>A</i> and <i>A</i> separates <i>T</i>{" "}
+    from <i>Y</i>. Its outcome factor <span set:html={render("P(y\\mid a)")} />{" "}
+    conditions on one variable, whereas an adjustment formula conditions the
+    outcome on <i>t</i> and the whole adjustment set.
+  </p>
+</section>
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 26px;
+    text-align: left;
+    table-layout: fixed;
+  }
+  th,
+  td {
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    padding: 20px 10px;
+  }
+  thead th {
+    font-size: 16px;
+    background: var(--soft);
+    padding-block: 12px;
+  }
+  th:first-child {
+    width: 40%;
+  }
+  tbody th {
+    font-weight: 400;
+    font-size: clamp(15px, 1.5vw, 18px);
+  }
+  .shape,
+  .instance {
+    margin-top: 14px;
+  }
+  .instance,
+  .offer strong {
+    color: var(--green);
+  }
+  ol {
+    margin: 0;
+    padding-left: 24px;
+  }
+  li {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+  li::marker {
+    font: 14px DM;
+    color: var(--quiet);
+  }
+  .offer p > span {
+    display: inline-block;
+    max-width: 100%;
+    font-size: clamp(15px, 4.55vw, 17px);
+  }
+  .offer p {
+    line-height: 1.8;
+  }
+  @media (max-width: 980px) {
+    table,
+    tbody,
+    tr,
+    td,
+    tbody th {
+      display: block;
+    }
+    th:first-child {
+      width: 100%;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tbody th {
+      border-bottom: 0;
+      padding: 20px 0 0;
+      font-size: clamp(14px, 3.75vw, 18px);
+    }
+    td {
+      padding: 12px 0 20px;
+    }
+    td::before {
+      content: "Necessary and sufficient criterion";
+      font-size: 15px;
+      font-weight: 600;
+    }
+    li {
+      font-size: 14px;
+    }
+    tr {
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>
