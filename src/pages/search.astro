@@ -1,7 +1,6 @@
 ---
 import ValidatedFormulas from "../components/ValidatedFormulas.astro";
 import ExampleDag from "../components/ExampleDag.astro";
-import HiProF from "../components/HiProF.astro";
 import Layout from "../components/Layout.astro";
 const stages = [
   [
@@ -69,43 +68,7 @@ const stages = [
       </div>
     </div>
   </div>
-  <section class="block">
-    <div class="eyebrow">
-      Comparing ID formulas &nbsp; / &nbsp; 51 classes examined
-    </div>
-    <h2>When does a candidate extend beyond the library?</h2>
-    <p>
-      For 21 of 51 classes, we found a separating DAG for every library
-      comparison. On that DAG, the candidate identifies the target and the
-      comparison ID formula fails for at least one compatible SCM. Each
-      separating DAG has a directed path from treatment to outcome. The DAG can
-      differ across comparisons.
-    </p>
-    <p>
-      The other 30 classes remained undecided after four rounds. Our library
-      includes the g-formula, back-door and front-door adjustment, complete
-      adjustment and the ID algorithm. Separation establishes a difference in
-      where two ID formulas are valid. It does not establish priority in the
-      literature or show that the causal effect was previously unidentifiable.
-    </p>
-  </section>
   <ValidatedFormulas />
-  <section class="block">
-    <div class="eyebrow">Verification methods</div>
-    <h2>What does each check establish?</h2>
-    <p>
-      For the search with finite-valued variables, we express the candidate and
-      target as rational functions of the model parameters, clear denominators
-      and compare polynomial coefficients. Equality of all coefficients
-      establishes the identity throughout the specified model class.
-    </p>
-    <p>
-      Separately, we use <HiProF /> to look for counterexamples in sampled
-      linear Gaussian SCMs. Agreement in those tests alone cannot establish
-      validity for every compatible SCM. We use Lean to check formal proofs of
-      the graphical conditions for validity.
-    </p>
-  </section>
   <script>
     const steps = document.querySelectorAll("[data-step]");
     const stages = document.querySelectorAll<HTMLElement>("[data-stage]");
