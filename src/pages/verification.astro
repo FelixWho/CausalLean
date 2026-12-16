@@ -1,9 +1,6 @@
 ---
-import { pageUrl } from "../lib/navigation.mjs";
 import Identification from "../components/Identification.astro";
 import Layout from "../components/Layout.astro";
-import Formula from "../components/Formula.astro";
-import { shapes } from "../lib/criteria.mjs";
 const cells = [
   [
     "Both checks",
@@ -65,7 +62,7 @@ const cells = [
               {i === 0 ? "verified" : "review pending"}
             </span>
           )}
-          <button aria-pressed={i === 2 ? "true" : "false"} data-cell={i}>
+          <button aria-pressed="false" data-cell={i}>
             <small>
               {i < 2 ? "✓" : "·"} &nbsp; {i % 2 === 0 ? "✓" : "·"}
             </small>
@@ -75,10 +72,17 @@ const cells = [
       ))}
     </section>
     <section class="answer">
-      <div class="eyebrow">Selected category</div>
+      <div class="eyebrow">Verification categories</div>
       <div aria-live="polite">
+        <div id="category-prompt">
+          <h2>How to read the map</h2>
+          <p>
+            Rows show human review status. Columns show Lean verification
+            status. Select a box to see what that combination means.
+          </p>
+        </div>
         {cells.map(([_, title, body], i) => (
-          <div data-category={i} hidden={i !== 2}>
+          <div data-category={i} hidden>
             <h2>{title}</h2>
             <p>{body}</p>
           </div>
@@ -88,47 +92,15 @@ const cells = [
         These categories describe the evidence for a claim. Neither human review
         nor formal verification establishes that a result is new.
       </p>
-      <p class="small">
-        Select a cell to see its definition. The grid does not assign any of the
-        five ID formulas to a review category.
-      </p>
     </section>
   </div>
-  <section class="block">
-    <div class="eyebrow">Human review status unknown</div>
-    <h2>What have we proved about the five ID formulas?</h2>
-    <p>
-      For each of the five ID formulas, we used Lean 4 to prove both directions
-      on directed acyclic graphs (DAGs). If the graphical conditions hold, the
-      ID formula is valid for every compatible SCM. If they fail, at least one
-      compatible SCM violates the identification equality.
-    </p>
-    <p>
-      Separately, we compared the graphical conditions with algebraic validity
-      checks on all 34,752 labeled four-variable acyclic directed mixed graphs,
-      including the 543 DAGs. The checks agreed in every case. The general proof
-      claim above covers DAGs.
-    </p>
-    <p class="small">
-      Proof files and human review records are unavailable on this site. The
-      links below open the four-variable DAG explorer.
-    </p>
-    <div class="list">
-      {shapes.map((shape, i) => (
-        <a class="row" href={pageUrl("explore/", { shape: String(i + 1) })}>
-          <span>ID formula 0{i + 1}</span>
-          <Formula shape={shape} />
-          <span>{shape.clauses.length} rows of checks</span>
-          <span>Explore →</span>
-        </a>
-      ))}
-    </div>
-  </section>
   <script>
     const buttons = document.querySelectorAll("[data-cell]");
     const panels = document.querySelectorAll<HTMLElement>("[data-category]");
+    const prompt = document.getElementById("category-prompt")!;
     buttons.forEach((button, i) =>
       button.addEventListener("click", () => {
+        prompt.hidden = true;
         buttons.forEach((el, j) =>
           el.setAttribute("aria-pressed", String(i === j)),
         );
