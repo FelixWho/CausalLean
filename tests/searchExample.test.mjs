@@ -1,20 +1,20 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { examined, separated, stages } from "../src/lib/searchExample.mjs";
 
-test("the pipeline displays one dot per class and accounts for every search outcome", () => {
-  const html = readFileSync(
-    new URL("../docs/pipeline/index.html", import.meta.url),
-    "utf8",
-  );
-  const dots = [...html.matchAll(/<circle\b[^>]*data-group="(\d+)"/g)];
-  const total = stages.at(-1)[0];
-  assert.equal(dots.length, total);
+test("the pipeline illustrates sets and keeps example counts on Example results", () => {
+  const read = (page) =>
+    readFileSync(
+      new URL("../docs/" + page + "/index.html", import.meta.url),
+      "utf8",
+    );
+  const diagram = read("pipeline").match(
+    /<figure\b[^>]*id="space"[\s\S]*?<\/figure>/,
+  )[0];
   assert.deepEqual(
-    [0, 1, 2].map(
-      (i) => dots.filter(([, group]) => Number(group) === i).length,
-    ),
-    [separated, examined - separated, total - examined],
+    [...diagram.matchAll(/data-region="(\w+)"/g)].map((m) => m[1]),
+    ["baseline", "both", "candidate"],
   );
+  assert.doesNotMatch(diagram, /1,347|ten-node|data-filter/);
+  assert.match(read("search"), /1,347/);
 });

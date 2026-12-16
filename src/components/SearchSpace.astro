@@ -1,338 +1,289 @@
 ---
-import ClassComparison from "./ClassComparison.astro";
-import { stages, examined, separated } from "../lib/searchExample.mjs";
-import { pageUrl } from "../lib/navigation.mjs";
-
-const total = Number(stages[3][0]);
-const groups = [
+const regions = [
   [
-    separated,
-    "Separated",
-    "For each of these 21 classes, the agent distinguished the candidate from every baseline ID formula. Each comparison can use a different DAG.",
+    "baseline",
+    "Baseline only",
+    "The baseline ID formula is valid on these graphs. The candidate fails.",
   ],
   [
-    examined - separated,
-    "Unresolved",
-    "For these 30 classes, the search left at least one baseline comparison open. A longer search could still find a distinguishing graph.",
+    "both",
+    "Both",
+    "Both ID formulas recover the same interventional distribution on these graphs.",
   ],
   [
-    total - examined,
-    "Unexamined",
-    "We examined up to five classes from each of 14 ID formula patterns. These 75 classes remain available for future searches.",
+    "candidate",
+    "Candidate only",
+    "The agent searches for graphs where the candidate works and the baseline ID formula fails. We repeat this search for each baseline ID formula.",
   ],
 ] as const;
-// Scatter the three groups without implying a search order or a distance.
-const dots = Array.from({ length: total }, (_, i) => {
-  const index = (i * 53) % total;
-  return index < separated ? 0 : index < examined ? 1 : 2;
-});
 ---
 
-<figure class="plate" id="space">
-  <figcaption>
-    <span class="eyebrow">Ten-node DAG &nbsp; / &nbsp; Preliminary</span>
-    <a href={pageUrl("search/")}>Example results →</a>
-  </figcaption>
-  <div class="panels">
-    <section>
-      <h2>Narrow the search</h2>
-      <p>
-        We keep valid ID formulas, remove matches to established methods and
-        group equivalent ID formulas into classes.
-      </p>
-      <div
-        class="bars"
-        role="group"
-        aria-label="Select a filter to see what remains"
-      >
-        {stages.map(([count, label, description], i) => (
-          <button
-            data-description={description}
-            data-filter={i}
-            aria-pressed={i === 3 ? "true" : "false"}
-          >
-            <span>{label}</span>
-            <span class="track">
-              <span
-                style={{
-                  width: (100 * Number(count)) / Number(stages[0][0]) + "%",
-                }}
-              ></span>
-            </span>
-            <strong>{count.toLocaleString("en-US")}</strong>
-          </button>
-        ))}
-      </div>
-      <p class="note" aria-live="polite" id="filter-copy">
-        {stages[3][2]}
-      </p>
-    </section>
-    <section>
-      <h2>Explore the {total} classes</h2>
-      <p>
-        We examined {examined} classes. For each, the agent searched for graphs
-        where its ID formula works and a baseline ID formula fails.
-      </p>
-      <div class="matrix-area">
-        <svg
-          viewBox="0 0 360 140"
-          role="img"
-          aria-label="One dot per class. 21 distinguished from every baseline, 30 unresolved, 75 unexamined."
+<figure id="space" aria-label="How we narrow and explore the search space">
+  <section>
+    <div class="eyebrow">ID formula space</div>
+    <h2>Narrow the search</h2>
+    <svg viewBox="0 0 440 292" role="img" aria-labelledby="nested-title">
+      <title id="nested-title">Among all candidates, keep valid ID formulas outside the set already covered by the baseline.</title>
+      <circle
+        cx="208"
+        cy="146"
+        r="139"
+        fill="#f0f1ea"
+        stroke="#9bada6"
+        stroke-dasharray="4 4"
+      />
+      <circle cx="221" cy="169" r="105" fill="#cde9df" stroke="var(--green)" />
+      <circle cx="186" cy="183" r="58" fill="var(--paper)" stroke="#718b85" />
+      <text x="208" y="44">
+        All candidates
+      </text>
+      <text x="221" y="105">
+        Valid ID formulas
+      </text>
+      <text x="186" y="189">
+        Baseline
+      </text>
+      <g class="focus">
+        <path d="M276 178L346 138H425" fill="none" stroke="currentColor" />
+        <circle cx="276" cy="178" r="12" fill="none" stroke="currentColor" />
+        <circle cx="276" cy="178" r="5" fill="currentColor" />
+        <text x="385" y="109">
+          Selected
+        </text>
+        <text x="385" y="129">
+          candidate
+        </text>
+      </g>
+    </svg>
+    <p>
+      We keep valid ID formulas and remove those equivalent to an ID formula
+      from established methods. From the shaded region, we select one candidate
+      per class of equivalent ID formulas.
+    </p>
+  </section>
+  <section>
+    <div class="eyebrow">Graph space</div>
+    <h2>Explore where it works</h2>
+    <svg viewBox="0 0 440 292" role="img" aria-labelledby="venn-title">
+      <title id="venn-title">Each circle contains the DAGs where one ID formula is valid. The agent searches for a DAG inside the candidate circle but outside the baseline circle.</title>
+      <defs>
+        <clipPath id="baseline-set">
+          <circle cx="148" cy="152" r="112" />
+        </clipPath>
+      </defs>
+      <circle cx="148" cy="152" r="112" class="baseline zone" />
+      <circle cx="292" cy="152" r="112" class="candidate zone" />
+      <circle
+        cx="292"
+        cy="152"
+        r="112"
+        clip-path="url(#baseline-set)"
+        class="both zone"
+      />
+      <g fill="none">
+        <circle cx="148" cy="152" r="112" stroke="#718b85" />
+        <circle cx="292" cy="152" r="112" stroke="var(--green)" />
+      </g>
+      <text x="113" y="144">
+        Baseline
+      </text>
+      <text x="113" y="165">
+        only
+      </text>
+      <text x="220" y="155">
+        Both
+      </text>
+      <text x="327" y="144">
+        Candidate
+      </text>
+      <text x="327" y="165">
+        only
+      </text>
+      <g class="route">
+        <path
+          class="trail"
+          d="M220 188 Q248 243 277 213 T335 200"
+          pathLength="1"
+          fill="none"
+          stroke="var(--green)"
+          stroke-width="2"
+        />
+        <circle cx="220" cy="188" r="4" fill="var(--green)" />
+        <circle cx="277" cy="213" r="4" fill="var(--green)" />
+        <circle
+          cx="335"
+          cy="200"
+          r="11"
+          fill="var(--paper)"
+          stroke="var(--green)"
+        />
+        <circle cx="335" cy="200" r="5" fill="var(--green)" />
+      </g>
+    </svg>
+    <div
+      class="choices"
+      role="group"
+      aria-label="Highlight graphs by ID formula validity"
+    >
+      {regions.map(([key, label, copy]) => (
+        <button
+          data-region={key}
+          data-copy={copy}
+          aria-pressed={key === "candidate" ? "true" : "false"}
         >
-          {dots.map((group, i) => (
-            <circle
-              cx={10 + 20 * (i % 18)}
-              cy={10 + 20 * Math.floor(i / 18)}
-              r="6.1"
-              data-group={group}
-            />
-          ))}
-        </svg>
-      </div>
-      <div class="legend" role="group" aria-label="Highlight a search outcome">
-        {groups.map(([count, label, description], i) => (
-          <button
-            data-description={description}
-            data-outcome={i}
-            aria-pressed="false"
-          >
-            <i data-group={i}></i>
-            <strong>{count}</strong> {label}
-          </button>
-        ))}
-      </div>
-      <p class="note" aria-live="polite" id="outcome-copy">
-        Each dot is one class. Select a group to see which comparisons the agent
-        resolved and which remain open.
-      </p>
-    </section>
-  </div>
-  <ClassComparison />
+          {label}
+        </button>
+      ))}
+    </div>
+    <p aria-live="polite">{regions[2][2]}</p>
+  </section>
 </figure>
 <script>
-  const root = document.querySelector<HTMLElement>("#space")!;
-  const filterButtons =
-    root.querySelectorAll<HTMLButtonElement>("[data-filter]");
-  const outcomeButtons =
-    root.querySelectorAll<HTMLButtonElement>("[data-outcome]");
-  const note = root.querySelector("#outcome-copy")!;
-  const initial = note.textContent;
-  filterButtons.forEach(
-    (button, i) =>
-      (button.onclick = () => {
-        filterButtons.forEach((b, j) =>
-          b.setAttribute("aria-pressed", String(i === j)),
-        );
-        root.querySelector("#filter-copy")!.textContent =
-          button.dataset.description!;
-      }),
-  );
-  outcomeButtons.forEach(
-    (button, i) =>
-      (button.onclick = () => {
-        const clear = button.getAttribute("aria-pressed") === "true";
-        outcomeButtons.forEach((b, j) =>
-          b.setAttribute("aria-pressed", String(!clear && i === j)),
-        );
-        root
-          .querySelectorAll<SVGCircleElement>("circle[data-group]")
-          .forEach((dot) =>
-            dot.classList.toggle(
-              "dim",
-              !clear && Number(dot.dataset.group) !== i,
-            ),
-          );
-        note.textContent = clear ? initial : button.dataset.description!;
-      }),
-  );
+  const space = document.querySelector<HTMLElement>("#space")!;
+  const controls = space.querySelectorAll<HTMLButtonElement>("button");
+  controls.forEach((button) => {
+    const region = space.querySelector(`.zone.${button.dataset.region}`)!;
+    region.addEventListener("click", () => button.click());
+    button.addEventListener("click", () => {
+      space.dataset.active = button.dataset.region;
+      controls.forEach((item) =>
+        item.setAttribute("aria-pressed", String(item === button)),
+      );
+      space.querySelector("[aria-live]")!.textContent = button.dataset.copy!;
+    });
+  });
 </script>
 <style>
   figure {
-    margin: 0 0 44px;
-    font-size: 16px;
-  }
-  figcaption {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    background: var(--soft);
-    padding: 14px 24px;
-    border-bottom: 1px solid var(--line);
-  }
-  a {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--green);
-  }
-  a:hover {
-    text-decoration: underline;
-  }
-  .panels {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 40px;
+    padding: 26px 0;
+    border-block: 1px solid var(--line);
   }
   section {
-    padding: 24px;
-    display: grid;
-    gap: 12px;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
+    text-align: center;
+    padding: 0 24px;
   }
   section + section {
     border-left: 1px solid var(--line);
   }
   h2 {
-    font-size: clamp(27px, 2.45vw, 34px);
-    margin: 0;
+    font-size: clamp(27px, 2.55vw, 35px);
+    margin: 10px 0 8px;
   }
-  .bars {
-    grid-row: span 2;
-    display: grid;
-    grid-template-rows: repeat(4, 1fr);
-    gap: 2px;
+  svg {
+    width: 100%;
+    max-width: 440px;
+    display: block;
+    margin: auto;
+    stroke-width: 1.6;
+  }
+  text {
+    text-anchor: middle;
+    font:
+      550 17px DM,
+      sans-serif;
+    fill: var(--ink);
+  }
+  .focus {
+    color: var(--green);
+  }
+  .focus text {
+    fill: currentColor;
+    font-size: 16px;
+  }
+  p {
+    font-size: 16px;
+    max-width: 47ch;
+    text-wrap: pretty;
+    margin: 16px auto 0;
+  }
+  .zone ~ g,
+  text {
+    pointer-events: none;
+  }
+  .zone:hover {
+    stroke: var(--green);
+    stroke-width: 3;
+  }
+  .zone {
+    cursor: pointer;
+    fill: #f0f1ea;
+  }
+  .both {
+    fill: #e1e7df;
+  }
+  figure:not([data-active]) .candidate,
+  [data-active="candidate"] .candidate,
+  [data-active="baseline"] .baseline,
+  [data-active="both"] .both {
+    fill: #a5deca;
+  }
+  [data-active="baseline"] .route,
+  [data-active="both"] .route {
+    display: none;
+  }
+  .choices {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 8px auto 0;
   }
   button {
     font-size: 14px;
-    border-radius: 6px;
-    transition: background 0.2s;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 550;
   }
-  button:hover,
+  button:hover {
+    background: var(--soft);
+  }
   button[aria-pressed="true"] {
-    background: #e7f1ea;
-    color: var(--green);
-  }
-  .bars button {
-    display: grid;
-    grid-template-columns: 10em 1fr 3em;
-    text-align: left;
-    align-items: center;
-    gap: 8px;
-    padding: 8px;
-  }
-  .bars strong {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-  .track {
-    height: 13px;
-    border-radius: 2px;
-    background: #ebece6;
-  }
-  .track span {
-    display: block;
-    height: 100%;
-    background: #84b6a9;
-    border-radius: inherit;
-  }
-  [aria-pressed="true"] .track span {
+    color: var(--paper);
     background: var(--green);
   }
-  .matrix-area {
-    display: grid;
-    place-items: center;
-  }
-  svg {
-    display: block;
-    width: 100%;
-    max-width: 380px;
-  }
-  [data-group="0"] {
-    --tone: var(--green);
-  }
-  [data-group="1"] {
-    --tone: #c46532;
-  }
-  [data-group="2"] {
-    --tone: #d1d9d5;
-  }
-  circle {
-    fill: var(--tone);
-    transition: opacity 0.25s;
-  }
-  .dim {
-    opacity: 0.12;
-  }
-  .legend {
-    margin: 0;
-    gap: 4px;
-    justify-content: space-between;
-  }
-  .legend button {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 38px;
-    padding: 5px;
-  }
-  i {
-    border-radius: 50%;
-    width: 10px;
-    height: 10px;
-    background: var(--tone);
-  }
-  .note {
-    font-size: 15px;
-    color: var(--quiet);
-    border-top: 1px solid var(--line);
-    padding-top: 12px;
-    min-height: 100px;
-  }
-  @media (max-width: 1000px) {
-    section {
-      padding: 18px;
+  @media (prefers-reduced-motion: no-preference) {
+    .zone {
+      transition: fill 0.3s;
     }
-    .legend button {
-      font-size: 13px;
+    .trail {
+      stroke-dasharray: 1;
+      animation: trace 1.6s ease-out both;
+    }
+    @keyframes trace {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
     }
   }
   @media (max-width: 900px) {
-    .panels {
-      display: block;
+    figure {
+      grid-template-columns: 1fr;
+      gap: 28px;
     }
     section {
-      grid-template-rows: auto;
-      grid-row: auto;
+      padding: 0;
     }
     section + section {
-      border: 0;
+      border-left: none;
       border-top: 1px solid var(--line);
-    }
-    .note {
-      min-height: 0;
+      padding-top: 26px;
     }
   }
-  @media (max-width: 530px) {
-    section,
-    figcaption {
-      padding: 15px;
-    }
-    .bars button {
-      grid-template-columns: 1fr auto;
-      gap: 5px;
-      padding: 6px;
-    }
-    .track {
-      grid-row: 2;
-      grid-column: span 2;
-      height: 7px;
-    }
-    .legend {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .legend button {
-      flex-direction: column;
-      line-height: 1.25;
-      padding: 4px 0;
-      font-size: 12px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    circle,
+  @media (max-width: 480px) {
     button {
-      transition: none;
+      font-size: 13px;
+      padding: 9px 6px;
+    }
+    text {
+      font-size: 19px;
+    }
+    .focus text {
+      font-size: 17px;
     }
   }
 </style>
