@@ -74,37 +74,39 @@ import katex from "katex";
         <li>
           <h2>Characterize when an ID formula is valid</h2>
           <p>
-            We write the ID formula as a general pattern <i>F</i> over
-            <span set:html={katex.renderToString(String.raw`\{T,Y,A,B\}`)} />,
-            where <i>A</i> and <i>B</i> stand for two other variables. The agent
-            proposes a criterion
+            We turn each ID formula into a pattern <i>F</i> by replacing the
+            variables from the original DAG with placeholders for the treatment,
+            the outcome and any other variables the ID formula uses.
+          </p>
+          <p>
+            The agent proposes a graphical criterion
             <span set:html={katex.renderToString("C_F")} /> for when
-            <i>F</i> is valid. It uses ancestry and d-separation in the original
-            graph <i>G</i>, in
+            <i>F</i> is valid. The criterion can use ancestry and d-separation
+            in a graph <i>G</i> and two variants of that graph,
             <span
               set:html={katex.renderToString(String.raw`G_{\overline{T}}`)}
             />
-            (arrows into <i>T</i> removed) and in
+            (arrows into <i>T</i> removed) and
             <span
               set:html={katex.renderToString(String.raw`G_{\underline{T}}`)}
             />
             (arrows out of <i>T</i> removed).
           </p>
           <p>
-            For each graph over these four variables, we use the linear system
-            representation to determine whether <i>F</i> is valid. Whenever the
-            criterion disagrees with the check, we send that graph back to the
-            agent to refine the criterion.
+            We test the criterion across graphs using the linear system
+            representation to check whether <i>F</i> is valid on each graph. The
+            agent uses any disagreements to refine the criterion.
           </p>
         </li>
         <li>
           <h2>Prove the criterion in Lean</h2>
           <p>
-            The agent writes a Lean 4 proof that, for every DAG and every choice
-            of <i>A</i> and <i>B</i>, the ID formula <i>F</i> is valid if and
-            only if <span set:html={katex.renderToString("C_F")} /> holds. Once
-            Lean verifies the proof, we add the new identification procedure to
-            our library and sample another DAG.
+            The agent writes a Lean 4 proof that the ID formula <i>F</i> is
+            valid if and only if <span set:html={katex.renderToString("C_F")} />
+            holds. The proof covers every DAG and every admissible assignment of
+            its vertices to the variables in <i>F</i>. Once Lean verifies the
+            proof, we add the new identification procedure to our library and
+            sample another DAG.
           </p>
         </li>
       </ol>
