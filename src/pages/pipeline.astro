@@ -1,6 +1,5 @@
 ---
 import HiProF from "../components/HiProF.astro";
-import Identification from "../components/Identification.astro";
 import Layout from "../components/Layout.astro";
 import katex from "katex";
 const display = (tex: string) =>
@@ -97,7 +96,7 @@ const variables = [
         We add each ID formula and its proven conditions to the library.
       </p>
     </section>
-    <section class="example" aria-labelledby="example">
+    <section aria-labelledby="example">
       <div class="plate">
         <div class="comparison">
           <div class="mono">Comparing two ID formulas</div>
@@ -220,7 +219,6 @@ const variables = [
         the selected graph.
       </p>
     </section>
-    <Identification collapsible={false} />
   </div>
   <script>
     const buttons = document.querySelectorAll(".choices button");
@@ -254,21 +252,6 @@ const variables = [
   </script>
 </Layout>
 <style>
-  .spread {
-    row-gap: 30px;
-    grid-template-rows: auto 1fr;
-  }
-  .example {
-    grid-area: 1 / 2 / 3 / 3;
-  }
-  @media (max-width: 900px) {
-    .example {
-      grid-area: auto;
-    }
-    .spread {
-      grid-template-rows: auto;
-    }
-  }
   ol {
     counter-reset: step;
     list-style: none;
