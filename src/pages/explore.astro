@@ -9,18 +9,19 @@ const graphLabel =
 ---
 
 <Layout
-  page="Two studies"
+  page="Motivation"
   description="Two valid identification formulas for the same treatment effect require different measurements. Only one can be estimated directly from these two studies."
 >
-  <div class="eyebrow">Two studies &nbsp; / &nbsp; One effect</div>
+  <div class="eyebrow">Motivation</div>
   <h1>
     Why look for a second <br class="wide" />
     <em>identification formula?</em>
   </h1>
   <p class="intro-copy">
-    Neither study measures age and outcome together. Two identification formulas
-    (ID formulas) are valid on the same causal graph, but only one lets us
-    estimate the treatment effect directly from the data we have.
+    Consider two studies of the same population. Both record treatment and blood
+    pressure. Only Study 1 records age, and only Study 2 records the outcome.
+    Can we estimate the treatment effect even though neither study measures age
+    and outcome together?
   </p>
   <div class="spread">
     <div class="plate plot">
@@ -110,10 +111,11 @@ const graphLabel =
     common causes.
   </p>
   <section class="block">
-    <h2>Which ID formula can we use?</h2>
+    <h2>Which identification formula can we use?</h2>
     <p>
-      Both ID formulas give the distribution of outcome <i>Y</i> if we set
-      treatment <i>T</i> to <i>t</i>,{" "}
+      Both identification formulas (ID formulas) below are valid on this graph.
+      They give the distribution of outcome <i>Y</i> if we set treatment{" "}
+      <i>T</i> to <i>t</i>,{" "}
       <span set:html={math(String.raw`P(y\mid\operatorname{do}(t)).`)} />
     </p>
     <div class="comparison">
@@ -139,8 +141,8 @@ const graphLabel =
     <p class="why">
       <strong>Why this works.</strong> Under the graph’s structural causal model
       (SCM) assumptions, once we know treatment and blood pressure, age gives no
-      further information about the outcome. That’s why we can use Study 2
-      without measuring age.
+      further information about the outcome. Only the second ID formula lets us
+      estimate the same effect directly from the measurements we have.
     </p>
   </section>
 </Layout>

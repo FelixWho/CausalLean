@@ -17,7 +17,7 @@ custom domain, keep the CNAME there and adjust the site and base in
 
 ## Research scope
 
-The Two studies page compares two ID formulas on the same four-variable DAG.
+The Motivation page compares two ID formulas on the same four-variable DAG.
 It does not run Lean or reproduce the research pipeline.
 We track formal proof, human review and prior publication separately.
 

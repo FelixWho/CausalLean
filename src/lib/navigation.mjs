@@ -1,13 +1,8 @@
 import { createHash } from "node:crypto";
 
 export const links = [
-  { name: "Pipeline", path: "pipeline/", action: "See how it works" },
-  {
-    name: "Two studies",
-    short: "Studies",
-    path: "explore/",
-    action: "Explore the two-study example",
-  },
+  { name: "Motivation", path: "explore/", action: "See why it matters" },
+  { name: "Pipeline", path: "pipeline/", action: "See the discovery pipeline" },
   {
     name: "Example results",
     path: "search/",

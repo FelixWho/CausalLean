@@ -1,5 +1,5 @@
 ---
-import { pageUrl } from "../lib/navigation.mjs";
+import { links, pageUrl } from "../lib/navigation.mjs";
 import "../style.css";
 import SearchWeb from "../components/SearchWeb.astro";
 const base = import.meta.env.BASE_URL;
@@ -36,8 +36,8 @@ const description =
         </ul>
         <p>{description}</p>
         <div class="actions">
-          <a class="btn" href={pageUrl("pipeline/")}>
-            See how it works <span>→</span>
+          <a class="btn" href={pageUrl(links[0].path)}>
+            {links[0].action} <span>→</span>
           </a>
           <a href="https://github.com/FelixWho/CausalLean">GitHub ↗</a>
         </div>

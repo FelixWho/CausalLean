@@ -8,7 +8,7 @@ const current = links.findIndex((link) => link.name === page);
 if (current < 0) throw new Error("Missing navigation entry for " + page);
 const previous = links[current - 1] ?? { name: "Home", path: "" };
 const next = links[current + 1] ?? {
-  action: "Return to the pipeline",
+  action: "Back to Motivation",
   path: links[0].path,
 };
 ---

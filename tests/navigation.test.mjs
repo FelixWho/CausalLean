@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-const pages = ["pipeline/", "explore/", "search/", "verification/"];
+const pages = ["explore/", "pipeline/", "search/", "verification/"];
 const base = "/CausalLean/";
 
 test("every published page keeps the same tab order and navigation version", () => {
@@ -21,7 +21,16 @@ test("every published page keeps the same tab order and navigation version", () 
       version ??= key;
       assert.equal(key, version, href);
     }
-    if (!page) continue;
+    if (!page) {
+      assert.ok(links.includes(base + pages[0] + "?nav=" + version));
+      continue;
+    }
+    const next = pages[(pages.indexOf(page) + 1) % pages.length];
+    assert.ok(
+      html.includes(
+        'rel="next" href="' + base + next + "?nav=" + version + '"',
+      ),
+    );
     const nav = html.match(/<nav\b[^>]*>(.*?)<\/nav>/s)[1];
     const tabs = [...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
     assert.deepEqual(
