@@ -57,27 +57,27 @@ test("all 543 DAGs: check positive binary models and find witnesses for every fa
 });
 
 test("pipeline ID formulas under each change to the SCM assumptions", () => {
-  // Reuse the explorer's four-variable model with B = age Z and A = mediator M.
-  const candidateA = ["B", "AT", "YAB"];
-  const candidateB = ["B", "ATB", "YAB"];
+  // In the pipeline example, A is age and B is blood pressure.
+  const first = ["A", "BT", "YAB"];
+  const second = ["A", "BTA", "YAB"];
   const fair = (v) => ({ v, parents: "", probs: [0.5] });
   const copy = (v, parents) => ({ v, parents, probs: [0.2, 0.8] });
-  const original = [fair("B"), copy("T", "B"), copy("A", "T"), copy("Y", "A")];
+  const original = [fair("A"), copy("T", "A"), copy("B", "T"), copy("Y", "B")];
   const ageToPressure = [
-    fair("B"),
-    copy("T", "B"),
-    copy("A", "B"),
-    copy("Y", "A"),
+    fair("A"),
+    copy("T", "A"),
+    copy("B", "A"),
+    copy("Y", "B"),
   ];
-  const direct = [fair("B"), fair("T"), fair("A"), copy("Y", "T")];
-  for (const [tables, a, b, target] of [
+  const direct = [fair("A"), fair("T"), fair("B"), copy("Y", "T")];
+  for (const [tables, f1, f2, target] of [
     [original, 0.68, 0.68, 0.68],
     [ageToPressure, 0.608, 0.5, 0.5],
     [direct, 0.5, 0.5, 0.8],
   ]) {
     for (const [candidate, expected] of [
-      [candidateA, a],
-      [candidateB, b],
+      [first, f1],
+      [second, f2],
     ]) {
       const { formula, effect } = evaluate(candidate, tables);
       assert.ok(Math.abs(formula - expected) < 1e-10);

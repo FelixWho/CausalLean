@@ -3,26 +3,32 @@ import HiProF from "../components/HiProF.astro";
 import Identification from "../components/Identification.astro";
 import Layout from "../components/Layout.astro";
 import katex from "katex";
+const display = (tex: string) =>
+  katex.renderToString(tex, { displayMode: true });
+const formulas = [
+  String.raw`F_1 = \sum_{a,b} P(a)\kern0.65em\textcolor{#006f60}{P(b\mid t)}\kern0.65em P(y\mid a,b)`,
+  String.raw`F_2 = \sum_{a,b} P(a)\,\textcolor{#006f60}{P(b\mid t,a)}\,P(y\mid a,b)`,
+];
 const cases = [
   [
     "Original",
     "Both ID formulas are valid",
-    "Under these SCM assumptions, age and blood pressure are conditionally independent given treatment. The two ID formulas therefore use the same blood pressure distribution.",
-    "P(m\\mid t,z)=P(m\\mid t)",
-    "Setting treatment leaves the age distribution unchanged. We average the outcome probability over blood pressure at each age under that treatment, then over age. This gives B. The conditional independence above makes A equal to B.",
+    "The graph implies that blood pressure is independent of age given treatment.",
+    String.raw`P(b\mid t,a)=P(b\mid t)`,
+    "Setting treatment leaves the age distribution unchanged. We average the outcome probability over blood pressure within each age group, then over age. This gives ID formula 2. The equality above lets us drop age from the blood pressure term, giving ID formula 1.",
   ],
   [
     "Age → Blood pressure",
-    "Only ID formula B is valid",
-    "We now allow age to affect blood pressure directly. Even at the same treatment level, blood pressure may vary with age. B uses the blood pressure distribution for each age group. A uses the same distribution for all age groups.",
-    "P(m\\mid t,z)\\neq P(m\\mid t)\\quad\\text{is possible}",
-    "Consider binary variables. Age is equally likely to be 0 or 1. Treatment and blood pressure each copy age with probability 0.8, and the outcome copies blood pressure with probability 0.8. All copy errors are independent. At t = y = 1, A gives 0.608. B and the intervention both give 0.5.",
+    "Only ID formula 2 is valid",
+    "At a fixed treatment level, blood pressure can now depend on age. The graph allows",
+    String.raw`P(b\mid t,a)\ne P(b\mid t).`,
+    "Consider binary variables. Age is equally likely to be 0 or 1. Treatment and blood pressure each copy age with probability 0.8, and the outcome copies blood pressure with probability 0.8. All copy errors are independent. At t = y = 1, ID formula 1 gives 0.608. ID formula 2 and the intervention both give 0.5.",
   ],
   [
     "Treatment → Outcome",
     "Neither ID formula is valid",
-    "We now allow treatment to affect the outcome directly, even at fixed age and blood pressure. Both ID formulas omit treatment from the outcome distribution, so each can miss this effect.",
-    "P(y\\mid m,z,t)\\neq P(y\\mid m,z)\\quad\\text{is possible}",
+    "Both ID formulas omit treatment from the outcome term. A direct effect of treatment on the outcome allows",
+    String.raw`P(y\mid a,b,t)\ne P(y\mid a,b).`,
     "Let age, treatment and blood pressure be independent fair binary variables. Let the outcome copy treatment with probability 0.8 using independent noise. At t = y = 1, both ID formulas give 0.5, while the intervention gives 0.8.",
   ],
 ];
@@ -51,7 +57,6 @@ const variables = [
     SCM assumptions, yet only one may remain valid when we allow an additional
     direct effect.
   </p>
-  <Identification />
   <div class="spread">
     <section aria-label="Three steps of discovery">
       <ol>
@@ -74,8 +79,8 @@ const variables = [
           <p>
             For each ID formula in our library, we look for a graph on which the
             candidate is valid and the library ID formula is invalid. In the
-            example, allowing age to affect blood pressure directly
-            distinguishes B from A.
+            example, only ID formula 2 remains valid when we allow age to affect
+            blood pressure directly.
           </p>
         </li>
         <li>
@@ -92,16 +97,39 @@ const variables = [
         We add each ID formula and its proven conditions to the library.
       </p>
     </section>
-    <section aria-labelledby="example">
+    <section class="example" aria-labelledby="example">
       <div class="plate">
-        <div class="plot">
+        <div class="comparison">
           <div class="mono">Comparing two ID formulas</div>
-          <h2 id="example">When does age matter for blood pressure?</h2>
+          <h2 id="example">
+            When can we omit age from the blood pressure term?
+          </h2>
+          <div class="key">
+            {[
+              ["a", "Age"],
+              ["t", "Treatment"],
+              ["b", "Blood pressure"],
+              ["y", "Outcome"],
+            ].map(([letter, label]) => (
+              <span>
+                <span set:html={katex.renderToString(letter)} /> {label}
+              </span>
+            ))}
+          </div>
+          <div class="formulas">
+            {formulas.map((tex) => (
+              <div class="math" set:html={display(tex)} />
+            ))}
+          </div>
           <p>
-            Both ID formulas condition the outcome on age and blood pressure.
-            When calculating the distribution of blood pressure, A conditions on
-            treatment alone. B also conditions on age.
+            In the <strong>blood pressure term</strong>,
+            <span set:html={katex.renderToString("F_1")} /> conditions on
+            treatment alone, while
+            <span set:html={katex.renderToString("F_2")} /> also conditions on
+            age.
           </p>
+        </div>
+        <div class="plot">
           <svg
             viewBox="0 0 392 236"
             role="img"
@@ -176,38 +204,14 @@ const variables = [
           ))}
         </div>
         <div class="outcome" aria-live="polite">
-          {cases.map(([, title, text], i) => (
+          {cases.map(([, title, text, condition, explanation], i) => (
             <div data-case={i} hidden={i !== 0}>
               <h3>{title}</h3>
               <p>{text}</p>
+              <div class="condition" set:html={display(condition)} />
+              <p>{explanation}</p>
             </div>
           ))}
-          <details>
-            <summary>Equations and justification</summary>
-            <p class="small">
-              In this example, Z is age, T is treatment, M is blood pressure and
-              Y is the outcome. Lowercase letters denote values, so P(m | t)
-              means P(M = m | T = t).
-            </p>
-            {["t", "t,z"].map((given, i) => (
-              <div
-                class="math"
-                set:html={katex.renderToString(
-                  "F_" +
-                    (i === 0 ? "A" : "B") +
-                    "=\\sum_{z,m}P(z)\\,P(m\\mid " +
-                    given +
-                    ")\\,P(y\\mid m,z)",
-                )}
-              />
-            ))}
-            {cases.map(([, , , condition, explanation], i) => (
-              <div data-justification={i} hidden={i !== 0}>
-                <div class="math" set:html={katex.renderToString(condition)} />
-                <p>{explanation}</p>
-              </div>
-            ))}
-          </details>
         </div>
       </div>
       <p class="small">
@@ -216,13 +220,12 @@ const variables = [
         the selected graph.
       </p>
     </section>
+    <Identification collapsible={false} />
   </div>
   <script>
     const buttons = document.querySelectorAll(".choices button");
     const arrows = document.querySelectorAll<SVGPathElement>("[data-arrow]");
-    const outcomes = document.querySelectorAll<HTMLElement>(
-      "[data-case], [data-justification]",
-    );
+    const outcomes = document.querySelectorAll<HTMLElement>("[data-case]");
     const graph = document.querySelector(".plot svg")!;
     const original = graph.getAttribute("aria-label");
     buttons.forEach((button, i) =>
@@ -236,12 +239,7 @@ const variables = [
             Number(a.dataset.arrow) === i ? "visible" : "hidden",
           ),
         );
-        outcomes.forEach(
-          (outcome) =>
-            (outcome.hidden =
-              i !==
-              Number(outcome.dataset.case ?? outcome.dataset.justification)),
-        );
+        outcomes.forEach((outcome, j) => (outcome.hidden = i !== j));
         graph.setAttribute(
           "aria-label",
           original +
@@ -256,6 +254,21 @@ const variables = [
   </script>
 </Layout>
 <style>
+  .spread {
+    row-gap: 30px;
+    grid-template-rows: auto 1fr;
+  }
+  .example {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  @media (max-width: 900px) {
+    .example {
+      grid-area: auto;
+    }
+    .spread {
+      grid-template-rows: auto;
+    }
+  }
   ol {
     counter-reset: step;
     list-style: none;
@@ -310,15 +323,63 @@ const variables = [
     top: -4px;
     font-size: 26px;
   }
-  .plot {
+  .plate {
+    container-type: inline-size;
+  }
+  .comparison {
     padding: 20px;
-  }
-  .plot h2 {
-    margin: 10px 0 14px;
-  }
-  .plot p {
     font-size: 16px;
-    margin-bottom: 14px;
+  }
+  .comparison h2 {
+    margin: 10px 0 16px;
+  }
+  .comparison strong {
+    color: var(--green);
+    font-weight: 600;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 15px;
+    color: var(--quiet);
+  }
+  .key > span {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .key > span > span {
+    color: var(--ink);
+    font-size: 18px;
+  }
+  .formulas {
+    margin: 16px 0 18px;
+    padding-block: 18px;
+    border-block: 1px solid var(--line);
+    font-size: clamp(14px, 5cqi, 22px);
+  }
+  .math + .math {
+    margin-top: 18px;
+  }
+  .plate :global(.katex-display) {
+    margin: 0;
+  }
+  .condition {
+    margin: 14px 0;
+    font-size: clamp(16px, 5.4cqi, 20px);
+  }
+  @container (max-width: 455px) {
+    .key {
+      display: grid;
+      grid-template-columns: auto auto;
+    }
+    .comparison {
+      padding: 14px;
+    }
+  }
+  .plot {
+    padding: 18px 14px;
   }
   svg {
     display: block;
@@ -360,19 +421,6 @@ const variables = [
     margin: 0 0 6px;
     font-size: 18px;
   }
-  details {
-    margin-top: 9px;
-  }
-  details p {
-    margin-top: 2px;
-  }
-  [data-justification] p {
-    margin-top: 12px;
-  }
-  .math {
-    font-size: clamp(12px, 3.2vw, 16px);
-    margin-top: 14px;
-  }
   @media (max-width: 560px) {
     li,
     .loop {
@@ -387,9 +435,6 @@ const variables = [
     }
     .choices {
       padding: 7px 5px;
-    }
-    .math {
-      font-size: 3.2vw;
     }
   }
 </style>

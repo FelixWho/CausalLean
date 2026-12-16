@@ -1,12 +1,18 @@
 ---
 import katex from "katex";
+const { collapsible = true } = Astro.props;
+const Panel = collapsible ? "details" : "section";
 const equation = katex.renderToString(
   String.raw`F(P_{\mathcal M};y,t)=P_{\mathcal M}(Y=y\mid\operatorname{do}(T=t))`,
 );
 ---
 
-<details class="definition">
-  <summary>SCM assumptions and formal definition of validity</summary>
+<Panel class="definition">
+  {collapsible ? (
+    <summary>SCM assumptions and formal definition of validity</summary>
+  ) : (
+    <h2>SCM assumptions and validity</h2>
+  )}
   <p>
     In our directed acyclic graph (DAG) examples, each observed variable is a
     function of its parents in the graph and its own noise term. We assume
@@ -34,13 +40,21 @@ const equation = katex.renderToString(
     outcome probability under intervention. One compatible SCM in which the two
     sides differ is enough to disprove validity on the graph.
   </p>
-</details>
+</Panel>
 <style>
   .definition {
     max-width: 74ch;
     margin: -16px 0 28px;
     border-left: 2px solid var(--line);
     padding-left: 16px;
+  }
+  section.definition {
+    margin: 0;
+    font-size: 16px;
+  }
+  .definition h2 {
+    margin: 0 0 12px;
+    font-size: clamp(25px, 2.2vw, 31px);
   }
   .definition summary {
     color: var(--green);
