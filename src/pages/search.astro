@@ -1,6 +1,5 @@
 ---
 import HiProF from "../components/HiProF.astro";
-import Identification from "../components/Identification.astro";
 import Layout from "../components/Layout.astro";
 const stages = [
   [
@@ -47,7 +46,6 @@ const stages = [
     of <i>Y</i> under an intervention on <i>T</i>. Select a count to see how we
     narrowed the search.
   </p>
-  <Identification />
   <div class="counts">
     {stages.map(([count, label], i) => (
       <button data-step={i} aria-pressed={i === 0 ? "true" : "false"}>
