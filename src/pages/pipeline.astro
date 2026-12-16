@@ -1,22 +1,29 @@
 ---
 import HiProF from "../components/HiProF.astro";
+import Identification from "../components/Identification.astro";
 import Layout from "../components/Layout.astro";
 import katex from "katex";
 const cases = [
   [
     "Original",
-    "Both ID formulas work",
-    "Once we know the treatment, age adds no information about blood pressure in this graph. Both calculations give the same answer.",
+    "Both ID formulas are valid",
+    "Under these SCM assumptions, age and blood pressure are conditionally independent given treatment. The two ID formulas therefore use the same blood pressure distribution.",
+    "P(m\\mid t,z)=P(m\\mid t)",
+    "Setting treatment leaves the age distribution unchanged. We average the outcome probability over blood pressure at each age under that treatment, then over age. This gives B. The conditional independence above makes A equal to B.",
   ],
   [
     "Age → Blood pressure",
-    "Only ID formula B works",
-    "Even among people who get the same treatment, blood pressure can now depend on age. ID formula B accounts for that difference. ID formula A can miss it.",
+    "Only ID formula B is valid",
+    "We now allow age to affect blood pressure directly. Even at the same treatment level, blood pressure may vary with age. B uses the blood pressure distribution for each age group. A uses the same distribution for all age groups.",
+    "P(m\\mid t,z)\\neq P(m\\mid t)\\quad\\text{is possible}",
+    "Consider binary variables. Age is equally likely to be 0 or 1. Treatment and blood pressure each copy age with probability 0.8, and the outcome copies blood pressure with probability 0.8. All copy errors are independent. At t = y = 1, A gives 0.608. B and the intervention both give 0.5.",
   ],
   [
     "Treatment → Outcome",
-    "Neither ID formula works",
-    "Treatment can now affect the outcome directly. Both ID formulas assume that all of its effect goes through blood pressure.",
+    "Neither ID formula is valid",
+    "We now allow treatment to affect the outcome directly, even at fixed age and blood pressure. Both ID formulas omit treatment from the outcome distribution, so each can miss this effect.",
+    "P(y\\mid m,z,t)\\neq P(y\\mid m,z)\\quad\\text{is possible}",
+    "Let age, treatment and blood pressure be independent fair binary variables. Let the outcome copy treatment with probability 0.8 using independent noise. At t = y = 1, both ID formulas give 0.5, while the intervention gives 0.8.",
   ],
 ];
 const variables = [
@@ -37,59 +44,68 @@ const variables = [
     <em>identification formula?</em>
   </h1>
   <p class="intro-copy">
-    An identification formula (ID formula for short) tells us how to calculate a
-    causal effect from observed data. Two ID formulas can give the right answer
-    under the same assumptions. Change one assumption and only one may still
-    work.
+    An identification formula (ID formula) uses observational probabilities to
+    calculate the outcome distribution under an intervention. To be valid, it
+    must recover that distribution for every structural causal model (SCM)
+    compatible with the graph. Two ID formulas can both be valid under the same
+    SCM assumptions, yet only one may remain valid when we allow an additional
+    direct effect.
   </p>
+  <Identification />
   <div class="spread">
     <section aria-label="Three steps of discovery">
       <ol>
         <li>
-          <h2>Find an ID formula</h2>
+          <h2>Find candidate ID formulas</h2>
           <p>
-            A graph describes how treatment and other factors affect the
-            outcome. AI-guided search suggests possible ID formulas. We use{" "}
-            <HiProF /> to check which ones work on that graph.
+            We want the probability of each outcome <i>y</i> if we set treatment{" "}
+            <i>T</i> to <i>t</i>, written
+            <span
+              set:html={katex.renderToString(
+                "P(Y=y\\mid\\operatorname{do}(T=t)).",
+              )}
+            />
+            We use AI-guided search to propose ID formulas and <HiProF />
+            to screen them for counterexamples in linear Gaussian SCMs.
           </p>
         </li>
         <li>
-          <h2>Show what it adds</h2>
+          <h2>Compare ID formulas across graphs</h2>
           <p>
-            We compare the candidate with each ID formula in our library. Can we
-            find a graph where the candidate works and the other one fails? In
-            the example, adding an arrow from age to blood pressure shows why we
-            might need ID formula B.
+            For each ID formula in our library, we look for a graph on which the
+            candidate is valid and the library ID formula is invalid. In the
+            example, allowing age to affect blood pressure directly
+            distinguishes B from A.
           </p>
         </li>
         <li>
-          <h2>Prove when we can use it</h2>
+          <h2>Prove the conditions for validity</h2>
           <p>
-            One comparison can’t tell us when to use an ID formula in a new
-            study. We propose a set of assumptions and refine them as we find
-            counterexamples. We use Lean to check the proof that it works
-            whenever those assumptions hold.
+            We use counterexamples to refine the graphical conditions we
+            propose. We then use Lean to check that the conditions suffice for
+            validity. To prove they are also necessary, we must show that every
+            graph failing the conditions admits a counterexample.
           </p>
         </li>
       </ol>
       <p class="loop">
-        We add the ID formula to our library for the next search.
+        We add each ID formula and its proven conditions to the library.
       </p>
     </section>
     <section aria-labelledby="example">
       <div class="plate">
         <div class="plot">
           <div class="mono">Comparing two ID formulas</div>
-          <h2 id="example">Does age matter?</h2>
+          <h2 id="example">When does age matter for blood pressure?</h2>
           <p>
-            Both ID formulas use age to predict the outcome. Only{" "}
-            <strong>ID formula B</strong> also uses age to predict blood
-            pressure.
+            Both ID formulas condition the outcome on age and blood pressure.
+            When calculating the distribution of blood pressure, A conditions on
+            treatment alone. B also conditions on age.
           </p>
           <svg
             viewBox="0 0 392 236"
             role="img"
-            aria-label="Age affects treatment and outcome. Treatment affects blood pressure, which affects the outcome."
+            aria-label="Arrows from age to treatment and outcome, from treatment to blood pressure, and from blood pressure to outcome."
           >
             <defs>
               {["ink", "rust"].map((color) => (
@@ -167,10 +183,11 @@ const variables = [
             </div>
           ))}
           <details>
-            <summary>See the equations</summary>
+            <summary>Equations and justification</summary>
             <p class="small">
               In this example, Z is age, T is treatment, M is blood pressure and
-              Y is the outcome.
+              Y is the outcome. Lowercase letters denote values, so P(m | t)
+              means P(M = m | T = t).
             </p>
             {["t", "t,z"].map((given, i) => (
               <div
@@ -184,19 +201,28 @@ const variables = [
                 )}
               />
             ))}
+            {cases.map(([, , , condition, explanation], i) => (
+              <div data-justification={i} hidden={i !== 0}>
+                <div class="math" set:html={katex.renderToString(condition)} />
+                <p>{explanation}</p>
+              </div>
+            ))}
           </details>
         </div>
       </div>
       <p class="small">
-        Select an arrow to change one assumption. Return to the original graph
-        to compare.
+        Each added arrow permits a direct effect previously excluded by the SCM
+        assumptions. Validity requires agreement for every SCM compatible with
+        the selected graph.
       </p>
     </section>
   </div>
   <script>
     const buttons = document.querySelectorAll(".choices button");
     const arrows = document.querySelectorAll<SVGPathElement>("[data-arrow]");
-    const outcomes = document.querySelectorAll<HTMLElement>("[data-case]");
+    const outcomes = document.querySelectorAll<HTMLElement>(
+      "[data-case], [data-justification]",
+    );
     const graph = document.querySelector(".plot svg")!;
     const original = graph.getAttribute("aria-label");
     buttons.forEach((button, i) =>
@@ -210,14 +236,19 @@ const variables = [
             Number(a.dataset.arrow) === i ? "visible" : "hidden",
           ),
         );
-        outcomes.forEach((outcome, j) => (outcome.hidden = i !== j));
+        outcomes.forEach(
+          (outcome) =>
+            (outcome.hidden =
+              i !==
+              Number(outcome.dataset.case ?? outcome.dataset.justification)),
+        );
         graph.setAttribute(
           "aria-label",
           original +
             [
               "",
-              " Age also affects blood pressure directly.",
-              " Treatment also affects the outcome directly.",
+              " Added arrow from age to blood pressure.",
+              " Added arrow from treatment to outcome.",
             ][i],
         );
       }),
@@ -334,6 +365,9 @@ const variables = [
   }
   details p {
     margin-top: 2px;
+  }
+  [data-justification] p {
+    margin-top: 12px;
   }
   .math {
     font-size: clamp(12px, 3.2vw, 16px);

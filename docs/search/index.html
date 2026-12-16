@@ -1,33 +1,63 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search results · CausalLean</title><meta name="description" content="See how we tested 1,347 candidates on one graph and compared the ones that worked with known identification formulas."><link rel="icon" href="/CausalLean/mark.svg"><style>a[data-astro-cid-p5xrtg6y]{color:var(--green);text-decoration:underline;text-underline-offset:.16em}a[data-astro-cid-p5xrtg6y]:hover{text-decoration-thickness:2px}
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search results · CausalLean</title><meta name="description" content="A comparison of candidate identification formulas on one ten-variable DAG, grouped by functional equivalence and compared across graphs."><link rel="icon" href="/CausalLean/mark.svg"><style>a[data-astro-cid-p5xrtg6y]{color:var(--green);text-decoration:underline;text-underline-offset:.16em}a[data-astro-cid-p5xrtg6y]:hover{text-decoration-thickness:2px}
 </style>
-<link rel="stylesheet" href="/CausalLean/_astro/explore.Bc0RXsbk.css">
-<link rel="stylesheet" href="/CausalLean/_astro/explore.C1kDHbgL.css"></head> <body> <header> <div class="wrap mast"> <a class="brand" href="/CausalLean/?nav=1c709d3c"> <img src="/CausalLean/mark.svg" width="34" height="32" alt="">
+<link rel="stylesheet" href="/CausalLean/_astro/explore.CqXMeNoH.css">
+<link rel="stylesheet" href="/CausalLean/_astro/explore.Bc0RXsbk.css"></head> <body> <header> <div class="wrap mast"> <a class="brand" href="/CausalLean/?nav=1c709d3c"> <img src="/CausalLean/mark.svg" width="34" height="32" alt="">
 Causal<span>Lean</span> </a> <nav aria-label="Main"> <a href="/CausalLean/pipeline/?nav=1c709d3c"> Pipeline </a><a href="/CausalLean/explore/?nav=1c709d3c"> Explore </a><a href="/CausalLean/search/?nav=1c709d3c" aria-current="page">  <span class="long">Search results</span> <span class="short">Results</span>  </a><a href="/CausalLean/verification/?nav=1c709d3c">  <span class="long">Verification map</span> <span class="short">Verification</span>  </a> </nav> <a class="repo" href="https://github.com/FelixWho/CausalLean">
 GitHub ↗
 </a> </div> </header> <main class="wrap">  <div class="eyebrow">
 Preliminary results &nbsp; / &nbsp; One graph with 10 variables
 </div> <h1>
-How many ways can we calculate
-<br class="wide"> <em>the same effect?</em> </h1> <p class="intro-copy">
-The explorer lets you compare five identification formulas on a small graph.
-    In our search, we started with 1,347 candidates on a graph with ten
-    variables. Select a count to follow the search.
-</p> <div class="counts"> <button data-step="0" aria-pressed="true"> <strong>1,347</strong> Candidates </button><button data-step="1" aria-pressed="false"> <strong>322</strong> Valid ID formulas </button><button data-step="2" aria-pressed="false"> <strong>147</strong> Outside the library </button><button data-step="3" aria-pressed="false"> <strong>126</strong> Distinct groups </button> </div> <div aria-live="polite"> <section data-stage="0"> <h2>Where did the candidates come from?</h2> <p>We started with 199 ID formulas from our library. We generated another 1,148 by combining simpler probabilities.</p> </section><section data-stage="1" hidden> <h2>Which candidates work on this graph?</h2> <p>Of the 1,347 candidates, 322 correctly identify the treatment effect on this graph. Next, we checked how many were already in our library.</p> </section><section data-stage="2" hidden> <h2>Could a familiar ID formula look different?</h2> <p>We found that 175 of the 322 valid ID formulas always give the same answer as one in our library. That left 147 to compare.</p> </section><section data-stage="3" hidden> <h2>Different expressions can give the same answer</h2> <p>We grouped ID formulas that always give the same answer, even if they look different. The 126 groups follow 14 patterns. We tested up to five groups per pattern, 51 in total.</p> </section> </div> <section class="block"> <div class="eyebrow">
-Comparing ID formulas &nbsp; / &nbsp; 51 groups examined
-</div> <h2>Where did the ID formulas differ?</h2> <p>
-We compared each group with every ID formula in our library. For 21
-      groups, we found a graph for each comparison where our candidate worked
-      and the library’s ID formula failed. The graph could differ from one
-      comparison to the next. For the remaining 30 groups, the search was still
-      inconclusive after four rounds.
+How many ID formulas recover
+<br class="wide"> <em>the same distribution?</em> </h1> <p class="intro-copy">
+We searched for identification formulas on one directed acyclic graph (DAG)
+    with ten observed variables. Every candidate targets the same distribution
+    of <i>Y</i> under an intervention on <i>T</i>. Select a count to see how we
+    narrowed the search.
+</p> <details class="definition" data-astro-cid-j3r4llzk> <summary data-astro-cid-j3r4llzk>SCM assumptions and formal definition of validity</summary> <p data-astro-cid-j3r4llzk>
+In our directed acyclic graph (DAG) examples, each observed variable is a
+    function of its parents in the graph and its own noise term. We assume
+    mutually independent noise terms (no unmeasured common causes), finite
+    variable domains and a strictly positive joint observational distribution.
+    An arrow permits a direct effect. An absent arrow excludes that direct
+    effect.
+</p> <p data-astro-cid-j3r4llzk>
+Let <span data-astro-cid-j3r4llzk><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi mathvariant="script">M</mi></msub></mrow><annotation encoding="application/x-tex">P_{\mathcal M}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathcal mtight">M</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>
+be the observational distribution induced by a structural causal model (SCM)  <span data-astro-cid-j3r4llzk><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">M</mi></mrow><annotation encoding="application/x-tex">\mathcal M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal">M</span></span></span></span></span>
+compatible with the graph. Setting treatment
+<i data-astro-cid-j3r4llzk>T</i> to <i data-astro-cid-j3r4llzk>t</i> replaces its structural equation with the constant
+<i data-astro-cid-j3r4llzk>t</i> and leaves all other equations unchanged.
+</p> <p data-astro-cid-j3r4llzk>
+An identification formula <i data-astro-cid-j3r4llzk>F</i> is valid on the DAG if and only if, for
+<strong data-astro-cid-j3r4llzk>every compatible SCM</strong> and every treatment value <i data-astro-cid-j3r4llzk>t</i>
+and outcome value <i data-astro-cid-j3r4llzk>y</i>, the following equality holds.
+</p> <div class="identity" data-astro-cid-j3r4llzk><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><msub><mi>P</mi><mi mathvariant="script">M</mi></msub><mo separator="true">;</mo><mi>y</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>P</mi><mi mathvariant="script">M</mi></msub><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo>∣</mo><mi mathvariant="normal">do</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>T</mi><mo>=</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(P_{\mathcal M};y,t)=P_{\mathcal M}(Y=y\mid\operatorname{do}(T=t))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathcal mtight">M</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathcal mtight">M</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">do</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">t</span><span class="mclose">))</span></span></span></span></div> <p data-astro-cid-j3r4llzk>
+The left side uses only observational probabilities. The right side is the
+    outcome probability under intervention. One compatible SCM in which the two
+    sides differ is enough to disprove validity on the graph.
+</p> </details>  <div class="counts"> <button data-step="0" aria-pressed="true"> <strong>1,347</strong> Candidates </button><button data-step="1" aria-pressed="false"> <strong>322</strong> Valid ID formulas </button><button data-step="2" aria-pressed="false"> <strong>147</strong> Outside the library </button><button data-step="3" aria-pressed="false"> <strong>126</strong> Distinct classes </button> </div> <div aria-live="polite"> <section data-stage="0"> <h2>Where did the candidates come from?</h2> <p>The search listed 199 candidates from existing procedures and 1,148 products of conditional probabilities, summed over at most two variables. Each factor conditioned on at most three variables.</p> </section><section data-stage="1" hidden> <h2>Which candidates identify the target?</h2> <p>The validity check returned 322 ID formulas for the outcome distribution under intervention. All 322 agree under the SCM assumptions of this graph. They can disagree outside that model class.</p> </section><section data-stage="2" hidden> <h2>Could a familiar ID formula look different?</h2> <p>For 175 of the 322, a library ID formula gives the same output for every strictly positive observational distribution, even without imposing the graph’s constraints. Removing these functional duplicates left 147.</p> </section><section data-stage="3" hidden> <h2>Different expressions can give the same answer</h2> <p>Grouping the remaining 147 by equality on every strictly positive observational distribution yields 126 equivalence classes. They have 14 distinct patterns of conditioning and summation, up to variable renaming. We examined at most five classes per pattern, 51 in total.</p> </section> </div> <section class="block"> <div class="eyebrow">
+Comparing ID formulas &nbsp; / &nbsp; 51 classes examined
+</div> <h2>When does a candidate extend beyond the library?</h2> <p>
+For 21 of 51 classes, we found a separating DAG for every library
+      comparison. On that DAG, the candidate identifies the target and the
+      comparison ID formula fails for at least one compatible SCM. Each
+      separating DAG has a directed path from treatment to outcome. The DAG can
+      differ across comparisons.
 </p> <p>
-Our library covers the g-formula, back-door and front-door adjustment,
-      complete adjustment and the ID algorithm. An ID formula can fall outside
-      our library and still appear in earlier research.
-</p> </section> <section class="block"> <div class="eyebrow">Our methods</div> <h2>How do we check an ID formula?</h2> <p>
-We use <a href="https://github.com/francescofreni/hiprof" data-astro-cid-p5xrtg6y>HiProF</a>  to test a candidate on individual graphs. To show that
-      it works on every graph with a given set of assumptions, we need a
-      mathematical proof. We use Lean to check that proof.
+The other 30 classes remained undecided after four rounds. Our library
+      includes the g-formula, back-door and front-door adjustment, complete
+      adjustment and the ID algorithm. Separation establishes a difference in
+      where two ID formulas are valid. It does not establish priority in the
+      literature or show that the causal effect was previously unidentifiable.
+</p> </section> <section class="block"> <div class="eyebrow">Verification methods</div> <h2>What does each check establish?</h2> <p>
+For the search with finite-valued variables, we express the candidate and
+      target as rational functions of the model parameters, clear denominators
+      and compare polynomial coefficients. Equality of all coefficients
+      establishes the identity throughout the specified model class.
+</p> <p>
+Separately, we use <a href="https://github.com/francescofreni/hiprof" data-astro-cid-p5xrtg6y>HiProF</a>  to look for counterexamples in sampled
+      linear Gaussian SCMs. Agreement in those tests alone cannot establish
+      validity for every compatible SCM. We use Lean to check formal proofs of
+      the graphical conditions for validity.
 </p> </section>  <script type="module">const r=document.querySelectorAll("[data-step]"),c=document.querySelectorAll("[data-stage]");r.forEach((s,a)=>s.addEventListener("click",()=>{r.forEach((e,t)=>e.setAttribute("aria-pressed",String(a===t))),c.forEach((e,t)=>e.hidden=a!==t)}));</script>  <div class="next bar" role="navigation" aria-label="Page sequence"> <a rel="prev" href="/CausalLean/explore/?nav=1c709d3c">
 ← Explore </a> <a rel="next" href="/CausalLean/verification/?nav=1c709d3c"> See how we check the proofs →
 </a> </div> <section class="block" id="research"> <h2>Published references</h2> <ul> <li>

@@ -1,0 +1,57 @@
+---
+import katex from "katex";
+const equation = katex.renderToString(
+  String.raw`F(P_{\mathcal M};y,t)=P_{\mathcal M}(Y=y\mid\operatorname{do}(T=t))`,
+);
+---
+
+<details class="definition">
+  <summary>SCM assumptions and formal definition of validity</summary>
+  <p>
+    In our directed acyclic graph (DAG) examples, each observed variable is a
+    function of its parents in the graph and its own noise term. We assume
+    mutually independent noise terms (no unmeasured common causes), finite
+    variable domains and a strictly positive joint observational distribution.
+    An arrow permits a direct effect. An absent arrow excludes that direct
+    effect.
+  </p>
+  <p>
+    Let <span set:html={katex.renderToString(String.raw`P_{\mathcal M}`)} />
+    be the observational distribution induced by a structural causal model (SCM){" "}
+    <span set:html={katex.renderToString(String.raw`\mathcal M`)} />
+    compatible with the graph. Setting treatment
+    <i>T</i> to <i>t</i> replaces its structural equation with the constant
+    <i>t</i> and leaves all other equations unchanged.
+  </p>
+  <p>
+    An identification formula <i>F</i> is valid on the DAG if and only if, for
+    <strong>every compatible SCM</strong> and every treatment value <i>t</i>
+    and outcome value <i>y</i>, the following equality holds.
+  </p>
+  <div class="identity" set:html={equation} />
+  <p>
+    The left side uses only observational probabilities. The right side is the
+    outcome probability under intervention. One compatible SCM in which the two
+    sides differ is enough to disprove validity on the graph.
+  </p>
+</details>
+<style>
+  .definition {
+    max-width: 74ch;
+    margin: -16px 0 28px;
+    border-left: 2px solid var(--line);
+    padding-left: 16px;
+  }
+  .definition summary {
+    color: var(--green);
+  }
+  .definition p {
+    color: var(--ink);
+  }
+  .identity {
+    font-size: clamp(12px, 3.6vw, 18px);
+    margin: 16px 0;
+    overflow-x: auto;
+    padding-block: 4px;
+  }
+</style>

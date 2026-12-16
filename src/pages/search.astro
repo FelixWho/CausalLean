@@ -1,50 +1,53 @@
 ---
 import HiProF from "../components/HiProF.astro";
+import Identification from "../components/Identification.astro";
 import Layout from "../components/Layout.astro";
 const stages = [
   [
     "1,347",
     "Candidates",
     "Where did the candidates come from?",
-    "We started with 199 ID formulas from our library. We generated another 1,148 by combining simpler probabilities.",
+    "The search listed 199 candidates from existing procedures and 1,148 products of conditional probabilities, summed over at most two variables. Each factor conditioned on at most three variables.",
   ],
   [
     "322",
     "Valid ID formulas",
-    "Which candidates work on this graph?",
-    "Of the 1,347 candidates, 322 correctly identify the treatment effect on this graph. Next, we checked how many were already in our library.",
+    "Which candidates identify the target?",
+    "The validity check returned 322 ID formulas for the outcome distribution under intervention. All 322 agree under the SCM assumptions of this graph. They can disagree outside that model class.",
   ],
   [
     "147",
     "Outside the library",
     "Could a familiar ID formula look different?",
-    "We found that 175 of the 322 valid ID formulas always give the same answer as one in our library. That left 147 to compare.",
+    "For 175 of the 322, a library ID formula gives the same output for every strictly positive observational distribution, even without imposing the graph’s constraints. Removing these functional duplicates left 147.",
   ],
   [
     "126",
-    "Distinct groups",
+    "Distinct classes",
     "Different expressions can give the same answer",
-    "We grouped ID formulas that always give the same answer, even if they look different. The 126 groups follow 14 patterns. We tested up to five groups per pattern, 51 in total.",
+    "Grouping the remaining 147 by equality on every strictly positive observational distribution yields 126 equivalence classes. They have 14 distinct patterns of conditioning and summation, up to variable renaming. We examined at most five classes per pattern, 51 in total.",
   ],
 ];
 ---
 
 <Layout
   page="Search results"
-  description="See how we tested 1,347 candidates on one graph and compared the ones that worked with known identification formulas."
+  description="A comparison of candidate identification formulas on one ten-variable DAG, grouped by functional equivalence and compared across graphs."
 >
   <div class="eyebrow">
     Preliminary results &nbsp; / &nbsp; One graph with 10 variables
   </div>
   <h1>
-    How many ways can we calculate
-    <br class="wide" /> <em>the same effect?</em>
+    How many ID formulas recover
+    <br class="wide" /> <em>the same distribution?</em>
   </h1>
   <p class="intro-copy">
-    The explorer lets you compare five identification formulas on a small graph.
-    In our search, we started with 1,347 candidates on a graph with ten
-    variables. Select a count to follow the search.
+    We searched for identification formulas on one directed acyclic graph (DAG)
+    with ten observed variables. Every candidate targets the same distribution
+    of <i>Y</i> under an intervention on <i>T</i>. Select a count to see how we
+    narrowed the search.
   </p>
+  <Identification />
   <div class="counts">
     {stages.map(([count, label], i) => (
       <button data-step={i} aria-pressed={i === 0 ? "true" : "false"}>
@@ -63,29 +66,38 @@ const stages = [
   </div>
   <section class="block">
     <div class="eyebrow">
-      Comparing ID formulas &nbsp; / &nbsp; 51 groups examined
+      Comparing ID formulas &nbsp; / &nbsp; 51 classes examined
     </div>
-    <h2>Where did the ID formulas differ?</h2>
+    <h2>When does a candidate extend beyond the library?</h2>
     <p>
-      We compared each group with every ID formula in our library. For 21
-      groups, we found a graph for each comparison where our candidate worked
-      and the library’s ID formula failed. The graph could differ from one
-      comparison to the next. For the remaining 30 groups, the search was still
-      inconclusive after four rounds.
+      For 21 of 51 classes, we found a separating DAG for every library
+      comparison. On that DAG, the candidate identifies the target and the
+      comparison ID formula fails for at least one compatible SCM. Each
+      separating DAG has a directed path from treatment to outcome. The DAG can
+      differ across comparisons.
     </p>
     <p>
-      Our library covers the g-formula, back-door and front-door adjustment,
-      complete adjustment and the ID algorithm. An ID formula can fall outside
-      our library and still appear in earlier research.
+      The other 30 classes remained undecided after four rounds. Our library
+      includes the g-formula, back-door and front-door adjustment, complete
+      adjustment and the ID algorithm. Separation establishes a difference in
+      where two ID formulas are valid. It does not establish priority in the
+      literature or show that the causal effect was previously unidentifiable.
     </p>
   </section>
   <section class="block">
-    <div class="eyebrow">Our methods</div>
-    <h2>How do we check an ID formula?</h2>
+    <div class="eyebrow">Verification methods</div>
+    <h2>What does each check establish?</h2>
     <p>
-      We use <HiProF /> to test a candidate on individual graphs. To show that
-      it works on every graph with a given set of assumptions, we need a
-      mathematical proof. We use Lean to check that proof.
+      For the search with finite-valued variables, we express the candidate and
+      target as rational functions of the model parameters, clear denominators
+      and compare polynomial coefficients. Equality of all coefficients
+      establishes the identity throughout the specified model class.
+    </p>
+    <p>
+      Separately, we use <HiProF /> to look for counterexamples in sampled
+      linear Gaussian SCMs. Agreement in those tests alone cannot establish
+      validity for every compatible SCM. We use Lean to check formal proofs of
+      the graphical conditions for validity.
     </p>
   </section>
   <section slot="references" class="block" id="research">

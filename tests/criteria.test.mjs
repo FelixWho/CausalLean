@@ -55,3 +55,33 @@ test("all 543 DAGs: check positive binary models and find witnesses for every fa
   }
   assert.equal(count, 543);
 });
+
+test("pipeline ID formulas under each change to the SCM assumptions", () => {
+  // Reuse the explorer's four-variable model with B = age Z and A = mediator M.
+  const candidateA = ["B", "AT", "YAB"];
+  const candidateB = ["B", "ATB", "YAB"];
+  const fair = (v) => ({ v, parents: "", probs: [0.5] });
+  const copy = (v, parents) => ({ v, parents, probs: [0.2, 0.8] });
+  const original = [fair("B"), copy("T", "B"), copy("A", "T"), copy("Y", "A")];
+  const ageToPressure = [
+    fair("B"),
+    copy("T", "B"),
+    copy("A", "B"),
+    copy("Y", "A"),
+  ];
+  const direct = [fair("B"), fair("T"), fair("A"), copy("Y", "T")];
+  for (const [tables, a, b, target] of [
+    [original, 0.68, 0.68, 0.68],
+    [ageToPressure, 0.608, 0.5, 0.5],
+    [direct, 0.5, 0.5, 0.8],
+  ]) {
+    for (const [candidate, expected] of [
+      [candidateA, a],
+      [candidateB, b],
+    ]) {
+      const { formula, effect } = evaluate(candidate, tables);
+      assert.ok(Math.abs(formula - expected) < 1e-10);
+      assert.ok(Math.abs(effect - target) < 1e-10);
+    }
+  }
+});

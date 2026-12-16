@@ -33,7 +33,7 @@ export function separated(edges, x, y, given) {
   return !seen.has(y);
 }
 
-// Each row is a disjunction of clauses. Use the same expression
+// Each shape is valid if at least one row of conditions holds. Use the same expression
 // tree for rendering and evaluation, including the nested OR in shape 1.
 const sep = ([x, y], given = "", cut = "") => ({
   label:
@@ -76,7 +76,7 @@ const noPath = ancestor("Y", false);
 export const shapes = [
   {
     factors: ["AB", "BT", "YABT"],
-    text: "Draw B given treatment, then A given B. Average the outcome over both, retaining treatment in the outcome model.",
+    text: "Average P(y | a, b, t) over P(a | b), then over P(b | t). The outcome factor requires joint measurements of all four variables.",
     clauses: [
       [noBack, sep("AT", "B")],
       [noBack, sep("YA", "BT")],
@@ -86,7 +86,7 @@ export const shapes = [
   },
   {
     factors: ["AB", "BT", "YAT"],
-    text: "The outcome model uses A and T. The other two factors can be estimated separately from measurements of A with B and B with T.",
+    text: "Average P(y | a, t) over P(a | b), then over P(b | t). This expression does not require joint measurements of B and Y.",
     clauses: [
       [sep("YA", "T"), noBack],
       [sep("AT", "B"), noBack],
@@ -96,7 +96,7 @@ export const shapes = [
   },
   {
     factors: ["ABT", "B", "YA"],
-    text: "Average the distribution of A over B at fixed treatment. The outcome model needs only A, so the outcome study can omit both B and T.",
+    text: "Average P(y | a) over P(a | b, t), then over P(b). The sample used to estimate P(y | a) needs only A and Y.",
     clauses: [
       [noPath, sep("AY")],
       [noPath, sep("AT", "B")],
@@ -112,7 +112,7 @@ export const shapes = [
   },
   {
     factors: ["ABT", "B", "YAT"],
-    text: "Average the distribution of A over B and combine it with the outcome distribution given A and T. No factor requires B and Y together.",
+    text: "Average P(y | a, t) over P(a | b, t), then over P(b). The outcome sample can omit B.",
     clauses: [
       [noBack, sep("TB")],
       [noBack, sep("AB", "T")],
@@ -122,7 +122,7 @@ export const shapes = [
   },
   {
     factors: ["AT", "B", "YABT"],
-    text: "Weight the outcome by the treatment-specific distribution of A and the marginal distribution of B. The outcome factor uses all four variables.",
+    text: "Weight P(y | a, b, t) by the product P(a | t) P(b) and sum over A and B. This weighting does not require A and B to be independent in the observed population.",
     clauses: [
       [noBack, sep("YB", "AT")],
       [baselineB, back("B"), sep("AB", "T")],

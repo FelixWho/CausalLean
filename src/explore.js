@@ -114,25 +114,27 @@ function update() {
     "Explore  /  Identification formula 0" + (selected + 1);
   $("question").innerHTML = initial
     ? initialTitle
-    : "Can we use this ID formula to calculate the effect of <em>T</em> on <em>Y</em>?";
+    : "Does this ID formula identify the distribution of <em>Y</em> under intervention on <em>T</em>?";
   $("status").className = "status " + (ok ? "pass" : "fail");
   $("status").textContent = ok
-    ? "✓ Valid here · Row " + (clause + 1)
-    : "× Fails here";
+    ? "✓ Valid · Row " + (clause + 1)
+    : "× Invalid on this DAG";
   $("answer").textContent = ok
     ? initial
-      ? "Yes. The studies share A and T."
-      : "This ID formula works on this graph."
-    : "This ID formula can fail.";
+      ? "Yes. B blocks the back-door path."
+      : "Valid under the selected SCM assumptions."
+    : model
+      ? "A compatible SCM gives a counterexample."
+      : "The graphical conditions fail.";
   $("reason").textContent = initial
     ? ok
-      ? "We use the first study to work out how A varies with T and B. Once we know A and T, B tells us nothing more about Y. So the second study can measure Y without measuring B."
-      : "The extra arrow lets B affect Y directly. Even when we know A and T, omitting B can change the answer. Here’s an example with two possible values for each variable."
+      ? "Adjusting for B blocks T ← B → A → Y. The graph also implies that Y is independent of B given A and T. We can therefore average P(y | a, t) over P(a | b, t) and then over P(b)."
+      : "The arrow B → Y removes the guarantee that Y is independent of B given A and T. In the binary SCM below, ID formula 04 gives the wrong probability. Adjustment for B remains valid if B and Y are measured together."
     : ok
       ? shape.text
       : "Every row below has at least one failed check. " +
         (model
-          ? "In this example, the ID formula gives a different answer from the true intervention probability."
+          ? "For this binary SCM, the value of the ID formula differs from the intervention probability."
           : "Try another ID formula below.");
   all("[data-shape]").forEach(
     (el) => (el.hidden = Number(el.dataset.shape) !== selected),
@@ -142,10 +144,10 @@ function update() {
   if (model) showModel(model);
   if (ok) {
     $("study1").textContent = initial
-      ? "Study 1 · Estimate A"
+      ? "Study 1 · P(a | b, t) and P(b)"
       : "First two factors";
     $("study2").textContent = initial
-      ? "Study 2 · Estimate Y"
+      ? "Study 2 · P(y | a, t)"
       : "Outcome factor";
     $("vars1").textContent = measurements({
       factors: shape.factors.slice(0, 2),
@@ -154,8 +156,8 @@ function update() {
       factors: shape.factors.slice(2),
     })[0];
     $("context").textContent = initial
-      ? "Both studies sample the same population with adequate overlap. Adjusting directly for B would require observing B and Y together."
-      : "Each group shows variables measured together. The samples must represent the same population with adequate overlap.";
+      ? "We assume both studies are representative samples from the same population, with positive probability for every joint assignment."
+      : "Each group lists variables measured jointly. We assume representative samples from the same population and a strictly positive joint distribution.";
   }
   showChecks(shape, results);
   all("[data-choice]").forEach((button, i) => {

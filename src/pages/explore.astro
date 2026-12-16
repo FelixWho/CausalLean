@@ -1,4 +1,5 @@
 ---
+import Identification from "../components/Identification.astro";
 import Layout from "../components/Layout.astro";
 import Formula from "../components/Formula.astro";
 import { shapes, pairs, measurements } from "../lib/criteria.mjs";
@@ -6,7 +7,7 @@ import { shapes, pairs, measurements } from "../lib/criteria.mjs";
 
 <Layout
   page="Explore"
-  description="Edit a causal graph and explore five identification formulas for estimating a treatment effect. Inspect graphical conditions and numerical counterexamples."
+  description="Test five identification formulas for the distribution of Y under an intervention on T. Inspect graphical conditions and binary SCM counterexamples."
 >
   <noscript>
     Enable JavaScript to edit graphs and check identification formulas. The
@@ -16,14 +17,16 @@ import { shapes, pairs, measurements } from "../lib/criteria.mjs";
     Explore &nbsp; / &nbsp; Identification formula 04
   </div>
   <h1 id="question">
-    Can we estimate the effect if <em>B</em> and <em>Y</em>
-    <br class="wide" /> are never measured together?
+    Can we use ID formula 04 <br class="wide" />
+    without joint data on <em>B</em> and <em>Y</em>?
   </h1>
   <p class="intro-copy">
-    In this graph, T is the treatment, Y is the outcome, and A and B are two
-    other measurements. Change an arrow to see whether the ID formula still
-    works.
+    We want the distribution of outcome <i>Y</i> if we set treatment <i>T</i>
+    to a specified value. The graph encodes the structural causal model (SCM)
+    assumptions. Edit an arrow to see whether the selected identification
+    formula remains valid.
   </p>
+  <Identification />
   <div class="spread">
     <section aria-label="Graph editor">
       <div class="plate">
@@ -184,31 +187,31 @@ import { shapes, pairs, measurements } from "../lib/criteria.mjs";
           <strong id="observed"></strong>
         </div>
         <div class="bar">
-          <span>True intervention probability</span>
+          <span>P(Y = 1 | do(T = 1))</span>
           <strong id="effect"></strong>
         </div>
         <details>
-          <summary>Inspect the binary model</summary>
+          <summary>Inspect the binary SCM</summary>
           <p class="small">
-            Each row gives the probability of 1 for each parent assignment in
-            binary order, starting at all zeros. Omitted parents have no effect
-            in this example.
+            Noise terms are mutually independent. Each row gives the probability
+            that a variable equals 1 for each parent assignment in binary order,
+            starting at all zeros. Omitted parents have no effect in this
+            example.
           </p>
           <div id="tables"></div>
         </details>
       </div>
       <a class="text-link" href="#criterion">
-        See why it works or fails ↓
+        Check the graphical conditions ↓
       </a>
     </section>
   </div>
   <section class="block" id="criterion">
     <div class="eyebrow">Checking the graph</div>
-    <h2>When does this ID formula work?</h2>
+    <h2>When is this ID formula valid?</h2>
     <p>
-      We want to know how likely each outcome Y would be if we set the treatment
-      T to a particular value. The ID formula works on the graph above if every
-      check in at least one row passes.
+      The ID formula is valid on the selected DAG if and only if every condition
+      in at least one row holds. One failed row alone is inconclusive.
     </p>
     <div id="clauses"></div>
     <details>
@@ -219,10 +222,11 @@ import { shapes, pairs, measurements } from "../lib/criteria.mjs";
         is the set of ancestors of B. Each cut applies only to its own check.
       </p>
       <p>
-        These checks assume that we observe all the variables in a directed
-        acyclic graph (DAG). The explorer tests four distinct variables and
-        assumes positive probabilities. If one ID formula fails, another may
-        still work.
+        The explorer evaluates d-separation and ancestry directly on the
+        four-variable DAG. When no row passes, it constructs a binary SCM in
+        which the candidate disagrees with the intervention distribution. This
+        disproves the candidate on that graph. Other ID formulas can still be
+        valid.
       </p>
     </details>
   </section>
@@ -230,9 +234,10 @@ import { shapes, pairs, measurements } from "../lib/criteria.mjs";
     <div class="eyebrow">Compare strategies</div>
     <h2>What needs to be measured together?</h2>
     <p>
-      Each group lists measurements we need from the same people. A slash
-      separates groups we can measure in different samples from the same
-      population.
+      Each group lists variables whose joint distribution suffices for one or
+      more factors. A slash separates groups that can come from different
+      representative samples of the same population. Only rows marked valid
+      identify the target under the selected SCM assumptions.
     </p>
     <div class="list">
       {shapes.map((s, i) => (
