@@ -110,10 +110,11 @@ function update() {
   const initial = selected === 3 && example.every((e) => edges.includes(e));
   const model = ok ? null : counterexample(shape, edges);
   $("shape").value = selected;
-  $("kicker").textContent = "Explore  /  Formula 0" + (selected + 1);
+  $("kicker").textContent =
+    "Explore  /  Identification formula 0" + (selected + 1);
   $("question").innerHTML = initial
     ? initialTitle
-    : "Can we use this formula to calculate the effect of <em>T</em> on <em>Y</em>?";
+    : "Can we use this ID formula to calculate the effect of <em>T</em> on <em>Y</em>?";
   $("status").className = "status " + (ok ? "pass" : "fail");
   $("status").textContent = ok
     ? "✓ Valid here · Row " + (clause + 1)
@@ -121,8 +122,8 @@ function update() {
   $("answer").textContent = ok
     ? initial
       ? "Yes. The studies share A and T."
-      : "This formula works on this graph."
-    : "This formula can fail.";
+      : "This ID formula works on this graph."
+    : "This ID formula can fail.";
   $("reason").textContent = initial
     ? ok
       ? "We use the first study to work out how A varies with T and B. Once we know A and T, B tells us nothing more about Y. So the second study can measure Y without measuring B."
@@ -131,8 +132,8 @@ function update() {
       ? shape.text
       : "Every row below has at least one failed check. " +
         (model
-          ? "In this binary example the formula and the intervention give different answers."
-          : "Try another formula below.");
+          ? "In this example, the ID formula gives a different answer from the true intervention probability."
+          : "Try another ID formula below.");
   all("[data-shape]").forEach(
     (el) => (el.hidden = Number(el.dataset.shape) !== selected),
   );

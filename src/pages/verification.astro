@@ -29,16 +29,16 @@ const cells = [
 
 <Layout
   page="Verification map"
-  description="See how human reviewers and Lean check proofs about when a formula works."
+  description="See how human reviewers and Lean check proofs about when an identification formula works."
 >
   <div class="eyebrow">Verification map</div>
   <h1>
     Who has checked the <em>proof?</em>
   </h1>
   <p class="intro-copy">
-    Finding a formula that works on one graph is the first step. To show when it
-    works in general, we need a proof. We track human review and formal
-    verification in Lean separately.
+    Finding an identification formula that works on one graph is the first step.
+    To show when it works in general, we need a proof. We track human review and
+    formal verification in Lean separately.
   </p>
   <div class="spread">
     <section class="matrix" aria-label="Human review by Lean status">
@@ -93,21 +93,21 @@ const cells = [
   </div>
   <section class="block">
     <div class="eyebrow">Human review status unknown</div>
-    <h2>What have we proved about the five formulas?</h2>
+    <h2>What have we proved about the five ID formulas?</h2>
     <p>
-      For each formula, we used Lean 4 to prove exactly when it works on a
-      directed acyclic graph (DAG). We also compared our predictions about when
-      each formula works with independent calculations on 34,752 four-variable
-      graphs, including all 543 DAGs. The two checks agreed in every case.
+      We used Lean 4 to prove exactly when each ID formula works on a directed
+      acyclic graph (DAG). We also checked our predictions against independent
+      calculations on 34,752 four-variable graphs, including all 543 DAGs. The
+      two checks agreed in every case.
     </p>
     <p class="small">
-      We haven’t posted the proof files here. We’ll add the formulas to the grid
-      once we’ve documented their human review status.
+      We haven’t posted the proof files here. We’ll add the ID formulas to the
+      grid once we’ve documented their human review status.
     </p>
     <div class="list">
       {shapes.map((shape, i) => (
         <a class="row" href={pageUrl("explore/", { shape: String(i + 1) })}>
-          <span>Formula 0{i + 1}</span>
+          <span>ID formula 0{i + 1}</span>
           <Formula shape={shape} />
           <span>{shape.clauses.length} rows of checks</span>
           <span>Explore →</span>

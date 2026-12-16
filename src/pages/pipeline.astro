@@ -5,18 +5,18 @@ import katex from "katex";
 const cases = [
   [
     "Original",
-    "Both formulas work",
-    "Once we know the treatment, age adds no information about blood pressure in this graph. The two formulas give the same answer.",
+    "Both ID formulas work",
+    "Once we know the treatment, age adds no information about blood pressure in this graph. Both calculations give the same answer.",
   ],
   [
     "Age → Blood pressure",
-    "Only formula B works",
-    "Even among people who get the same treatment, blood pressure can now depend on age. Formula B accounts for that difference. Formula A can miss it.",
+    "Only ID formula B works",
+    "Even among people who get the same treatment, blood pressure can now depend on age. ID formula B accounts for that difference. ID formula A can miss it.",
   ],
   [
     "Treatment → Outcome",
-    "Neither formula works",
-    "Treatment can now affect the outcome directly. Both formulas assume that all of its effect goes through blood pressure.",
+    "Neither ID formula works",
+    "Treatment can now affect the outcome directly. Both ID formulas assume that all of its effect goes through blood pressure.",
   ],
 ];
 const variables = [
@@ -29,57 +29,62 @@ const variables = [
 
 <Layout
   page="Pipeline"
-  description="How we find formulas for a treatment’s effect, compare them, and prove when they work."
+  description="How we find identification formulas for a treatment’s effect and prove when they work."
 >
   <div class="eyebrow">Discovery pipeline</div>
   <h1>
-    Why search for <em>another formula?</em>
+    Why search for another <br class="wide" />
+    <em>identification formula?</em>
   </h1>
   <p class="intro-copy">
-    A formula tells us how to calculate a treatment’s effect from observed data.
-    Two formulas can give the right answer under the same assumptions. Change
-    just one assumption and only one formula may still work.
+    An identification formula (ID formula for short) tells us how to calculate a
+    causal effect from observed data. Two ID formulas can give the right answer
+    under the same assumptions. Change one assumption and only one may still
+    work.
   </p>
   <div class="spread">
     <section aria-label="Three steps of discovery">
       <ol>
         <li>
-          <h2>Find a formula that works</h2>
+          <h2>Find an ID formula</h2>
           <p>
-            We use a graph to describe how the treatment and other factors
-            affect the outcome. We use AI-guided search to find formulas and{" "}
+            A graph describes how treatment and other factors affect the
+            outcome. AI-guided search suggests possible ID formulas. We use{" "}
             <HiProF /> to check which ones work on that graph.
           </p>
         </li>
         <li>
           <h2>Show what it adds</h2>
           <p>
-            We compare our formula with each one in our library. Can we find a
-            graph where ours works and the other fails? In the example, adding
-            an arrow from age to blood pressure shows why we might need formula
-            B.
+            We compare the candidate with each ID formula in our library. Can we
+            find a graph where the candidate works and the other one fails? In
+            the example, adding an arrow from age to blood pressure shows why we
+            might need ID formula B.
           </p>
         </li>
         <li>
           <h2>Prove when we can use it</h2>
           <p>
-            One comparison can’t tell us when to use the formula in a new study.
-            We propose a set of assumptions and refine them as we find
-            counterexamples. We use Lean to check the proof that the formula
-            works whenever those assumptions hold.
+            One comparison can’t tell us when to use an ID formula in a new
+            study. We propose a set of assumptions and refine them as we find
+            counterexamples. We use Lean to check the proof that it works
+            whenever those assumptions hold.
           </p>
         </li>
       </ol>
-      <p class="loop">We add the formula to our library for the next search.</p>
+      <p class="loop">
+        We add the ID formula to our library for the next search.
+      </p>
     </section>
     <section aria-labelledby="example">
       <div class="plate">
         <div class="plot">
-          <div class="mono">Comparing two formulas</div>
+          <div class="mono">Comparing two ID formulas</div>
           <h2 id="example">Does age matter?</h2>
           <p>
-            Both formulas use age to predict the outcome. Only{" "}
-            <strong>formula B</strong> also uses age to predict blood pressure.
+            Both ID formulas use age to predict the outcome. Only{" "}
+            <strong>ID formula B</strong> also uses age to predict blood
+            pressure.
           </p>
           <svg
             viewBox="0 0 392 236"

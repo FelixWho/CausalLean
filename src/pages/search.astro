@@ -5,33 +5,33 @@ const stages = [
   [
     "1,347",
     "Candidates",
-    "Two sources of formulas",
-    "We started with 199 formulas from our library of existing methods. We generated another 1,148 by combining simpler probabilities.",
+    "Where did the candidates come from?",
+    "We started with 199 ID formulas from our library. We generated another 1,148 by combining simpler probabilities.",
   ],
   [
     "322",
-    "Valid formulas",
-    "Does it work on this graph?",
-    "We found 322 formulas that give the correct treatment effect on this graph. Next, we wanted to know which other graphs each formula works on.",
+    "Valid ID formulas",
+    "Which candidates work on this graph?",
+    "Of the 1,347 candidates, 322 correctly identify the treatment effect on this graph. Next, we checked how many were already in our library.",
   ],
   [
     "147",
     "Outside the library",
-    "Could a familiar formula look different?",
-    "We found that 175 of the 322 valid formulas always give the same answer as a formula in our library. That left 147 to compare.",
+    "Could a familiar ID formula look different?",
+    "We found that 175 of the 322 valid ID formulas always give the same answer as one in our library. That left 147 to compare.",
   ],
   [
     "126",
     "Distinct groups",
     "Different expressions can give the same answer",
-    "We grouped formulas that always give the same answer, even if they look different. The 126 groups follow 14 patterns. We tested up to five groups per pattern, 51 in total.",
+    "We grouped ID formulas that always give the same answer, even if they look different. The 126 groups follow 14 patterns. We tested up to five groups per pattern, 51 in total.",
   ],
 ];
 ---
 
 <Layout
   page="Search results"
-  description="See how we tested 1,347 formulas on one graph and compared the ones that worked with formulas we already knew."
+  description="See how we tested 1,347 candidates on one graph and compared the ones that worked with known identification formulas."
 >
   <div class="eyebrow">
     Preliminary results &nbsp; / &nbsp; One graph with 10 variables
@@ -41,9 +41,9 @@ const stages = [
     <br class="wide" /> <em>the same effect?</em>
   </h1>
   <p class="intro-copy">
-    The explorer lets you compare five formulas on a small graph. In our search,
-    we started with 1,347 candidates on a graph with ten variables. Select a
-    count to follow the search.
+    The explorer lets you compare five identification formulas on a small graph.
+    In our search, we started with 1,347 candidates on a graph with ten
+    variables. Select a count to follow the search.
   </p>
   <div class="counts">
     {stages.map(([count, label], i) => (
@@ -63,28 +63,28 @@ const stages = [
   </div>
   <section class="block">
     <div class="eyebrow">
-      Comparing formulas &nbsp; / &nbsp; 51 groups examined
+      Comparing ID formulas &nbsp; / &nbsp; 51 groups examined
     </div>
-    <h2>Where did the formulas differ?</h2>
+    <h2>Where did the ID formulas differ?</h2>
     <p>
-      For 21 of the 51 groups, we found an advantage over each formula in our
-      library. For every comparison, we found a graph where our formula worked
-      and the known formula failed. Different comparisons could require
-      different graphs. For the remaining 30 groups, the search was still
+      We compared each group with every ID formula in our library. For 21
+      groups, we found a graph for each comparison where our candidate worked
+      and the library’s ID formula failed. The graph could differ from one
+      comparison to the next. For the remaining 30 groups, the search was still
       inconclusive after four rounds.
     </p>
     <p>
       Our library covers the g-formula, back-door and front-door adjustment,
-      complete adjustment and ID. A formula can fall outside our library and
-      still appear in earlier research.
+      complete adjustment and the ID algorithm. An ID formula can fall outside
+      our library and still appear in earlier research.
     </p>
   </section>
   <section class="block">
     <div class="eyebrow">Our methods</div>
-    <h2>How do we check a formula?</h2>
+    <h2>How do we check an ID formula?</h2>
     <p>
-      We use <HiProF /> to check a formula on individual graphs. To show that it
-      works on every graph with a given set of assumptions, we need a
+      We use <HiProF /> to test a candidate on individual graphs. To show that
+      it works on every graph with a given set of assumptions, we need a
       mathematical proof. We use Lean to check that proof.
     </p>
   </section>
