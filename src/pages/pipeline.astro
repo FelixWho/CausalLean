@@ -67,6 +67,47 @@ import katex from "katex";
           </p>
         </li>
       </ol>
+      <div class="eyebrow extensions-label" id="extensions">
+        Next steps &nbsp; / &nbsp; Extending the search to other DAGs
+      </div>
+      <ol class="extensions" start="5" aria-labelledby="extensions">
+        <li>
+          <h2>Characterize when an ID formula is valid</h2>
+          <p>
+            We write the ID formula as a general pattern <i>F</i> over
+            <span set:html={katex.renderToString(String.raw`\{T,Y,A,B\}`)} />,
+            where <i>A</i> and <i>B</i> stand for two other variables. The agent
+            proposes a criterion
+            <span set:html={katex.renderToString("C_F")} /> for when
+            <i>F</i> is valid. It uses ancestry and d-separation in the original
+            graph <i>G</i>, in
+            <span
+              set:html={katex.renderToString(String.raw`G_{\overline{T}}`)}
+            />
+            (arrows into <i>T</i> removed) and in
+            <span
+              set:html={katex.renderToString(String.raw`G_{\underline{T}}`)}
+            />
+            (arrows out of <i>T</i> removed).
+          </p>
+          <p>
+            For each graph over these four variables, we use the linear system
+            representation to determine whether <i>F</i> is valid. Whenever the
+            criterion disagrees with the check, we send that graph back to the
+            agent to refine the criterion.
+          </p>
+        </li>
+        <li>
+          <h2>Prove the criterion in Lean</h2>
+          <p>
+            The agent writes a Lean 4 proof that, for every DAG and every choice
+            of <i>A</i> and <i>B</i>, the ID formula <i>F</i> is valid if and
+            only if <span set:html={katex.renderToString("C_F")} /> holds. Once
+            Lean verifies the proof, we add the new identification procedure to
+            our library and sample another DAG.
+          </p>
+        </li>
+      </ol>
     </section>
     {/* <PipelineExample /> */}
   </div>
@@ -117,6 +158,29 @@ import katex from "katex";
   }
   li:last-child::before {
     display: none;
+  }
+  .extensions-label {
+    max-width: 760px;
+    margin: 6px 0 22px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--quiet);
+  }
+  .extensions {
+    counter-reset: step 4;
+  }
+  .extensions li {
+    color: var(--quiet);
+  }
+  .extensions li::after {
+    background: #e1efe9;
+    color: var(--green);
+  }
+  .extensions li::before {
+    border-left: 1px dashed #afc9bf;
+  }
+  .extensions li:last-child {
+    padding-bottom: 0;
   }
   @media (max-width: 560px) {
     li {
