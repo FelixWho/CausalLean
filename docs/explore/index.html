@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Motivation · CausalLean</title><meta name="description" content="Two valid identification formulas for the same treatment effect require different measurements. Only one can be estimated directly from these two studies."><link rel="icon" href="/CausalLean/mark.svg"><link rel="stylesheet" href="/CausalLean/_astro/explore.Bc0RXsbk.css">
-<style>.spread[data-astro-cid-jsy7jxlt]{align-items:center}.plot[data-astro-cid-jsy7jxlt]{padding:12px 6px}svg[data-astro-cid-jsy7jxlt]{display:block;width:100%}h2[data-astro-cid-jsy7jxlt]{margin-top:0;font-size:clamp(27px,2.5vw,34px)}table[data-astro-cid-jsy7jxlt]{border-collapse:collapse;width:100%;font-size:clamp(14px,3.8vw,16px)}th[data-astro-cid-jsy7jxlt],td[data-astro-cid-jsy7jxlt]{padding:8px 2px;border-bottom:1px solid var(--line);text-align:center}th[data-astro-cid-jsy7jxlt]:first-child{text-align:left}tbody[data-astro-cid-jsy7jxlt] th[data-astro-cid-jsy7jxlt]{font-weight:400}td[data-astro-cid-jsy7jxlt]{font-weight:600}.assumptions[data-astro-cid-jsy7jxlt]{max-width:100%;margin-top:20px}.comparison[data-astro-cid-jsy7jxlt]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 5%;margin:28px 0}h3[data-astro-cid-jsy7jxlt]{margin:0;font-size:18px}.equation[data-astro-cid-jsy7jxlt]{margin:12px 0 16px;font-size:clamp(16px,4.7vw,22px);text-align:center}.takeaway[data-astro-cid-jsy7jxlt]{max-width:none;margin-top:24px;font-weight:600;color:var(--green)}.why[data-astro-cid-jsy7jxlt]{border-left:2px solid var(--green);padding-left:16px}@media(max-width:900px){.comparison[data-astro-cid-jsy7jxlt]{grid-template-columns:1fr}}
+<style>.spread[data-astro-cid-jsy7jxlt]{align-items:center}.plot[data-astro-cid-jsy7jxlt]{padding:12px 6px}svg[data-astro-cid-jsy7jxlt]{display:block;width:100%}h2[data-astro-cid-jsy7jxlt]{margin-top:0;font-size:clamp(27px,2.5vw,34px)}table[data-astro-cid-jsy7jxlt]{border-collapse:collapse;width:100%;font-size:clamp(14px,3.8vw,16px)}th[data-astro-cid-jsy7jxlt],td[data-astro-cid-jsy7jxlt]{padding:8px 2px;border-bottom:1px solid var(--line);text-align:center}th[data-astro-cid-jsy7jxlt]:first-child{text-align:left}tbody[data-astro-cid-jsy7jxlt] th[data-astro-cid-jsy7jxlt]{font-weight:400}td[data-astro-cid-jsy7jxlt]{font-weight:600}.assumptions[data-astro-cid-jsy7jxlt]{max-width:100%;margin-top:20px}.comparison[data-astro-cid-jsy7jxlt]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 5%;margin:28px 0}h3[data-astro-cid-jsy7jxlt]{margin:0;font-size:18px}.equation[data-astro-cid-jsy7jxlt]{margin:12px 0 16px;font-size:clamp(16px,4.7vw,22px);text-align:center}.takeaway[data-astro-cid-jsy7jxlt]{max-width:none;margin-top:24px;font-weight:600;color:var(--green)}.why[data-astro-cid-jsy7jxlt]{border-left:2px solid var(--green);padding-left:16px}@media(max-width:900px){.comparison[data-astro-cid-jsy7jxlt]{grid-template-columns:1fr}}dl[data-astro-cid-jsy7jxlt]{max-width:900px;font-size:16px;margin:22px 0 0}dl[data-astro-cid-jsy7jxlt] div[data-astro-cid-jsy7jxlt]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--line)}dt[data-astro-cid-jsy7jxlt]{font-weight:600;color:var(--green)}dd[data-astro-cid-jsy7jxlt]{margin:0}@media(max-width:760px){dl[data-astro-cid-jsy7jxlt] div[data-astro-cid-jsy7jxlt]{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/CausalLean/_astro/explore.C1kDHbgL.css"></head> <body> <header> <div class="wrap mast"> <a class="brand" href="/CausalLean/?nav=20e4f62f"> <img src="/CausalLean/mark.svg" width="34" height="32" alt="">
 Causal<span>Lean</span> </a> <nav aria-label="Main"> <a href="/CausalLean/explore/?nav=20e4f62f" aria-current="page"> Motivation </a><a href="/CausalLean/pipeline/?nav=20e4f62f"> Pipeline </a><a href="/CausalLean/search/?nav=20e4f62f">  <span class="long">Example results</span> <span class="short">Results</span>  </a><a href="/CausalLean/verification/?nav=20e4f62f">  <span class="long">Verification map</span> <span class="short">Verification</span>  </a> </nav> <a class="repo" href="https://github.com/FelixWho/CausalLean">
@@ -71,6 +71,24 @@ Study 2 gives the outcome distribution for each combination of
 Different ID formulas can recover the same interventional distribution
       from different sets of measurements, allowing us to estimate causal
       effects with the data we have.
-</p> </section>  <div class="next bar" role="navigation" aria-label="Page sequence"> <a rel="prev" href="/CausalLean/?nav=20e4f62f">
+</p> </section> <section class="block" aria-labelledby="benefits" data-astro-cid-jsy7jxlt> <h2 id="benefits" data-astro-cid-jsy7jxlt>Why discover alternative ID formulas?</h2> <p data-astro-cid-jsy7jxlt>
+Different ID formulas can recover the same interventional distribution
+      while offering different practical advantages.
+</p> <dl data-astro-cid-jsy7jxlt> <div data-astro-cid-jsy7jxlt> <dt data-astro-cid-jsy7jxlt>Statistical efficiency</dt> <dd data-astro-cid-jsy7jxlt>
+For the same sample size, an alternative ID formula may yield an
+          estimator with lower variance.
+</dd> </div> <div data-astro-cid-jsy7jxlt> <dt data-astro-cid-jsy7jxlt>Faster convergence</dt> <dd data-astro-cid-jsy7jxlt>
+Estimating lower-dimensional distributions can help some estimators
+          converge faster as the sample size grows.
+</dd> </div> <div data-astro-cid-jsy7jxlt> <dt data-astro-cid-jsy7jxlt>Reduced data requirements</dt> <dd data-astro-cid-jsy7jxlt>
+An alternative ID formula may require fewer variables or let us
+          combine measurements from separate studies.
+</dd> </div> <div data-astro-cid-jsy7jxlt> <dt data-astro-cid-jsy7jxlt>Computational efficiency</dt> <dd data-astro-cid-jsy7jxlt>
+We may be able to evaluate fewer sums or integrals, or estimate fewer
+          conditional distributions.
+</dd> </div> <div data-astro-cid-jsy7jxlt> <dt data-astro-cid-jsy7jxlt>Weaker causal assumptions</dt> <dd data-astro-cid-jsy7jxlt>
+An ID formula may remain valid across a broader class of causal
+          graphs, even when we relax some SCM assumptions.
+</dd> </div> </dl> </section>  <div class="next bar" role="navigation" aria-label="Page sequence"> <a rel="prev" href="/CausalLean/?nav=20e4f62f">
 ← Home </a> <a rel="next" href="/CausalLean/pipeline/?nav=20e4f62f"> See the discovery pipeline →
 </a> </div> </main> <footer class="wrap"> <span>CausalLean</span> </footer> </body></html>
