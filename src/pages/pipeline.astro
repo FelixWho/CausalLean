@@ -18,8 +18,8 @@ import katex from "katex";
   </h1>
   <p class="intro-copy">
     Many identification formulas (ID formulas) can recover the same
-    interventional distribution on a given causal graph. We narrow the search
-    to distinct alternatives, then explore which graphs each one works on.
+    interventional distribution on a given causal graph. We narrow the search to
+    distinct alternatives, then explore which graphs each one works on.
   </p>
   <Identification />
   <SearchSpace />
@@ -114,6 +114,50 @@ import katex from "katex";
     </section>
     {/* <PipelineExample /> */}
   </div>
+  <section class="block" aria-labelledby="benefits">
+    <h2 id="benefits">Why discover alternative ID formulas?</h2>
+    <p>
+      Different ID formulas can recover the same interventional distribution
+      while offering different practical advantages.
+    </p>
+    <dl>
+      <div>
+        <dt>Statistical efficiency</dt>
+        <dd>
+          For the same sample size, an alternative ID formula may yield an
+          estimator with lower variance.
+        </dd>
+      </div>
+      <div>
+        <dt>Faster convergence</dt>
+        <dd>
+          Estimating lower-dimensional distributions can help some estimators
+          converge faster as the sample size grows.
+        </dd>
+      </div>
+      <div>
+        <dt>Reduced data requirements</dt>
+        <dd>
+          An alternative ID formula may require fewer variables or let us
+          combine measurements from separate studies.
+        </dd>
+      </div>
+      <div>
+        <dt>Computational efficiency</dt>
+        <dd>
+          We may be able to evaluate fewer sums or integrals, or estimate fewer
+          conditional distributions.
+        </dd>
+      </div>
+      <div>
+        <dt>Weaker causal assumptions</dt>
+        <dd>
+          An ID formula may remain valid across a broader class of causal
+          graphs, even when we relax some SCM assumptions.
+        </dd>
+      </div>
+    </dl>
+  </section>
 </Layout>
 <style>
   .spread > :only-child {
@@ -184,6 +228,30 @@ import katex from "katex";
   }
   .extensions li:last-child {
     padding-bottom: 0;
+  }
+  dl {
+    max-width: 900px;
+    font-size: 16px;
+    margin: 22px 0 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    gap: 4px 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-weight: 600;
+    color: var(--green);
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    dl div {
+      grid-template-columns: 1fr;
+    }
   }
   @media (max-width: 560px) {
     li {
