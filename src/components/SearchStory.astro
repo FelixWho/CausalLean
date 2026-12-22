@@ -1,0 +1,301 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<section id="causal-lean-story" class="search-story" aria-label="How Causal LEAN searches for identification formulas">
+  <div class="story-intro">
+    <p class="story-kicker">Causal <span>LEAN</span></p>
+    <h2>One causal question.<br /><em>Many possible formulas.</em></h2>
+    <p class="story-lede">Scroll to follow the reasoning that turns a known identification formula into a search for better alternatives.</p>
+  </div>
+
+  <section class="motion-section intro-motion" data-motion="intro">
+    <div class="motion-visual intro-visual" aria-hidden="true">
+      <div class="scene intro-scene intro-scene-1">
+        <div class="scene-label">CAUSAL GRAPH</div>
+        <svg class="dag" viewBox="0 0 540 330" role="img">
+          <defs><marker id="intro-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
+          <g class="dag-edges" marker-end="url(#intro-arrow)"><path d="M116 112 L248 82" /><path d="M116 126 L248 218" /><path d="M292 92 L412 154" /><path d="M292 220 L412 170" /></g>
+          <g class="dag-nodes"><circle cx="90" cy="120" r="29" /><circle cx="270" cy="78" r="29" /><circle cx="270" cy="224" r="29" /><circle cx="440" cy="164" r="29" /></g>
+          <g class="dag-labels"><text x="90" y="126">Z</text><text x="270" y="84">T</text><text x="270" y="230">M</text><text x="440" y="170">Y</text></g>
+        </svg>
+      </div>
+      <div class="scene intro-scene intro-scene-2">
+        <div class="scene-label">THE TARGET</div>
+        <div class="target-content">
+          <div class="target-expression">P(Y | do(T = t))</div>
+          <div class="observation-note">the target must be recovered from observational data only</div>
+          <div class="target-evidence">
+            <svg class="dag dag-small" viewBox="0 0 540 330" aria-hidden="true">
+              <defs><marker id="target-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
+              <g class="dag-edges" marker-end="url(#target-arrow)"><path d="M116 112 L248 82" /><path d="M116 126 L248 218" /><path d="M292 92 L412 154" /><path d="M292 220 L412 170" /></g>
+              <g class="dag-nodes"><circle cx="90" cy="120" r="29" /><circle cx="270" cy="78" r="29" /><circle cx="270" cy="224" r="29" /><circle cx="440" cy="164" r="29" /></g>
+              <g class="dag-labels"><text x="90" y="126">Z</text><text x="270" y="84">T</text><text x="270" y="230">M</text><text x="440" y="170">Y</text></g>
+            </svg>
+            <div class="distribution-plots" aria-label="Examples of observational distributions">
+              <svg viewBox="0 0 120 86" role="img" aria-label="Distribution P of Z"><path class="plot-axis" d="M12 70 H111 M12 70 V10" /><path class="plot-line" d="M15 68 C25 67 26 28 44 26 S61 64 72 49 S91 19 108 16" /><text x="59" y="83">P(Z)</text></svg>
+              <svg viewBox="0 0 120 86" role="img" aria-label="Distribution P of Y given T and Z"><path class="plot-axis" d="M12 70 H111 M12 70 V10" /><path class="plot-line" d="M15 68 C29 67 28 47 43 43 S59 12 70 17 S88 52 108 36" /><text x="59" y="83">P(Y | T,Z)</text></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scene intro-scene intro-scene-3">
+        <div class="scene-label">A VALID FORMULA</div>
+        <div class="baseline-content">
+          <div class="baseline-formula">∑<sub>z</sub> P(y | t, z) P(z)</div>
+          <div class="formula-caption">already known to identify the target</div>
+        </div>
+        <div class="spark">✦</div>
+      </div>
+      <div class="scene intro-scene intro-scene-4">
+        <div class="scene-label">WHY SEARCH FURTHER?</div>
+        <div class="reason-content">
+          <div class="reason-list"><span>efficiency</span><span>stability</span><span>complexity</span></div>
+          <div class="reason-note">One formula is valid.<br /><em>It may not be the best one.</em><small>“Best” means more accurate causal effects:<br />a better identification formula can reduce error in the estimated effect.</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="motion-steps">
+      <article class="motion-step" data-intro-step="0"><span class="step-index">01</span><h3>The causal question</h3><p>We want to recover the effect of setting treatment <i>T</i> to <i>t</i>: the interventional distribution <i>P(Y | do(T = t))</i>.</p></article>
+      <article class="motion-step" data-intro-step="1"><span class="step-index">02</span><h3>The observational challenge</h3><p>The intervention is not directly observed. We only have access to distributions collected without intervention.</p></article>
+      <article class="motion-step" data-intro-step="2"><span class="step-index">03</span><h3>A formula already exists</h3><p>For this graph, we already know a formula that identifies the target from observational data:<br /><i class="step-formula">∑<sub>z</sub> P(y | t, z) P(z)</i></p></article>
+      <article class="motion-step" data-intro-step="3"><span class="step-index">04</span><h3>Why search further?</h3><p>Different valid formulas can use different measurements and estimation procedures, with different statistical efficiency, numerical stability, or complexity. <i class="accuracy-emphasis">A statistically more efficient identification formula can produce a more accurate estimate of the causal effect.</i><br /><br />Can we discover alternatives that remain valid for the graph while being functionally different from the formula we already know?</p></article>
+    </div>
+  </section>
+
+  <div class="process-intro"><p class="story-kicker">The Causal LEAN process</p><h2>Narrow the search space.<br /><em>Discover valid alternatives.</em></h2><p class="process-lede">Distilling the space in order to discover more efficiently.</p></div>
+
+  <section class="motion-section process-motion" data-motion="process">
+    <div class="motion-visual process-visual" aria-hidden="true">
+      <svg class="process-svg" viewBox="0 0 1020 560" role="img">
+        <defs>
+          <marker id="process-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker>
+          <path id="space-label-arc" d="M 455 300 A 245 245 0 0 1 945 300" />
+          <path id="space-subtitle-arc" d="M 475 300 A 225 225 0 0 1 925 300" />
+          <path id="valid-label-arc" d="M 545 300 A 155 155 0 0 1 855 300" />
+        </defs>
+        <g class="space-label"><text><textPath href="#space-label-arc" startOffset="50%">Space of identification formulas</textPath></text><text><textPath href="#space-subtitle-arc" startOffset="50%">unbounded search space</textPath></text></g>
+        <circle class="formula-space" cx="700" cy="300" r="250" />
+        <text class="space-infinity" x="700" y="315">∞</text>
+        <g class="process-graph">
+          <text class="process-graph-label" x="203" y="52">GRAPH + OBSERVATIONS</text>
+          <g class="process-edges" marker-end="url(#process-arrow)"><path d="M128 185 L196 130" /><path d="M128 205 L196 282" /><path d="M234 135 L304 190" /><path d="M234 278 L304 210" /></g>
+          <g class="process-nodes"><circle cx="104" cy="198" r="24" /><circle cx="216" cy="112" r="24" /><circle cx="216" cy="302" r="24" /><circle cx="328" cy="200" r="24" /></g>
+          <g class="process-node-labels"><text x="104" y="204">Z</text><text x="216" y="118">T</text><text x="216" y="308">M</text><text x="328" y="206">Y</text></g>
+          <text class="distribution-label" x="203" y="356">observational distributions</text>
+        </g>
+        <g class="process-plots">
+          <svg x="115" y="382" width="86" height="61" viewBox="0 0 120 86" aria-label="Observed distribution P of Z"><path class="plot-axis" d="M12 70 H111 M12 70 V10" /><path class="plot-line" d="M15 68 C25 67 26 28 44 26 S61 64 72 49 S91 19 108 16" /><text x="59" y="83">P(Z)</text></svg>
+          <svg x="205" y="382" width="86" height="61" viewBox="0 0 120 86" aria-label="Observed distribution P of Y given T and Z"><path class="plot-axis" d="M12 70 H111 M12 70 V10" /><path class="plot-line" d="M15 68 C29 67 28 47 43 43 S59 12 70 17 S88 52 108 36" /><text x="59" y="83">P(Y | T,Z)</text></svg>
+          <text class="match-phrase" x="203" y="468">Check formulas against the graph</text>
+          <text class="match-phrase" x="203" y="484">and its observational distributions</text>
+        </g>
+        <circle class="valid-space" cx="700" cy="300" r="200" />
+        <text class="valid-label"><textPath href="#valid-label-arc" startOffset="50%">Valid identification formulas</textPath></text>
+        <circle class="baseline-space" cx="620" cy="315" r="120" />
+        <text class="baseline-label" x="620" y="315">Known baseline</text>
+        <circle class="candidate-space" cx="780" cy="315" r="120" />
+        <text class="candidate-label" x="780" y="270">Candidate</text><text class="candidate-label" x="780" y="288">only</text>
+        <g class="candidate-route">
+          <path class="candidate-trail" d="M 830 315 Q 770 365 700 315" />
+          <circle class="candidate-target" cx="700" cy="315" r="11" />
+          <circle cx="700" cy="315" r="5" />
+        </g>
+        <g class="selected-candidate-point">
+          <circle class="candidate-target" cx="830" cy="315" r="11" />
+          <circle cx="830" cy="315" r="5" />
+          <text x="830" y="365">Selected candidate</text>
+        </g>
+      </svg>
+    </div>
+    <div class="motion-steps process-steps">
+      <article class="motion-step" data-process-step="0"><span class="step-index">01</span><h3>Start with the search space</h3><p>Identification formulas can be expressed in many ways. The space of possible formulas is effectively infinite.</p></article>
+      <article class="motion-step" data-process-step="1"><span class="step-index">02</span><h3>Keep the graph in view</h3><p>The graph and its observational distributions stay outside the formula space. They define the causal problem that every candidate must answer.</p></article>
+      <article class="motion-step" data-process-step="2"><span class="step-index">03</span><h3>Find the valid region</h3><p>We keep formulas expressed only in observational distributions and compatible with the causal graph.</p><div class="explain-card"><b>VALIDITY CHECK</b><span>HiProF first probes compatibility across causal models; Lean then turns the surviving pattern into a formal theorem.</span></div></article>
+      <article class="motion-step" data-process-step="3"><span class="step-index">04</span><h3>Place the known baseline</h3><p>The library of familiar identification strategies sits inside the valid region: g-formula, adjustment, front-door, and ID-style baselines.</p></article>
+      <article class="motion-step" data-process-step="4"><span class="step-index">05</span><h3>Search beyond the baseline</h3><p>The agent searches for graphs where the candidate works and the baseline ID formula fails. We repeat this search for each baseline ID formula.</p></article>
+      <article class="motion-step" data-process-step="5"><span class="step-index">06</span><h3>Apply the graphical criterion</h3><p>We select from the candidate-only region: outside baseline-only and outside the overlap where both formulas work. The candidate must remain compatible with the target graph.</p><div class="explain-card"><b>GRAPHICAL CRITERION</b><span>The graph constrains which formulas can identify the target; functional equivalence decides whether a candidate is genuinely new.</span></div></article>
+      <article class="motion-step" data-process-step="6"><span class="step-index">07</span><h3>What remains is novel</h3><p>The result is a formula that passes the checks and is functionally different from the known baseline.</p><div class="novel-result"><span>RESULT</span><strong>Functionally novel</strong><small>valid · graph-compatible · outside the baseline</small></div></article>
+    </div>
+  </section>
+
+  <div class="closing-mark" aria-label="Causal LEAN conclusion">
+    <div class="wordmark"><span class="wordmark-causal">Causal</span><span class="lean-logo-crop"><img src={`${base}images/lean-logo-official-TM-transparent-2400x900.png`} alt="LEAN" /></span></div>
+    <div class="story-actions"><a class="story-action-primary" href={`${base}explore/`}>See why it matters <span>→</span></a><a href="https://github.com/FelixWho/CausalLean">GitHub <span>↗</span></a></div>
+  </div>
+  <div class="story-actions"><a class="story-action-primary" href={`${base}explore/`}>See why it matters <span>→</span></a><a href="https://github.com/FelixWho/CausalLean">GitHub <span>↗</span></a></div>
+</section>
+
+<script>
+  const bindMotion = (root) => {
+    const steps = [...root.querySelectorAll('[data-intro-step], [data-process-step]')];
+    const key = root.dataset.motion === 'intro' ? 'introStep' : 'processStep';
+    const update = () => {
+      const guide = window.innerHeight * 0.46;
+      let index = steps.findIndex((step) => {
+        const rect = step.getBoundingClientRect();
+        return rect.top <= guide && rect.bottom >= guide;
+      });
+      if (index < 0) {
+        index = steps.reduce((closest, step, i) => {
+          const rect = step.getBoundingClientRect();
+          const distance = Math.abs(rect.top + rect.height / 2 - guide);
+          return distance < closest.distance ? { index: i, distance } : closest;
+        }, { index: 0, distance: Infinity }).index;
+      }
+      root.dataset[key] = String(index);
+      steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  };
+  document.querySelectorAll('[data-motion]').forEach(bindMotion);
+</script>
+
+<style>
+  .search-story { --story-green: var(--green, #3f8e71); --story-ink: var(--ink, #183d37); --story-paper: var(--paper, #f8f6ef); color: var(--story-ink); padding: 5vh 0 12vh; overflow: clip; }
+  .story-intro, .process-intro { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 13vh 0 8vh; }
+  .story-kicker { color: var(--story-green); font: 600 14px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 20px; }
+  .story-kicker span { font-family: var(--serif); letter-spacing: .08em; }
+  .story-intro h2, .process-intro h2 { font: 450 clamp(34px, 4.7vw, 64px)/.98 var(--serif); letter-spacing: -.045em; margin: 0; }
+  .story-intro h2 em, .process-intro h2 em { color: var(--story-green); font-style: normal; }
+  .story-lede { max-width: 34em; font-size: 18px; line-height: 1.55; color: #46645d; margin: 28px 0 0; }
+  .process-lede { max-width: 34em; margin: 24px 0 0; color: #55736b; font: 16px/1.5 var(--mono); }
+  .motion-section { width: min(1120px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, .7fr); gap: clamp(42px, 8vw, 120px); align-items: start; }
+  .intro-motion { min-height: 470vh; }
+  .process-motion { width: min(1320px, calc(100% - 32px)); min-height: 820vh; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .65fr); gap: clamp(42px, 6vw, 90px); }
+  .process-motion .motion-visual { height: min(82vh, 820px); min-height: 600px; }
+  .motion-visual { position: sticky; top: 12vh; height: min(70vh, 680px); min-height: 470px; display: grid; place-items: center; overflow: visible; }
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity .55s ease, visibility .55s; }
+  [data-intro-step="0"] .intro-scene-1, [data-intro-step="1"] .intro-scene-2, [data-intro-step="2"] .intro-scene-3, [data-intro-step="3"] .intro-scene-4 { opacity: 1; visibility: visible; }
+  .wordmark { display: flex; align-items: center; justify-content: center; gap: clamp(4px, .7vw, 9px); font: 450 clamp(42px, 5vw, 76px)/1 var(--serif); letter-spacing: -.05em; }
+  .wordmark-causal { color: var(--story-ink); }
+  .lean-logo-crop { position: relative; display: block; flex: 0 0 auto; width: clamp(135px, 16vw, 205px); height: clamp(56px, 6.2vw, 72px); overflow: hidden; transform: translateY(-9px); }
+  .lean-logo-crop img { position: absolute; display: block; width: 125%; max-width: none; height: auto; left: -12.5%; top: -20%; }
+  .scene-label { position: absolute; top: 8%; left: 0; color: var(--story-green); font: 600 12px var(--mono); letter-spacing: .12em; }
+  .dag { width: min(100%, 540px); color: var(--story-green); overflow: visible; }
+  .dag-edges, .process-edges { fill: none; stroke: currentColor; stroke-width: 2; }
+  .dag-nodes { fill: var(--story-paper); stroke: currentColor; stroke-width: 2; }
+  .dag-labels { fill: currentColor; font: 600 18px var(--mono); text-anchor: middle; }
+  .target-content { position: absolute; inset: 0; display: block; padding: 0; }
+  .target-expression { position: absolute; top: var(--formula-y, 24%); left: 0; width: 100%; text-align: center; transform: translateY(-50%); }
+  .target-content .observation-note { position: absolute; top: 40%; left: 0; width: 100%; text-align: center; }
+  .target-evidence { position: absolute; top: 51%; left: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .baseline-content { position: absolute; inset: 0; width: 100%; text-align: center; }
+  .baseline-content .baseline-formula { position: absolute; top: var(--formula-y, 24%); left: 0; width: 100%; transform: translateY(-50%); }
+  .baseline-content .formula-caption { position: absolute; top: calc(var(--formula-y, 24%) + 42px); left: 0; width: 100%; }
+  .dag-small { width: min(45%, 250px); opacity: .46; transform: none; margin: 0; }
+  .distribution-plots { display: flex; gap: 8px; color: var(--story-green); }
+  .distribution-plots svg { width: 68px; height: auto; overflow: visible; }
+  .plot-axis { fill: none; stroke: color-mix(in srgb, var(--story-ink) 45%, transparent); stroke-width: 1.2; }
+  .plot-line { fill: none; stroke: var(--story-green); stroke-width: 2; }
+  .distribution-plots text { fill: var(--story-ink); font: 10px var(--mono); text-anchor: middle; }
+  .target-expression { font: 450 clamp(32px, 4vw, 56px) var(--serif); color: var(--story-ink); }
+  .observation-note, .formula-caption { color: #65817a; font: 14px var(--mono); letter-spacing: .03em; margin-top: 16px; }
+  .baseline-formula { font: 450 clamp(32px, 4vw, 58px) var(--serif); color: var(--story-ink); }
+  .spark { color: var(--story-green); position: absolute; top: calc(24% + 82px); left: 50%; font-size: 32px; transform: translateX(-50%); animation: twinkle 1.8s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .38; transform: translateX(-50%) scale(.8) rotate(12deg); } }
+  .reason-content { display: grid; justify-items: center; gap: 40px; width: min(100%, 560px); padding-top: 40px; }
+  .reason-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; color: var(--story-green); font: 600 17px var(--mono); }
+  .reason-list span { padding: 10px 14px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+  .reason-note { text-align: center; font: 450 clamp(24px, 3vw, 34px)/1.12 var(--serif); }
+  .reason-note small { display: block; width: 125%; max-width: none; margin: 16px -12.5% 0; color: #55736b; font: 8px/1.35 var(--mono); transform: scale(.72); transform-origin: top center; }
+  .motion-steps { padding-top: 8vh; }
+  .intro-motion .motion-steps { padding-top: 20vh; }
+  .motion-step { min-height: 94vh; padding: 12vh 0 10vh; border-top: 1px solid color-mix(in srgb, var(--story-ink) 18%, transparent); opacity: 0; transition: opacity .4s ease; }
+  .motion-step.is-active { opacity: 1; }
+  .step-index { color: var(--story-green); font: 600 12px var(--mono); letter-spacing: .1em; }
+  .motion-step h3 { font: 450 clamp(26px, 3vw, 40px)/1.08 var(--serif); letter-spacing: -.035em; margin: 18px 0 14px; }
+  .motion-step p { max-width: 31em; color: #496760; font-size: 17px; line-height: 1.6; margin: 0; }
+  .accuracy-emphasis { color: var(--story-green); font-style: italic; font-weight: 600; }
+  .step-formula { display: block; margin-top: 18px; text-align: center; color: var(--story-ink); font: 450 clamp(22px, 2.4vw, 32px)/1.2 var(--serif); }
+  .explain-card { display: grid; gap: 10px; margin-top: 27px; padding: 18px 19px; border: 1px solid color-mix(in srgb, var(--story-green) 52%, transparent); max-width: 31em; }
+  .explain-card b { color: var(--story-green); font: 600 12px var(--mono); letter-spacing: .1em; }
+  .explain-card span { color: #496760; font-size: 15px; line-height: 1.5; }
+  .process-svg { width: min(100%, 900px); height: auto; max-height: 100%; overflow: visible; color: var(--story-green); transition: transform .5s ease; }
+  .space-label, .valid-label, .baseline-label, .candidate-label, .process-graph-label, .distribution-label { fill: currentColor; font: 600 12px var(--mono); letter-spacing: .03em; text-anchor: middle; }
+  .space-label { transform: translateY(18px); }
+  .space-label text:last-child { opacity: .55; }
+  .formula-space { fill: color-mix(in srgb, var(--story-green) 4%, transparent); stroke: color-mix(in srgb, var(--story-green) 52%, transparent); stroke-width: 1.5; stroke-dasharray: 4 7; }
+  .space-infinity { fill: color-mix(in srgb, var(--story-green) 58%, transparent); font: 450 56px var(--serif); text-anchor: middle; opacity: 1; transition: opacity .4s ease; }
+  .process-graph { transform: translate(-13px, 30px) scale(.78); transform-origin: 50% 50%; transition: transform .65s ease; }
+  .process-nodes { fill: var(--story-paper); stroke: currentColor; stroke-width: 2; }
+  .process-node-labels { fill: currentColor; font: 600 15px var(--mono); text-anchor: middle; }
+  .distribution-label { text-anchor: middle; font-size: 14px; }
+  .process-plots { color: var(--story-green); }
+  .process-plots > svg { width: 86px; height: 61px; overflow: visible; }
+  .process-plots .plot-axis { fill: none; stroke: color-mix(in srgb, var(--story-ink) 45%, transparent); stroke-width: 1.2; }
+  .process-plots .plot-line { fill: none; stroke: var(--story-green); stroke-width: 2; }
+  .process-plots text { fill: var(--story-ink); font: 10px var(--mono); text-anchor: middle; }
+  .match-phrase { fill: var(--story-green); font: 600 11px var(--mono); letter-spacing: .02em; text-anchor: middle; }
+  .valid-space, .baseline-space, .candidate-space { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .55s ease, transform .55s ease; }
+  .valid-space { fill: color-mix(in srgb, var(--story-green) 10%, transparent); stroke: var(--story-green); stroke-width: 2; }
+  .baseline-space { fill: color-mix(in srgb, #d5a146 14%, transparent); stroke: #c18b31; stroke-width: 1.7; }
+  .candidate-space { fill: color-mix(in srgb, #a5deca 28%, transparent); stroke: var(--story-green); stroke-width: 2; }
+  .candidate-route { opacity: 0; transition: opacity .55s ease; }
+  .candidate-trail { fill: none; stroke: var(--story-green); stroke-width: 2; }
+  .candidate-route circle { fill: var(--story-green); }
+  .candidate-route .candidate-target { fill: var(--story-paper); stroke: var(--story-green); stroke-width: 1.5; }
+  .valid-label, .baseline-label, .candidate-label, .selected-candidate-point { opacity: 0; transition: opacity .55s ease; }
+  .novel-result { position: relative; display: grid; gap: 9px; width: min(100%, 31em); margin-top: 28px; padding: 23px 26px; border: 1px solid var(--story-green); background: color-mix(in srgb, var(--story-green) 9%, var(--story-paper)); opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  .novel-result span { color: var(--story-green); font: 600 11px var(--mono); letter-spacing: .12em; }
+  .novel-result strong { font: 450 30px var(--serif); }
+  .novel-result small { color: #55736b; font: 13px var(--mono); }
+  [data-process-step="1"] .process-graph { transform: translate(-33px, 38px) scale(.68); transform-origin: 50% 50%; }
+  [data-process-step="2"] .space-infinity, [data-process-step="3"] .space-infinity, [data-process-step="4"] .space-infinity, [data-process-step="5"] .space-infinity, [data-process-step="6"] .space-infinity { opacity: 0; }
+  [data-process-step="2"] .valid-space, [data-process-step="3"] .valid-space, [data-process-step="4"] .valid-space, [data-process-step="5"] .valid-space, [data-process-step="6"] .valid-space { opacity: 1; }
+  [data-process-step="2"] .valid-label, [data-process-step="3"] .valid-label, [data-process-step="4"] .valid-label, [data-process-step="5"] .valid-label, [data-process-step="6"] .valid-label { opacity: 1; }
+  [data-process-step="3"] .baseline-space, [data-process-step="4"] .baseline-space, [data-process-step="5"] .baseline-space, [data-process-step="6"] .baseline-space, [data-process-step="3"] .baseline-label, [data-process-step="4"] .baseline-label, [data-process-step="5"] .baseline-label, [data-process-step="6"] .baseline-label { opacity: 1; }
+  [data-process-step="4"] .candidate-space, [data-process-step="5"] .candidate-space, [data-process-step="6"] .candidate-space, [data-process-step="4"] .candidate-label, [data-process-step="5"] .candidate-label, [data-process-step="6"] .candidate-label { opacity: 1; }
+  [data-process-step="4"] .candidate-route, [data-process-step="5"] .candidate-route, [data-process-step="6"] .candidate-route { opacity: 1; }
+  [data-process-step="4"] .selected-candidate-point, [data-process-step="5"] .selected-candidate-point, [data-process-step="6"] .selected-candidate-point { opacity: 1; }
+  [data-process-step="6"] .novel-result { opacity: 1; transform: translateY(0); }
+  .closing-mark { position: relative; z-index: 10; width: 100%; min-height: 100vh; margin: 0; padding: 12vh 24px; display: grid; align-content: center; justify-items: center; gap: 4vh; background: var(--story-paper); }
+  .closing-mark .wordmark { font-size: clamp(42px, 5vw, 76px); }
+  .closing-mark .story-actions { margin: 0; }
+  .closing-mark .story-action-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--story-ink); color: var(--story-paper); }
+  .closing-mark .story-action-primary span { color: var(--story-paper); margin-left: 0; }
+  .closing-mark .story-action-primary:hover { background: var(--story-green); text-decoration: none; }
+  .search-story > .story-actions { display: none; }
+  .story-actions { width: min(1120px, calc(100% - 48px)); margin: 4vh auto 0; padding-top: 38px; border-top: 1px solid color-mix(in srgb, var(--story-ink) 18%, transparent); display: flex; gap: 28px; align-items: center; justify-content: center; text-align: center; font-weight: 600; }
+  .story-actions a { padding: 12px 0; }
+  .story-actions a span { color: var(--story-green); margin-left: 9px; }
+  .story-action-primary { color: var(--story-green); }
+  .story-actions a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 900px) {
+    .motion-section { display: block; }
+    .motion-visual { position: sticky; top: 7vh; height: 57vh; min-height: 390px; z-index: 1; background: var(--story-paper); }
+    .motion-steps { position: relative; z-index: 2; padding-top: 0; }
+    .motion-step { min-height: 76vh; padding: 13vh 0 8vh; background: var(--story-paper); }
+    .process-svg { max-height: 100%; }
+  }
+  @media (max-width: 560px) {
+    .story-intro, .process-intro, .motion-section, .story-actions { width: min(100% - 32px, 1120px); }
+    .story-intro, .process-intro { padding-top: 10vh; }
+    .motion-visual { height: 52vh; min-height: 340px; }
+    .scene-label { left: 3%; }
+    .reason-content { gap: 28px; padding-top: 32px; }
+    .reason-list { gap: 8px; }
+    .reason-list span { font-size: 13px; padding: 8px 10px; }
+    .reason-note small { font-size: 8px; }
+    .wordmark { gap: 3px; }
+    .lean-logo-crop { width: clamp(115px, 32vw, 158px); height: clamp(48px, 11vw, 60px); transform: translateY(-8px); }
+    .target-expression, .baseline-formula { font-size: 30px; }
+    .target-expression { --formula-y: 23%; }
+    .target-content .observation-note { top: 39%; }
+    .target-evidence { top: 50%; }
+    .baseline-content .baseline-formula { --formula-y: 23%; }
+    .baseline-content .formula-caption { top: calc(23% + 38px); }
+    .spark { top: calc(23% + 70px); transform: translateX(-50%); }
+    .target-evidence { gap: 8px; }
+    .dag-small { width: 43%; }
+    .distribution-plots { gap: 3px; }
+    .distribution-plots svg { width: 58px; }
+    .process-svg { transform: scale(1.09); transform-origin: center; }
+    .process-graph { transform: translate(-8px, 18px) scale(.72); }
+    [data-process-step="1"] .process-graph { transform: translate(-14px, 24px) scale(.64); }
+    .novel-result { width: 94%; padding: 18px; }
+    .novel-result strong { font-size: 25px; }
+  }
+</style>

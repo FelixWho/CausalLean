@@ -1,7 +1,8 @@
 ---
-import { links, pageUrl } from "../lib/navigation.mjs";
 import "../style.css";
 import SearchWeb from "../components/SearchWeb.astro";
+import SearchStory from "../components/SearchStory.astro";
+import { links, pageUrl } from "../lib/navigation.mjs";
 const base = import.meta.env.BASE_URL;
 const description =
   "Identification formulas for the same treatment effect can require different measurements or rely on different structural causal model (SCM) assumptions. We search for these alternatives and prove when each is valid.";
@@ -20,9 +21,9 @@ const description =
     <main class="cover">
       <SearchWeb />
       <div class="intro">
-        <img alt="" src={base + "mark.svg"} width="84" height="75" />
-        <h1>
-          Causal<span>Lean</span>
+        <h1 class="hero-wordmark">
+          <span class="hero-wordmark-causal">Causal</span>
+          <span class="hero-lean-logo"><img src={`${base}images/lean-logo-official-TM-transparent-2400x900.png`} alt="LEAN" /></span>
         </h1>
         <ul class="byline" aria-label="Authors">
           <li>Yahang Qi</li>
@@ -34,8 +35,18 @@ const description =
             <a href="https://zhijing-jin.com/home/">Zhijing Jin</a>
           </li>
         </ul>
-        <p>{description}</p>
         <div class="actions">
+          <a class="btn" href={pageUrl(links[0].path)}>
+            {links[0].action} <span>→</span>
+          </a>
+          <a href="https://github.com/FelixWho/CausalLean">GitHub <span>↗</span></a>
+        </div>
+        <p>{description}</p>
+        <a class="scroll-cue" href="#causal-lean-story">
+          <span>Discover how Causal LEAN searches</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+        </a>
+        <div class="legacy-actions" hidden>
           <a class="btn" href={pageUrl(links[0].path)}>
             {links[0].action} <span>→</span>
           </a>
@@ -43,26 +54,28 @@ const description =
         </div>
       </div>
     </main>
+    <SearchStory />
   </body>
 </html>
 <style>
   .cover {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 68vh;
+    min-height: 68svh;
     position: relative;
     display: grid;
     place-items: center;
     text-align: center;
-    padding: 70px 20px;
+    padding: 42px 20px 52px;
     overflow: hidden;
   }
   .intro {
     position: relative;
+    transform: translateY(5vh);
   }
   h1 {
-    font-size: clamp(55px, 13.7vw, 136px);
+    font-size: clamp(43px, 8.5vw, 88px);
     font-weight: 440;
-    margin: 24px 0 15px;
+    margin: 15px 0 12px;
     line-height: 0.96;
     letter-spacing: -0.035em;
   }
@@ -70,12 +83,65 @@ const description =
     color: var(--green);
   }
   p {
-    max-width: 29em;
+    max-width: 42em;
     margin: auto;
     color: #405b57;
-    font-size: clamp(17px, 1.65vw, 21px);
-    line-height: 1.55;
+    font-size: clamp(15px, 1.35vw, 18px);
+    line-height: 1.45;
     text-wrap: balance;
+  }
+  .hero-wordmark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, .7vw, 10px);
+    font-size: clamp(50px, 8.5vw, 92px);
+    line-height: 1;
+    letter-spacing: -.05em;
+  }
+  .hero-wordmark .hero-wordmark-causal {
+    color: var(--ink);
+  }
+  .hero-lean-logo {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    width: clamp(155px, 17vw, 235px);
+    height: clamp(62px, 6.8vw, 82px);
+    overflow: hidden;
+    transform: translateY(-10px);
+  }
+  .hero-lean-logo img {
+    position: absolute;
+    display: block;
+    width: 125%;
+    max-width: none;
+    height: auto;
+    left: -12.5%;
+    top: -20%;
+  }
+  .scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin: 34px auto 0;
+    color: var(--green);
+    font: 600 13px/1.2 var(--mono);
+    letter-spacing: .04em;
+    text-decoration: none;
+  }
+  .scroll-cue-arrow {
+    font-size: 54px;
+    font-weight: 400;
+    line-height: .7;
+    transform: scaleY(1.25);
+    transform-origin: top center;
+    transition: transform .25s ease;
+  }
+  .scroll-cue:hover .scroll-cue-arrow {
+    transform: translateY(4px) scaleY(1.25);
   }
   .byline {
     display: grid;
@@ -84,12 +150,12 @@ const description =
     gap: 6px 24px;
     list-style: none;
     padding: 0;
-    margin: 0 auto 26px;
+    margin: 0 auto 18px;
   }
   .byline li {
     position: relative;
     color: var(--ink);
-    font: 480 18px/1.4 var(--serif);
+    font: 480 15px/1.35 var(--serif);
     white-space: nowrap;
   }
   .byline li + li::before {
@@ -121,15 +187,16 @@ const description =
   }
   @media (max-width: 560px) {
     .cover {
-      padding: 36px 16px;
+      min-height: 64svh;
+      padding: 30px 16px 40px;
     }
     .byline {
       grid-template-columns: repeat(2, auto);
       gap: 5px 18px;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
     }
     .byline li {
-      font-size: clamp(15px, 4.3vw, 17px);
+      font-size: clamp(14px, 3.8vw, 16px);
     }
     .byline li:nth-child(odd) {
       text-align: right;
@@ -149,6 +216,14 @@ const description =
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 26px;
+    margin: 0 auto 24px;
+    font: 600 13px/1.2 var(--mono);
+  }
+  .actions-old {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 15px 30px;
     margin-top: 32px;
@@ -156,23 +231,30 @@ const description =
     font-size: 16px;
   }
   .actions a {
-    padding: 13px 0;
+    color: var(--ink);
+    padding: 8px 0;
+    text-decoration: none;
   }
   .actions .btn {
     display: inline-flex;
     align-items: center;
-    gap: 15px;
-    padding: 14px 23px;
-    font-size: 16px;
-    border-radius: 30px;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    border-radius: 999px;
   }
   .actions .btn span {
-    font-size: 22px;
-    line-height: 1;
+    color: var(--paper);
+    margin-left: 0;
   }
   .actions a:not(.btn):hover {
     text-decoration: underline;
     text-underline-offset: 5px;
+  }
+  .actions a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   @media (max-width: 560px) {
     .actions {
@@ -186,7 +268,15 @@ const description =
       height: auto;
     }
     h1 {
-      font-size: 16vw;
+      font-size: 12vw;
+    }
+    .hero-wordmark {
+      font-size: 12vw;
+    }
+    .hero-lean-logo {
+      width: clamp(125px, 34vw, 170px);
+      height: clamp(50px, 12vw, 65px);
+      transform: translateY(-8px);
     }
   }
 </style>
