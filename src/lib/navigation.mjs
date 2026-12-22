@@ -15,6 +15,12 @@ export const links = [
     short: "Verification",
     action: "See how we check the proofs",
   },
+  {
+    name: "Use cases",
+    path: "usecases/",
+    short: "Use cases",
+    action: "See the benchmark protocol",
+  },
 ];
 
 // Pages caches each HTML document independently. A change to the shared
